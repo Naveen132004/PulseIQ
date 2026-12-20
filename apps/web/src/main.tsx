@@ -4,14 +4,18 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
 
 import { routes } from "./app/routes";
+import { connectSession } from "./features/auth/session";
 import "./styles/index.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
 
+const queryClient = new QueryClient();
+connectSession(queryClient);
+
 createRoot(root).render(
   <StrictMode>
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={queryClient}>
       <RouterProvider router={createBrowserRouter(routes)} />
     </QueryClientProvider>
   </StrictMode>,

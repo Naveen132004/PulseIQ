@@ -1,6 +1,6 @@
 # PulseIQ: Architecture Plan
 
-Status: **architecture approved on 20 December 2026. Phase 0 (setup) in progress.**
+Status: **architecture approved on 20 December 2026. Accounts, health profile and medical records are built. Submission is about 31 January 2027.**
 
 | Requested item | Document |
 |---|---|

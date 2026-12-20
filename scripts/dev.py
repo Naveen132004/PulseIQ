@@ -20,13 +20,20 @@ LINT = (
 
 
 def ensure_env() -> None:
+    """Create .env, or add settings that newer versions need. Existing values never change."""
     target = ROOT / ".env"
-    if target.exists():
-        return
-    lines = (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
-    filled = [line + secrets.token_hex(24) if line.endswith("=") else line for line in lines]
-    target.write_text("\n".join(filled) + "\n", encoding="utf-8")
-    print("Created .env with new random passwords.")
+    current = target.read_text(encoding="utf-8") if target.exists() else ""
+    known = {line.split("=")[0] for line in current.splitlines() if "=" in line}
+    added = [
+        line + secrets.token_hex(24) if line.endswith("=") else line
+        for line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+        if "=" in line and not line.startswith("#") and line.split("=")[0] not in known
+    ]
+    if added:
+        if current and not current.endswith("\n"):
+            current += "\n"
+        target.write_text(current + "\n".join(added) + "\n", encoding="utf-8")
+        print(f"Added {len(added)} settings to .env; secrets are random.")
 
 
 def compose(*args: str) -> int:

@@ -1,27 +1,41 @@
 # 11. Roadmap, Dependencies and Risks
 
-## 11.1 Phased roadmap
+## 11.1 Six-week roadmap
 
-Assumes about 16 weeks and a small team. **Change the weeks to match your college deadline**; the order matters more than the dates.
+Submission is about **31 January 2027**, six weeks from 20 December 2026. This replaces the first
+16-week version. Each feature is tested as it is built.
 
-| Phase | Weeks | Scope | Exit test |
-|---|---|---|---|
-| **0. Setup** | 1 | Repository, Docker stack, CI, migrations, design tokens, **Health Connect spike on your actual watch**, literature review begins | A fresh clone starts with one command; real readings seen from the watch, or the fallback is chosen |
-| **1. Foundation** | 2–5 | Authentication, roles, consent and policy engine, patient profile, records, doctor and hospital dashboards, verification, appointments | Two patients and two doctors: a doctor sees only consented data; every endpoint passes the role test matrix |
-| **2. Health management** | 6–9 | Mobile app, Health Connect sync, measurement pipeline, reliability checks, dashboard, food, water, sleep, exercise, timeline, baselines | Repeated sync creates no duplicates; baseline states are correct |
-| **3. Intelligence and care** | 10–13 | Detectors, context, alerts, explanations, notifications, SOS, AI assistant, women's health | Alerts trace to evidence; SOS passes failure tests; assistant passes the safety set |
-| **4. Finalisation** | 14–16 | Experiments, security review, PDF reports, deployment, report, presentation | Results reproducible from one script; demo rehearsed |
+| Week | Scope | Exit test |
+|---|---|---|
+| **1:** 21–27 Dec | Accounts, sessions, permissions, health profile, medical records | Every endpoint passes the login and role test; one patient can't reach another's data |
+| **2:** 28 Dec – 3 Jan | Doctors, consent, hospitals, appointments | A doctor sees only consented data |
+| **3:** 4–10 Jan | Apple Health import, reliability checks, baselines, lifestyle logs | Importing a file twice creates no duplicates; a baseline never uses later data |
+| **4:** 11–17 Jan | Context engine, explained alerts, SOS; experiments begin | Every alert traces to its evidence; SOS passes failure tests |
+| **5:** 18–24 Jan | AI assistant, cycle log, final experiments. **No new features after 24 Jan** | Results come from one script; assistant passes the safety set |
+| **6:** 25–31 Jan | Full testing, report, slides, demo practice | Demo rehearsed on a fresh install |
 
-Two items start early on purpose: **evaluation data preparation in week 6**, so experiments are not squeezed at the end, and **final report writing in Phase 1**.
+The report is written a little every week, starting in week 1.
 
-### Build order within Phase 1
+### Scope
 
-1. Database, configuration, authentication
-2. Policy engine and authorisation tests
-3. Patient profile and records
-4. Doctor profile, verification, consent
-5. Hospital, departments
-6. Appointments and consultations
+| Build fully | Build simply | Future work |
+|---|---|---|
+| Login, permissions, consent | Doctor and hospital dashboards | iPhone app and live Apple Health sync |
+| Patient profile and records | Appointments | Real SMS |
+| Apple Health import and baselines | Food, water, sleep and exercise logs | Prescription records |
+| Context engine and explained alerts | AI assistant | Reading scanned reports (OCR) |
+| SOS with simulated SMS | Cycle log | User study |
+| Research experiments | Mobile app: sync, alerts and SOS only | PDF reports |
+
+### Wearable data
+
+The test devices are an iPhone and an Apple Watch, so the plan no longer depends on an Android watch:
+
+- **Real data:** the user exports Apple Health data on the iPhone and uploads it. It is not live.
+- **Automatic sync:** Health Connect on Android, shown on an emulator with labelled sample data.
+- **Not every watch records everything.** Rules for readings a user's watch lacks, such as blood
+  oxygen or temperature, are tested with public or sample data.
+- **One person's data is a demonstration, not evidence.** The experiments still use public datasets.
 
 ### If time runs short, cut in this order
 
@@ -31,14 +45,15 @@ iOS → prescription records → SMS → nutrition suggestions → PDF reports �
 
 ## 11.2 Module coverage
 
-| Module | Phase | Module | Phase |
+| Module | Week | Module | Week |
 |---|---|---|---|
-| 1 Patient | 1–2 | 8 Exercise, sleep, water | 2 |
-| 2 Doctor | 1, insights in 3 | 9 Women's health | 3 |
-| 3 Hospital | 1 | 10 SOS | 3 |
-| 4 Wearables | 0 spike, 2 | 11 Appointments | 1 |
-| 5 Monitoring engine | 2–3 | 12 Notifications | In-app 1, push 3 |
-| 6 AI assistant | 3 | 13 Analytics, reports | 2, 4 |
+| 1 Patient | 1 | 8 Exercise, sleep, water | 3 |
+| 2 Doctor | 2 | 9 Women's health | 5, log only |
+| 3 Hospital | 2 | 10 SOS | 4 |
+| 4 Wearables | 3 | 11 Appointments | 2 |
+| 5 Monitoring engine | 3–4 | 12 Notifications | 4, in-app |
+| 6 AI assistant | 5 | 13 Analytics | 4–5 |
+| 7 Nutrition | 3, log only | | |
 
 ## 11.3 External accounts and devices
 
@@ -72,7 +87,7 @@ The app uses the dialer for 112, so it needs no call permission. Health Connect 
 | # | Risk | Severity | Response |
 |---|---|---|---|
 | R1 | **Gemini API terms (effective 23 March 2026)** prohibit use in clinical practice or to provide medical advice, say not to submit sensitive or personal information to the unpaid service, and bar apps likely to be used by under-18s | **High** | Education-only assistant; synthetic data only on the free tier; restrict PulseIQ to adults. Report explanation is the closest to the line. For real personal data use a paid tier after reading the terms in full, or a locally hosted open model through the same interface |
-| R2 | **Watch does not write to Health Connect.** No official confirmation was found for boAt, Noise or realme; a boAt page mentions Google Fit and Apple Health instead | **High** | Test your exact watch in week 1; do not claim support for an untested brand |
+| R2 | **Resolved for this project:** real data now comes from an Apple Health export. Original risk: the watch does not write to Health Connect. No official confirmation was found for boAt, Noise or realme; a boAt page mentions Google Fit and Apple Health instead | **High** | Test your exact watch in week 1; do not claim support for an untested brand |
 | R3 | No labelled health-anomaly data | **High** | Injection protocol in [10-research-strategy.md](../research/10-research-strategy.md) |
 | R4 | Scope: 13 modules, 4 interfaces, 2 platforms | **High** | Must/should/could priorities and the cut list |
 | R5 | Unauthorised access to health data | High | One policy engine, full role matrix tests, repository functions that require a patient ID |
@@ -102,8 +117,8 @@ The app uses the dialer for 112, so it needs no call permission. Health Connect 
 
 | # | Decision | Recommendation |
 |---|---|---|
-| 1 | Submission date and team size | Needed to fix the calendar and cut list |
-| 2 | Phone and exact watch model | Needed for the week 1 test |
+| 1 | Team size | Submission date is known; team size is still needed |
+| 2 | Phone and watch | Answered: iPhone and Apple Watch |
 | 3 | Platforms | Android and web; iOS as documented future work |
 | 4 | LLM | Gemini free tier with synthetic data only |
 | 5 | SMS | Simulated and labelled as such; real push |

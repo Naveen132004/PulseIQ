@@ -13,6 +13,11 @@ dependencies = [
   "celery[redis]>=5.7,<6",
   "boto3>=1.45,<2",
   "structlog>=26.1",
+  "argon2-cffi>=25,<26",
+  "pyjwt>=2.10,<3",
+  "cryptography>=45",
+  "python-multipart>=0.0.20",
+  "email-validator>=2.2,<3",
 ]
 
 [dependency-groups]
@@ -46,7 +51,7 @@ root_package = "app"
 [[tool.importlinter.contracts]]
 name = "Layers only depend downwards"
 type = "layers"
-layers = ["app.api", "app.services", "app.repositories", "app.models"]
+layers = ["app.api", "app.policy", "app.services", "app.repositories", "app.models"]
 
 [[tool.importlinter.contracts]]
 name = "The API never runs the monitoring engine directly"

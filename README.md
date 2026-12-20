@@ -4,8 +4,10 @@ An AI-enabled personal healthcare and wellness system. Final-year B.Tech project
 
 PulseIQ is for health awareness. It does not diagnose, prescribe or contact emergency services.
 
-**Status: Phase 0 (setup).** No user accounts or health features exist yet. See the
-[architecture plan](docs/README.md) and [roadmap](docs/architecture/11-roadmap-risks.md).
+**Working now:** patient accounts, login sessions, health profile, and private medical records.
+**Not built yet:** password reset, email verification, doctors, hospitals, watch data, alerts, SOS
+and the assistant. See the [architecture plan](docs/README.md) and
+[six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
 
@@ -15,7 +17,10 @@ You need Docker Desktop (running), Python 3.10+ and Node 22.
 python scripts/dev.py up
 ```
 
-The first run creates `.env` with random passwords and downloads images. Then start the website:
+The first run creates `.env` with random secrets and downloads images. Keep a private copy of
+`FIELD_ENCRYPTION_SECRET`: without it, stored reports and notes can never be read again.
+
+Then start the website:
 
 ```powershell
 npm ci --prefix apps/web
@@ -38,6 +43,17 @@ Stop with `python scripts/dev.py down`. Data is kept.
 | Backend style, types, architecture rules | `python scripts/dev.py lint` |
 | Web | `npm test --prefix apps/web`, `npm run lint --prefix apps/web` |
 | Mobile | `npm test --prefix apps/mobile`, `npm run typecheck --prefix apps/mobile` |
+
+Tests use their own database and storage area, so they never change your data.
+
+## How accounts and records are protected
+
+- Login gives a 15-minute access token, kept only in memory, and a single-use refresh token in a
+  cookie that scripts can't read. Reusing an old refresh token ends the session.
+- Every endpoint is read from the API document and tested for login and role, so a new one can't be
+  missed. The patient always comes from the session, never from the request.
+- Reports are checked by content, encrypted before storage, and served only through the API.
+- Logins and report access are written to a log that the database refuses to change or delete.
 
 ## Common tasks
 

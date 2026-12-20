@@ -1,3 +1,7 @@
+import { Link } from "react-router";
+
+import { buttonClass } from "../../components/styles";
+
 const principles = [
   ["Your own baseline", "Readings are compared with your usual range, not only a general one."],
   ["Context first", "Exercise, sleep, symptoms and medication are considered before an alert."],
@@ -15,6 +19,14 @@ export function HomePage() {
         PulseIQ brings wearable readings, medical records and daily habits together, and explains
         what is unusual for you.
       </p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <Link to="/register" className={buttonClass()}>
+          Create an account
+        </Link>
+        <Link to="/login" className={buttonClass("secondary")}>
+          Log in
+        </Link>
+      </div>
       <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
         {principles.map(([title, text]) => (
           <div key={title}>
@@ -24,7 +36,8 @@ export function HomePage() {
         ))}
       </dl>
       <p className="mt-10 rounded-md bg-cyan-soft px-4 py-3">
-        In development: these features and accounts are not available yet.
+        In development: you can keep a health profile and medical records now. Watch data, alerts and
+        sharing with doctors are not available yet.
       </p>
     </>
   );
