@@ -739,6 +739,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patient/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assistant State */
+        get: operations["assistant_state_api_v1_patient_assistant_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/assistant/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Assistant Consent
+         * @description Needed before the first question. Questions go to an outside AI service; readings and
+         *     records go only if `use_health_data` is true.
+         */
+        put: operations["assistant_consent_api_v1_patient_assistant_consent_put"];
+        post?: never;
+        /**
+         * Assistant Withdraw
+         * @description Turns the assistant off and deletes the conversation.
+         */
+        delete: operations["assistant_withdraw_api_v1_patient_assistant_consent_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/assistant/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Assistant Ask
+         * @description Returns the stored question and the reply. `kind` says what the reply is: `answer` from
+         *     the AI model, `urgent` (fixed emergency text, no model involved) or `refused` (fixed text,
+         *     because the model's draft broke a safety rule).
+         */
+        post: operations["assistant_ask_api_v1_patient_assistant_messages_post"];
+        /** Assistant Clear */
+        delete: operations["assistant_clear_api_v1_patient_assistant_messages_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/cycle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cycle State */
+        get: operations["cycle_state_api_v1_patient_cycle_get"];
+        /**
+         * Cycle Enable
+         * @description Turns the cycle log on. It is never shared with doctors, contacts or the assistant.
+         */
+        put: operations["cycle_enable_api_v1_patient_cycle_put"];
+        post?: never;
+        /**
+         * Cycle Disable
+         * @description Turns the cycle log off and deletes every entry.
+         */
+        delete: operations["cycle_disable_api_v1_patient_cycle_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/cycle/logs/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Cycle Save */
+        put: operations["cycle_save_api_v1_patient_cycle_logs__day__put"];
+        post?: never;
+        /** Cycle Remove */
+        delete: operations["cycle_remove_api_v1_patient_cycle_logs__day__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/patient/appointments": {
         parameters: {
             query?: never;
@@ -1608,6 +1716,46 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** AskIn */
+        AskIn: {
+            /** Message */
+            message: string;
+        };
+        /** AssistantConsentIn */
+        AssistantConsentIn: {
+            /**
+             * Accept
+             * @description Questions are sent to an outside AI service
+             * @constant
+             */
+            accept: true;
+            /**
+             * Use Health Data
+             * @description Let the assistant read your readings and records
+             */
+            use_health_data: boolean;
+        };
+        /** AssistantConsentOut */
+        AssistantConsentOut: {
+            /** Use Health Data */
+            use_health_data: boolean;
+            /**
+             * Accepted At
+             * Format: date-time
+             */
+            accepted_at: string;
+        };
+        /** AssistantState */
+        AssistantState: {
+            /**
+             * Configured
+             * @description False when the server has no AI key
+             */
+            configured: boolean;
+            consent: components["schemas"]["AssistantConsentOut"] | null;
+            /** Messages */
+            messages: components["schemas"]["ChatMessageOut"][];
+        };
         /** AvailabilityIn */
         AvailabilityIn: {
             /** Rules */
@@ -1669,6 +1817,33 @@ export interface components {
             report_date: string;
             /** Description */
             description?: string | null;
+        };
+        /** ChatMessageOut */
+        ChatMessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "question" | "answer" | "urgent" | "refused";
+            /** Content */
+            content: string;
+            /** Tools Used */
+            tools_used: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** ConditionIn */
         ConditionIn: {
@@ -1853,6 +2028,75 @@ export interface components {
             relationship_label: string;
             /** Phone */
             phone: string;
+        };
+        /** CycleEnableIn */
+        CycleEnableIn: {
+            /**
+             * Accept
+             * @constant
+             */
+            accept: true;
+        };
+        /** CycleLogIn */
+        CycleLogIn: {
+            /**
+             * Flow
+             * @enum {string}
+             */
+            flow: "none" | "spotting" | "light" | "medium" | "heavy";
+            /**
+             * Symptoms
+             * @default []
+             */
+            symptoms: ("cramps" | "headache" | "back_pain" | "bloating" | "tender_breasts" | "fatigue" | "mood_changes" | "acne")[];
+            /** Notes */
+            notes?: string | null;
+        };
+        /** CycleLogOut */
+        CycleLogOut: {
+            /**
+             * Flow
+             * @enum {string}
+             */
+            flow: "none" | "spotting" | "light" | "medium" | "heavy";
+            /**
+             * Symptoms
+             * @default []
+             */
+            symptoms: ("cramps" | "headache" | "back_pain" | "bloating" | "tender_breasts" | "fatigue" | "mood_changes" | "acne")[];
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** CycleState */
+        CycleState: {
+            /** Enabled */
+            enabled: boolean;
+            /** Enabled At */
+            enabled_at: string | null;
+            /** Logs */
+            logs: components["schemas"]["CycleLogOut"][];
+            summary: components["schemas"]["CycleSummary"] | null;
+        };
+        /**
+         * CycleSummary
+         * @description Counted from the patient's own logs. Not a prediction.
+         */
+        CycleSummary: {
+            /** Last Period Start */
+            last_period_start: string | null;
+            /** Cycles Counted */
+            cycles_counted: number;
+            /** Average Cycle Days */
+            average_cycle_days: number | null;
+            /** Shortest Cycle Days */
+            shortest_cycle_days: number | null;
+            /** Longest Cycle Days */
+            longest_cycle_days: number | null;
         };
         /** DayPoint */
         DayPoint: {
@@ -4536,6 +4780,263 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["SosPublic"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_state_api_v1_patient_assistant_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantState"];
+                };
+            };
+        };
+    };
+    assistant_consent_api_v1_patient_assistant_consent_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_withdraw_api_v1_patient_assistant_consent_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    assistant_ask_api_v1_patient_assistant_messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatMessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_clear_api_v1_patient_assistant_messages_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cycle_state_api_v1_patient_cycle_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+        };
+    };
+    cycle_enable_api_v1_patient_cycle_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleEnableIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cycle_disable_api_v1_patient_cycle_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cycle_save_api_v1_patient_cycle_logs__day__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleLogIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cycle_remove_api_v1_patient_cycle_logs__day__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

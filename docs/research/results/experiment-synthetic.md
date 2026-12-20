@@ -1,4 +1,4 @@
-# Week 4 experiment: synthetic people with injected events
+# Experiment: synthetic people with injected events
 
 Produced by `python -m research.experiment`. Do not edit by hand.
 
@@ -50,11 +50,50 @@ Size is in units of the person's own day-to-day noise. Small changes are expecte
 | P proposed (attention or higher) | 3.0 | 0.99 | 0.505 | 0.669 | 0.002 |
 | P proposed (notice or higher) | 3.0 | 0.742 | 0.765 | 0.753 | 0.113 |
 
+## Is the difference between methods more than chance?
+
+Paired Wilcoxon signed-rank test over the same people, proposed (attention or higher) against personal baseline, z = 2, two-sided.
+
+W+ is the rank sum of the people for whom the proposed method had the higher value: 0 means it was lower for every person who differed. So the proposed method raised fewer false alerts and had a higher F1, and it also found fewer of the injected events (lower recall). All three differences are unlikely to be chance in this simulation.
+
+| Measure per person | People who differ | W+ | p |
+|---|---|---|---|
+| false alerts per person | 40 | 0 | < 0.001 |
+| recall per person | 24 | 0 | < 0.001 |
+| f1 per person | 40 | 800.0 | < 0.001 |
+
+## With days missing
+
+The same simulated people with a share of all readings removed at random.
+
+| Readings missing | Method | Precision | Recall | F1 | False alerts per user-week |
+|---|---|---|---|---|---|
+| 0% | B personal baseline | 0.47 | 0.95 | 0.629 | 0.467 |
+| 0% | P proposed | 0.911 | 0.755 | 0.826 | 0.031 |
+| 10% | B personal baseline | 0.47 | 0.94 | 0.627 | 0.457 |
+| 10% | P proposed | 0.92 | 0.804 | 0.858 | 0.029 |
+| 25% | B personal baseline | 0.513 | 0.924 | 0.66 | 0.387 |
+| 25% | P proposed | 0.941 | 0.721 | 0.816 | 0.019 |
+| 50% | B personal baseline | 0.512 | 0.851 | 0.639 | 0.34 |
+| 50% | P proposed | 0.897 | 0.67 | 0.767 | 0.031 |
+
+## With faulty readings: does the data-quality check matter?
+
+3% of readings replaced by a far-out value from a partly recorded day. "Using data quality" skips days marked as partial, as the app does; "ignoring" treats every reading as good.
+
+| Method | Precision | Recall | F1 | False alerts per user-week |
+|---|---|---|---|---|
+| P proposed, using data quality | 0.833 | 0.747 | 0.788 | 0.062 |
+| P proposed, ignoring data quality | 0.71 | 0.763 | 0.736 | 0.13 |
+| B personal baseline, using data quality | 0.441 | 0.929 | 0.598 | 0.515 |
+| B personal baseline, ignoring data quality | 0.336 | 0.939 | 0.495 | 0.811 |
+
 ## Limits of this result
 
 - The people are simulated. Real readings have trends, illness, travel and device faults that this simulation does not have.
 - The same author wrote the event generator and the engine, and the injected events match what the engine was designed to look for. This favours the proposed method. The engine's settings were fixed before this script was first run and were not tuned on it.
 - The proposed method raises fewer alerts by waiting for agreement or a second day, so it misses more small, short changes than the baseline method does.
+- The faulty readings are marked as partial by construction, so the data-quality comparison shows what the check is worth when it works, not how often it works on real data.
 - Fixed limits are generic numbers used only for comparison. They are not clinical guidance.
 - Permitted wording: "detected injected deviations in simulated data with precision X". These numbers are not evidence about detecting illness.
 

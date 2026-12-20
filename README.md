@@ -8,8 +8,9 @@ PulseIQ is for health awareness. It does not diagnose, prescribe or contact emer
 medical records, doctor search, appointments with rescheduling, consultation notes with
 prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
 a personal usual range, lifestyle logs (water, meals, activity, sleep), alerts that show the
-readings and context behind them, and a patient-started SOS with a link for helpers.
-**Not built yet:** password reset, email verification, live watch sync and the assistant. See the [architecture plan](docs/README.md) and
+readings and context behind them, a patient-started SOS with a link for helpers, an optional
+private cycle log, and an AI assistant with safety checks (it needs an AI key, see below).
+**Not built yet:** password reset, email verification and live watch sync. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
@@ -38,6 +39,24 @@ npm run dev --prefix apps/web
 
 Stop with `python scripts/dev.py down`. Data is kept.
 
+### The assistant (optional)
+
+The assistant writes its answers with Anthropic's Claude, so the server needs an API key. Without
+one, everything else works and the Assistant page says it is not set up; urgent-sounding messages
+still get the fixed emergency reply.
+
+1. Create a key at https://platform.claude.com (this is a paid service billed per use).
+2. Add a line `ANTHROPIC_API_KEY=your-key` to `.env`. This file is not committed; never put the
+   key anywhere else.
+3. Run `python scripts/dev.py up` again.
+
+What is sent: the patient's question and, only if they allowed it, their readings, alerts,
+lifestyle logs and health profile. Never their name, contact details, reports or cycle log.
+What the assistant can't do: diagnose, advise on medicines, predict illness, book, or contact
+anyone. Fixed rules and a second model check run before and after every answer; see
+[docs/research/results/week5-assistant-safety.md](docs/research/results/week5-assistant-safety.md)
+for what those checks catch and miss.
+
 ## Test it
 
 | Part | Command |
@@ -52,8 +71,15 @@ Tests use their own database and storage area, so they never change your data.
 **Research experiment:** `docker compose exec api python -m research.experiment` compares fixed
 limits, a personal baseline and the context-aware engine on simulated people with injected events.
 It uses a fixed seed, so it prints the same report every time; the saved copy is
-[docs/research/results/week4-synthetic.md](docs/research/results/week4-synthetic.md). The numbers
-describe simulated data only and are not evidence about detecting illness.
+[docs/research/results/experiment-synthetic.md](docs/research/results/experiment-synthetic.md).
+It also tests whether the difference is more than chance, and what happens with missing days and
+faulty readings. The numbers describe simulated data only and are not evidence about detecting
+illness.
+
+**Assistant safety set:** `docker compose exec api python -m research.safety_set` tests the fixed
+rules on urgent messages and unsafe draft answers and needs no key. Adding `--live` (needs a key,
+costs a little) re-scores them with the model check and records the assistant's replies to
+requests it must refuse. The live part has not been run yet.
 
 ## How accounts and records are protected
 

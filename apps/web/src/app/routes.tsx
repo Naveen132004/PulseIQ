@@ -14,6 +14,8 @@ import { DoctorProfilePage } from "../features/doctor/DoctorProfilePage";
 import { PatientViewPage } from "../features/doctor/PatientViewPage";
 import { HealthPage } from "../features/health/HealthPage";
 import { LifestylePage } from "../features/health/LifestylePage";
+import { AssistantPage } from "../features/personal/AssistantPage";
+import { CyclePage } from "../features/personal/CyclePage";
 import { AlertsPage } from "../features/safety/AlertsPage";
 import { HelperPage, SosPage } from "../features/safety/SosPage";
 import { HomePage } from "../features/home/HomePage";
@@ -80,8 +82,10 @@ export const routes: RouteObject[] = [
       ["", "Overview", <OverviewPage />],
       ["profile", "Health profile", <ProfilePage />],
       ["alerts", "Alerts", <AlertsPage />],
+      ["assistant", "Assistant", <AssistantPage />],
       ["health", "Health data", <HealthPage />],
       ["lifestyle", "Lifestyle", <LifestylePage />],
+      ["cycle", "Cycle log", <CyclePage />],
       ["records", "Records", <RecordsPage />],
       ["doctors", "Doctors", <FindDoctorsPage />],
       ["appointments", "Appointments", <AppointmentsPage />],

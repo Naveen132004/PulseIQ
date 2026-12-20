@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -35,6 +35,15 @@ class Settings(BaseSettings):
     s3_secret_key: SecretStr
     s3_bucket: str = "pulseiq-private"
     s3_region: str = "us-east-1"
+
+    # The assistant is switched off until a key is set. Never put a key in the code.
+    anthropic_api_key: SecretStr | None = None
+    assistant_model: str = "claude-opus-5-5"
+
+    @field_validator("anthropic_api_key", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        return value or None
 
     @property
     def database_url(self) -> URL:
