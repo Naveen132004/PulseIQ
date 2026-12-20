@@ -9,7 +9,11 @@ const notice = [
   ],
   [
     "Who can see it",
-    "Through the app, only you. The people who run this installation control the server and its encryption keys.",
+    "You. A doctor sees only what you choose to share with them, until you stop sharing. Anyone with an SOS link you started sees your name and, if you shared it, your location, but no health information. The cycle log is seen only by you. The people who run this installation control the server and its encryption keys.",
+  ],
+  [
+    "The assistant",
+    "It is off until you turn it on. Your questions, and your readings, alerts, logs and health profile if you allow it, are then sent to an AI service outside PulseIQ (Anthropic) to write answers. Your name, contact details, reports and cycle log are not sent.",
   ],
   [
     "What you can do",
