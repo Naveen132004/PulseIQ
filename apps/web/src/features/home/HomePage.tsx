@@ -37,8 +37,8 @@ export function HomePage() {
       </dl>
       <p className="mt-10 rounded-md bg-cyan-soft px-4 py-3">
         In development: health profile, medical records, appointments, sharing with doctors, Apple
-        Health import and lifestyle logs work now. Alerts, SOS and the assistant are not available
-        yet.
+        Health import, lifestyle logs, explained alerts and SOS work now. The assistant is not
+        available yet.
       </p>
     </>
   );

@@ -14,6 +14,8 @@ import { DoctorProfilePage } from "../features/doctor/DoctorProfilePage";
 import { PatientViewPage } from "../features/doctor/PatientViewPage";
 import { HealthPage } from "../features/health/HealthPage";
 import { LifestylePage } from "../features/health/LifestylePage";
+import { AlertsPage } from "../features/safety/AlertsPage";
+import { HelperPage, SosPage } from "../features/safety/SosPage";
 import { HomePage } from "../features/home/HomePage";
 import { HospitalPage } from "../features/hospital/HospitalPage";
 import { OverviewPage } from "../features/patient/OverviewPage";
@@ -77,12 +79,14 @@ export const routes: RouteObject[] = [
     [
       ["", "Overview", <OverviewPage />],
       ["profile", "Health profile", <ProfilePage />],
+      ["alerts", "Alerts", <AlertsPage />],
       ["health", "Health data", <HealthPage />],
       ["lifestyle", "Lifestyle", <LifestylePage />],
       ["records", "Records", <RecordsPage />],
       ["doctors", "Doctors", <FindDoctorsPage />],
       ["appointments", "Appointments", <AppointmentsPage />],
       ["sharing", "Sharing", <SharingPage />],
+      ["sos", "SOS", <SosPage />],
     ],
     [{ path: "doctors/:doctorId", element: <BookPage /> }],
   ),
@@ -103,6 +107,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: "login", element: <LoginPage /> },
+      { path: "sos/:token", element: <HelperPage /> },
       { path: "register", element: <RegisterPage /> },
       { path: "register/doctor", element: <RegisterPage kind="doctor" /> },
       { path: "register/hospital", element: <RegisterPage kind="hospital" /> },

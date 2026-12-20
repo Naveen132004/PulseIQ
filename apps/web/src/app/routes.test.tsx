@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -20,6 +20,7 @@ afterEach(() => {
   cleanup();
   setAccessToken(null);
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 test("every page offers the 112 call link", async () => {
@@ -348,4 +349,157 @@ test("water can be logged in one tap and counts towards the day", async () => {
   expect(await screen.findByText("750 ml")).toBeVisible();
   expect(calls).toContain("POST /patient/lifestyle");
   expect(screen.getByText(/not medical advice/)).toBeVisible();
+});
+
+const alert = {
+  id: "a1",
+  day: "2026-12-18",
+  level: "attention",
+  title: "Resting heart rate above your usual range",
+  message: "Your resting heart rate was 80 bpm. This is not a diagnosis.",
+  evidence: {
+    signals: [
+      {
+        metric: "resting_heart_rate",
+        value: 80,
+        median: 60,
+        low: 56,
+        high: 64,
+        days_in_a_row: 2,
+        baseline_days: 20,
+      },
+    ],
+    context: ["logged_symptoms"],
+    steps: ["1 signal, lasting: attention"],
+  },
+  engine_version: "context-1",
+  acknowledged_at: null as string | null,
+  feedback: null as string | null,
+};
+
+test("an alert shows the readings behind it and can be marked as read", async () => {
+  const shown = { ...alert };
+  const calls = serve({
+    ...loggedIn,
+    "GET /patient/alerts": () => Response.json([shown]),
+    "POST /patient/alerts/a1/acknowledge": () => {
+      shown.acknowledged_at = "2026-12-20T10:00:00Z";
+      shown.feedback = "expected";
+      return Response.json(shown);
+    },
+  });
+  open("/app/alerts");
+  expect(await screen.findByRole("heading", { name: alert.title })).toBeVisible();
+  const why = screen.getByText("Why am I seeing this?").parentElement;
+  expect(why).toHaveTextContent("Your usual range was 56 bpm to 64 bpm");
+  expect(why).toHaveTextContent("the 20 usable days before it");
+  expect(why).toHaveTextContent("2 days in a row");
+  expect(why).toHaveTextContent("You logged symptoms around this day.");
+  expect(why).toHaveTextContent("no AI model was involved");
+  fireEvent.click(screen.getByRole("button", { name: "I know why" }));
+  expect(await screen.findByText(/You said this was expected/)).toBeVisible();
+  expect(calls).toContain("POST /patient/alerts/a1/acknowledge");
+});
+
+/** Lets the five-second SOS countdown run out, one second at a time so the page redraws. */
+async function countDown() {
+  for (let second = 0; second < 6; second += 1) {
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+  }
+  vi.useRealTimers();
+}
+
+const sos = {
+  id: "s1",
+  status: "active",
+  started_at: "2026-12-20T10:00:00Z",
+  ended_at: null,
+  has_location: false,
+  token: "tok",
+  acknowledged_by: [{ name: "Sample Friend", at: "2026-12-20T10:01:00Z" }],
+};
+
+test("SOS starts only after a countdown that can be cancelled", async () => {
+  vi.stubGlobal("navigator", { ...navigator, geolocation: undefined });
+  let started = false;
+  const calls = serve({
+    ...loggedIn,
+    "GET /patient/sos": () => Response.json(started ? [sos] : []),
+    "GET /patient/emergency-contacts": () => Response.json([]),
+    "POST /patient/sos": () => {
+      started = true;
+      return Response.json(sos, { status: 201 });
+    },
+  });
+  open("/app/sos");
+  fireEvent.click(await screen.findByRole("button", { name: "Start SOS" }));
+  expect(await screen.findByText(/Starting SOS in 5/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(await screen.findByRole("button", { name: "Start SOS" })).toBeVisible();
+  expect(calls).not.toContain("POST /patient/sos");
+
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  fireEvent.click(screen.getByRole("button", { name: "Start SOS" }));
+  await countDown();
+  expect(await screen.findByRole("heading", { name: "SOS is active" })).toBeVisible();
+  expect(screen.getByText(/has not called or messaged anyone/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Call 112" })).toHaveAttribute("href", "tel:112");
+  expect(screen.getByText(/\/sos\/tok$/)).toBeVisible();
+  expect(screen.getByText("Sample Friend")).toBeVisible();
+  expect(calls.filter((call) => call === "POST /patient/sos")).toHaveLength(1);
+});
+
+test("a failed SOS start says so and still offers 112", async () => {
+  vi.stubGlobal("navigator", { ...navigator, geolocation: undefined });
+  serve({
+    ...loggedIn,
+    "GET /patient/sos": () => Response.json([]),
+    "POST /patient/sos": () => problem(503, "The service is busy. Try again."),
+  });
+  open("/app/sos");
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  fireEvent.click(await screen.findByRole("button", { name: "Start SOS" }));
+  await countDown();
+  expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
+  expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "call 112" })).toHaveAttribute("href", "tel:112");
+});
+
+test("a helper opens an SOS link without an account and can answer", async () => {
+  const view = {
+    patient_name: "Sample Patient",
+    status: "active",
+    started_at: "2026-12-20T10:00:00Z",
+    ended_at: null,
+    latitude: 13.08,
+    longitude: 80.27,
+    acknowledged_by: [] as { name: string; at: string }[],
+  };
+  const calls = serve({
+    ...loggedOut,
+    "GET /public/sos/tok": () => Response.json(view),
+    "POST /public/sos/tok/acknowledge": () => {
+      view.acknowledged_by = [{ name: "Sample Friend", at: "2026-12-20T10:01:00Z" }];
+      return Response.json(view);
+    },
+  });
+  open("/sos/tok");
+  expect(await screen.findByRole("heading", { name: "Sample Patient needs help" })).toBeVisible();
+  expect(screen.getByRole("link", { name: /Google Maps/ })).toHaveAttribute(
+    "href",
+    "https://www.google.com/maps?q=13.08,80.27",
+  );
+  fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Sample Friend" } });
+  fireEvent.click(screen.getByRole("button", { name: "I've seen this" }));
+  expect(await screen.findByText("Sample Friend")).toBeVisible();
+  expect(calls).not.toContain("POST /auth/refresh");
+});
+
+test("an SOS link that is wrong or expired says so", async () => {
+  serve({
+    ...loggedOut,
+    "GET /public/sos/bad": () => problem(404, "This link is not valid or has expired."),
+  });
+  open("/sos/bad");
+  expect(await screen.findByRole("alert")).toHaveTextContent("not valid or has expired");
 });

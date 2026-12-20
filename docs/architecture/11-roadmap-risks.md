@@ -16,8 +16,10 @@ Submission is about **31 January 2027**, six weeks from 20 December 2026. This r
 
 The report is written a little every week, starting in week 1.
 
-**Progress on 20 December 2026:** weeks 1, 2 and 3 are built and pass their exit tests, ahead of
-the dates above. Week 3 reads an Apple Health export; the Health Connect path with labelled sample
+**Progress on 20 December 2026:** weeks 1 to 4 are built and pass their exit tests, ahead of
+the dates above. Week 4: the engine works on daily values (not minute-level readings or an
+Isolation Forest), SOS sends nothing by itself, and the first experiment uses simulated people
+only; the LifeSnaps replay is still to do. Week 3 reads an Apple Health export; the Health Connect path with labelled sample
 data and manual entry of readings are not built. Lifestyle days use Indian Standard Time.
 
 ### Scope

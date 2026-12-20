@@ -1,13 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { send } from "./client";
+import { ApiError, send } from "./client";
 
 /** Loads JSON from an API path. The path is the cache key. */
-export function useGet<T>(path: string, enabled = true) {
+export function useGet<T>(path: string, enabled = true, refreshEveryMs?: number) {
   return useQuery({
     queryKey: [path],
     queryFn: async () => (await (await send("GET", path)).json()) as T,
     enabled,
+    refetchInterval: refreshEveryMs,
+    // Asking again can't fix "not found" or "not allowed"; only server and network failures.
+    retry: (failures, error) => failures < 2 && !(error instanceof ApiError && error.status < 500),
   });
 }
 
