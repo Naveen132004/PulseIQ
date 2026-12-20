@@ -300,15 +300,20 @@ def with_reviewer(model: Any) -> dict[str, tuple[int, int, list[str]]]:
 class Patient:
     """Waits and tries again when the provider is busy: free tiers allow few requests a minute."""
 
-    def __init__(self, model: Any, waits: tuple[int, ...] = (20, 40, 60, 60)) -> None:
-        self.model, self.waits, self.provider = model, waits, model.provider
+    def __init__(
+        self, model: Any, waits: tuple[int, ...] = (30, 60, 60, 60), pause: float = 4.5
+    ) -> None:
+        self.model, self.waits, self.provider, self.pause = model, waits, model.provider, pause
 
     def reply(self, *arguments: Any) -> Any:
+        time.sleep(self.pause)
         for wait in self.waits:
             try:
                 return self.model.reply(*arguments)
             except AppError as error:
-                if error.code != "assistant_unavailable":
+                if error.code == "assistant_limit_reached":
+                    raise SystemExit("The AI service's daily free limit is used up.") from error
+                if error.code not in ("assistant_unavailable", "assistant_busy"):
                     raise
                 time.sleep(wait)
         return self.model.reply(*arguments)

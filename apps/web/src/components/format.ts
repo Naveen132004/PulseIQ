@@ -2,6 +2,10 @@
 export const formatDate = (value: string) =>
   new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { dateStyle: "medium" });
 
+/** The local calendar day of a moment in time. */
+export const formatDay = (value: string) =>
+  new Date(value).toLocaleDateString("en-IN", { dateStyle: "medium" });
+
 export const formatDateTime = (value: string) =>
   new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 

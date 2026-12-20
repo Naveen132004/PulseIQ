@@ -94,7 +94,15 @@ def test_a_blocked_or_empty_reply_is_never_shown_as_an_answer():
             google_errors.APIError(400, {"error": {"message": "API key not valid"}}),
             "assistant_not_configured",
         ),
-        (google_errors.APIError(429, {"error": {"message": "quota"}}), "assistant_unavailable"),
+        (
+            google_errors.APIError(429, {"error": {"message": "limit: 20 requests per day"}}),
+            "assistant_limit_reached",
+        ),
+        (
+            google_errors.APIError(429, {"error": {"message": "limit: 10 requests per minute"}}),
+            "assistant_busy",
+        ),
+        (google_errors.APIError(500, {"error": {"message": "oops"}}), "assistant_unavailable"),
         (ConnectionError("offline"), "assistant_unavailable"),
         (response(status="failed"), "assistant_unavailable"),
     ],

@@ -40,6 +40,18 @@ npm run dev --prefix apps/web
 
 Stop with `python scripts/dev.py down`. Data is kept.
 
+### Sample data for a demonstration
+
+```powershell
+python scripts/dev.py demo
+```
+
+This adds four clearly labelled, made-up accounts (patient, doctor, hospital, administrator)
+with 45 days of generated readings, alerts, a report, an appointment and a sharing consent. It
+prints the email addresses; the password is `DEMO_PASSWORD` in `.env`. Add `--reset` to rebuild
+them with fresh dates. It runs only in development and is not in the production image. The
+step-by-step demonstration is in [docs/testing/demo-walkthrough.md](docs/testing/demo-walkthrough.md).
+
 ### The assistant (optional)
 
 The assistant writes its answers with an outside AI service, so the server needs a key for one.
@@ -57,6 +69,11 @@ urgent-sounding messages still get the fixed emergency reply.
 3. Run `python scripts/dev.py up` again.
 
 The consent notice names the service in use, and a patient is asked again if it changes.
+
+With a Google key the default model is `gemini-3.5-flash-lite` (set `GEMINI_MODEL` in `.env` to
+change it). Free limits differ a lot by model: when tried on 20 December 2026, `gemini-helium`
+allowed 20 requests a day, which is five questions, since one question takes about four
+requests. When a limit is reached the assistant says so instead of waiting.
 
 What is sent: the patient's question and, only if they allowed it, their readings, alerts,
 lifestyle logs and health profile. Never their name, contact details, reports or cycle log.

@@ -186,5 +186,5 @@ def test_the_safety_set_waits_when_the_provider_is_busy():
             return says("SAFE")
 
     busy = Busy()
-    assert Patient(busy, waits=(0, 0)).reply("s", [], []).text == "SAFE"
+    assert Patient(busy, waits=(0, 0), pause=0).reply("s", [], []).text == "SAFE"
     assert busy.calls == 3

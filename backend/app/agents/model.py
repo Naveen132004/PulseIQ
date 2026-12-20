@@ -7,13 +7,19 @@ from typing import Any, Protocol
 
 import anthropic
 from google import genai
-from google.genai import errors as google_errors
+from google.genai import types as google_types
 
 from app.core.config import get_settings
 from app.core.errors import AppError
 
 MAX_TOKENS = 4000
 UNAVAILABLE = AppError(503, "assistant_unavailable", "The assistant can't answer right now.")
+BUSY = AppError(503, "assistant_busy", "The AI service is busy. Try again in a minute.")
+LIMIT_REACHED = AppError(
+    503,
+    "assistant_limit_reached",
+    "The AI service's free daily limit has been reached. Try again tomorrow.",
+)
 
 
 @dataclass(frozen=True)
@@ -108,7 +114,12 @@ class GeminiModel:
     provider = "google"
 
     def __init__(self, api_key: str, model: str) -> None:
-        self._client = genai.Client(api_key=api_key)
+        # One attempt, and never a retry on 429: on the free tier the SDK would otherwise wait
+        # for the daily limit to reset, which can be hours.
+        once = google_types.HttpRetryOptions(attempts=1, http_status_codes=[503])
+        self._client = genai.Client(
+            api_key=api_key, http_options=google_types.HttpOptions(retry_options=once)
+        )
         self._model = model
 
     @staticmethod
@@ -147,6 +158,8 @@ class GeminiModel:
             "input": self.steps(messages),
             "system_instruction": system,
             "store": False,  # nothing is kept on the provider's side for later turns
+            # Free-tier replies are slow; the safety checks do not depend on long reasoning.
+            "generation_config": {"thinking_level": "low"},
         }
         if tools:
             request["tools"] = [
@@ -160,13 +173,15 @@ class GeminiModel:
             ]
         try:
             response: Any = self._client.interactions.create(**request, timeout=60.0)
-        except google_errors.APIError as exc:
-            if exc.code in (400, 401, 403) and "key" in str(exc).lower():
+        except Exception as exc:  # the SDK raises several unrelated error families
+            status = getattr(exc, "status_code", None) or getattr(exc, "code", None)
+            if status == 429:
+                # The daily allowance is gone, or just this minute's.
+                raise (LIMIT_REACHED if "per day" in str(exc).lower() else BUSY) from exc
+            if status in (400, 401, 403) and "key" in str(exc).lower():
                 raise AppError(
                     503, "assistant_not_configured", "The assistant's key was not accepted."
                 ) from exc
-            raise UNAVAILABLE from exc
-        except Exception as exc:  # network failures surface as transport errors
             raise UNAVAILABLE from exc
         if response.status not in ("completed", "requires_action"):
             raise UNAVAILABLE

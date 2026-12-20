@@ -52,6 +52,7 @@ COMMANDS = {
     "test": lambda: compose(
         "exec", "-T", "api", "pytest", "-p", "no:cacheprovider", *sys.argv[2:]
     ),
+    "demo": lambda: compose("exec", "-T", "api", "python", "-m", "demo.seed", *sys.argv[2:]),
     "lint": lambda: compose("exec", "-T", "api", "sh", "-c", LINT),
     "logs": lambda: compose("logs", "--follow"),
     "down": lambda: compose("down"),

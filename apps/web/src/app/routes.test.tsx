@@ -296,9 +296,24 @@ test("health data shows each day beside the usual range, with a table", async ()
         unit: "bpm",
         points: [point("2026-11-01", 60, null), point("2026-11-11", 61, "within"), latest],
       }),
-    "GET /patient/health/imports": () => Response.json([]),
+    "GET /patient/health/imports": () =>
+      Response.json([
+        {
+          id: "i1",
+          created_at: "2026-12-20T10:00:00Z",
+          source: "apple_health",
+          records_seen: 5,
+          added: 5,
+          duplicates: 0,
+          unsupported: 0,
+          rejected: {},
+          first_at: "2026-11-05T06:30:00Z",
+          last_at: "2026-11-12T06:30:00Z",
+        },
+      ]),
   });
   open("/app/health");
+  expect(await screen.findByText(/covers 5 Nov 2026 to 12 Nov 2026/)).toBeVisible();
   const readout = await screen.findByTestId("readout");
   expect(readout).toHaveTextContent("12 Nov 2026: 90 bpm");
   expect(readout).toHaveTextContent("Above your usual range (56 bpm to 64 bpm)");

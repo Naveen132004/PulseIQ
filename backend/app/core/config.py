@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr | None = None
     assistant_model: str = "claude-opus-5-5"
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-3.8-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     @field_validator("anthropic_api_key", "gemini_api_key", mode="before")
     @classmethod

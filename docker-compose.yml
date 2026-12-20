@@ -22,7 +22,8 @@ x-backend: &backend
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
   volumes: ["./backend:/srv"]
 
 services:

@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { send, type Schemas } from "../../api/client";
 import { useAction, useGet } from "../../api/hooks";
 import { ConfirmButton } from "../../components/ConfirmButton";
-import { formatDate, formatDateTime } from "../../components/format";
+import { formatDate, formatDateTime, formatDay } from "../../components/format";
 import { Button, ErrorMessage, Loaded, Section } from "../../components/ui";
 import { describePosition, formatValue, metricLabels, metricNotes, type Metric } from "./metrics";
 import { TrendChart } from "./TrendChart";
@@ -226,7 +226,7 @@ export function HealthPage() {
                         added, {item.duplicates.toLocaleString("en-IN")} already stored
                         {item.first_at &&
                           item.last_at &&
-                          ` · covers ${formatDate(item.first_at)} to ${formatDate(item.last_at)}`}
+                          ` · covers ${formatDay(item.first_at)} to ${formatDay(item.last_at)}`}
                       </li>
                     ))}
                   </ul>

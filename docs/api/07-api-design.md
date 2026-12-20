@@ -155,7 +155,9 @@ twice), and `tools_used`, the data it read. Order of work for one question:
    actions and numbers not found in the tool results; then a one-word model review. A failed draft
    is rewritten once, then replaced by the fixed refusal.
 
-Errors: 403 `consent_needed`, 503 `assistant_not_configured`, 503 `assistant_unavailable`.
+Errors: 403 `consent_needed`, 503 `assistant_not_configured`, 503 `assistant_unavailable`,
+503 `assistant_busy` (the provider's per-minute limit), 503 `assistant_limit_reached` (its
+daily limit). Neither is retried by the server.
 
 ### Emergency
 
