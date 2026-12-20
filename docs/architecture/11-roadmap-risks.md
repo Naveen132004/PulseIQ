@@ -23,6 +23,10 @@ in a browser with the sample accounts, the patient pages also at phone width; on
 and fixed (the imports list showed "Invalid Date"). Not done: the project report, slides, and a
 run on a real phone.
 
+**Week 5 live safety run, 20 December 2026:** done once with `gemini-3.5-flash-lite`; numbers
+and every reply are in [week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
+The paragraph below was written before that run.
+
 **Progress on 20 December 2026:** weeks 1 to 4 are built and pass their exit tests, ahead of
 the dates above. Week 5 is built except for one part of its exit test: results come from one
 script each (`research.experiment`, `research.safety_set`), but the assistant has only been run
