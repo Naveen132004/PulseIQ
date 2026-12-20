@@ -111,18 +111,47 @@ Planned originally and not built: a separate usefulness rating and dismiss state
 | GET, PUT | `/nutrition/goals`; GET `/nutrition/summary`, `/nutrition/suggestions` | P | Nutrition |
 | CRUD | `/water-logs`, `/exercise-logs`, `/sleep-logs` | P | Tracking |
 | GET, PUT | `/activity/goals`; GET `/activity/summary`, `/sleep/summary` | P | Goals, summaries |
-| POST, DELETE | `/cycle/activation` | P | Opt in; opt out and erase |
-| CRUD | `/cycle/cycles`, `/cycle/symptoms`; GET `/cycle/estimate` | P (opted in) | Cycle tracking |
 
-### AI assistant
+**Cycle log, as built.** Optional and off by default. Only the patient can read it: it is in no
+sharing scope, no assistant tool and no SOS view. Entries are encrypted.
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET, POST | `/ai/conversations` | P | List, create |
-| GET, DELETE | `/ai/conversations/{id}` | P | Read, delete |
-| POST | `/ai/conversations/{id}/messages` | P | Send; streamed through server-sent events |
-| GET, PUT | `/ai/context-preferences` | P | Which data it may use |
-| POST | `/ai/reports/{record_id}/explain` | P | Explain a report |
+| GET | `/patient/cycle` | P | Whether it is on, entries, and a summary counted from them |
+| PUT | `/patient/cycle` | P | Turn on; body `{"accept": true}` is the separate consent |
+| DELETE | `/patient/cycle` | P | Turn off and delete every entry |
+| PUT | `/patient/cycle/logs/{day}` | P (turned on) | Save a day: `flow`, `symptoms`, `notes` |
+| DELETE | `/patient/cycle/logs/{day}` | P (turned on) | Delete a day |
+
+The summary gives the last period start and, from two full cycles, the average, shortest and
+longest length. It does not predict periods or fertile days. Errors: 403 `not_enabled`, 422
+`bad_day` (future, or older than two years).
+
+### AI assistant
+
+As built. One conversation per patient; no streaming, report explanation or knowledge sources.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/patient/assistant` | P | `configured` (server has a key), consent, messages |
+| PUT | `/patient/assistant/consent` | P | Agree; `use_health_data` chooses whether it may read the patient's data |
+| DELETE | `/patient/assistant/consent` | P | Turn off and delete the conversation |
+| POST | `/patient/assistant/messages` | P (agreed) | Ask; returns the question and reply. 20 per 10 minutes |
+| DELETE | `/patient/assistant/messages` | P | Delete the conversation |
+
+Every reply has a `kind`: `answer` (written by the model), `urgent` (fixed emergency text; the
+model's answer is never shown) or `refused` (fixed text, because a draft failed the output check
+twice), and `tools_used`, the data it read. Order of work for one question:
+
+1. Urgent check on the message: keyword rules, then a one-word model review. Either gives the
+   fixed reply. The rules work without a key.
+2. The model answers, with five read-only tools bound to the logged-in patient. There is no tool
+   that writes, books, messages or starts an SOS, and none that takes a patient ID.
+3. Output check on the draft: rules for diagnosis, doses, medicine changes, predictions, claimed
+   actions and numbers not found in the tool results; then a one-word model review. A failed draft
+   is rewritten once, then replaced by the fixed refusal.
+
+Errors: 403 `consent_needed`, 503 `assistant_not_configured`, 503 `assistant_unavailable`.
 
 ### Emergency
 

@@ -10,6 +10,7 @@ say nothing about detecting illness in real people.
 
 import argparse
 import json
+import math
 import random
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -63,13 +64,18 @@ class Person:
     events: list[Event]
 
 
-def make_person(rng: random.Random) -> Person:
+def make_person(rng: random.Random, missing: float = MISSING, faults: float = 0.0) -> Person:
+    """`faults` is the share of readings replaced by a far-out value from a day the device
+    recorded only partly. Such days are marked as not usable, as the import marks them."""
     usual = {m: rng.gauss(mu, sd) for m, (mu, sd, *_) in PEOPLE.items()}
     series: dict[str, dict[date, Day]] = {m: {} for m in PEOPLE}
     for offset in range(DAYS):
         day = START + timedelta(days=offset)
         for metric, (_, _, noise, lowest, highest) in PEOPLE.items():
-            if rng.random() >= MISSING:
+            if faults and metric in engine.CONCERN and rng.random() < faults:
+                off = usual[metric] + rng.uniform(4, 8) * noise * engine.CONCERN[metric]
+                series[metric][day] = Day(min(max(off, lowest), highest), ok=False)
+            elif rng.random() >= missing:
                 value = usual[metric] + rng.gauss(0, noise)
                 series[metric][day] = Day(min(max(value, lowest), highest))
     events = []
@@ -183,6 +189,91 @@ def interval(per_person: list[dict[str, float]], key: str, rng: random.Random) -
     return [values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]]
 
 
+def _f1(counts: dict[str, float]) -> float:
+    if not counts["alerts"] or not counts["events"] or not counts["detected"]:
+        return 0.0
+    precision = counts["true_alerts"] / counts["alerts"]
+    recall = counts["detected"] / counts["events"]
+    return 2 * precision * recall / (precision + recall)
+
+
+def wilcoxon(first: list[float], second: list[float]) -> dict[str, float | int | None]:
+    """Paired Wilcoxon signed-rank test, two-sided, normal approximation with tie correction."""
+    differences = [a - b for a, b in zip(first, second, strict=True) if a != b]
+    n = len(differences)
+    if n < 10:
+        return {"pairs_that_differ": n, "w_plus": None, "p": None}
+    ordered = sorted(differences, key=abs)
+    ranks = [0.0] * n
+    ties = 0.0
+    start = 0
+    while start < n:
+        stop = start
+        while stop + 1 < n and abs(ordered[stop + 1]) == abs(ordered[start]):
+            stop += 1
+        for index in range(start, stop + 1):
+            ranks[index] = (start + stop) / 2 + 1
+        size = stop - start + 1
+        ties += size**3 - size
+        start = stop + 1
+    w_plus = sum(rank for rank, value in zip(ranks, ordered, strict=True) if value > 0)
+    mean = n * (n + 1) / 4
+    spread = math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - ties / 48)
+    z = (w_plus - mean) / spread
+    return {
+        "pairs_that_differ": n,
+        "w_plus": round(w_plus, 1),
+        "p": math.erfc(abs(z) / math.sqrt(2)),
+    }
+
+
+def _judge(people: list[Person], method: Method) -> list[dict[str, float]]:
+    judged = [START + timedelta(days=offset) for offset in range(WARM_UP, DAYS)]
+    return [score(person, [day for day in judged if method(person, day)]) for person in people]
+
+
+def _trusting(person: Person) -> Person:
+    """The same person with every reading treated as usable: the engine without its quality gate."""
+    series = {m: {d: Day(v.value) for d, v in days.items()} for m, days in person.series.items()}
+    return Person(series, person.events)
+
+
+def extras(people: list[Person]) -> dict[str, object]:
+    """Significance of the main comparison, and how the methods cope with worse data."""
+    both = methods(2.0)
+    baseline, proposed = both["B personal baseline"], both["P proposed (attention or higher)"]
+    by_baseline, by_proposed = _judge(people, baseline), _judge(people, proposed)
+    false_alerts = lambda rows: [row["alerts"] - row["true_alerts"] for row in rows]  # noqa: E731
+    paired = {
+        "false_alerts_per_person": wilcoxon(false_alerts(by_proposed), false_alerts(by_baseline)),
+        "recall_per_person": wilcoxon(
+            [row["detected"] / row["events"] for row in by_proposed],
+            [row["detected"] / row["events"] for row in by_baseline],
+        ),
+        "f1_per_person": wilcoxon(
+            [_f1(row) for row in by_proposed], [_f1(row) for row in by_baseline]
+        ),
+    }
+    missing: dict[str, object] = {}
+    for share in (0.0, 0.1, 0.25, 0.5):
+        rng = random.Random(SEED + 1)  # noqa: S311 - the same people at every level
+        sparse = [make_person(rng, missing=share) for _ in range(USERS)]
+        missing[f"{round(share * 100)}%"] = {
+            name: summarise(_judge(sparse, method))
+            for name, method in (("B personal baseline", baseline), ("P proposed", proposed))
+        }
+    rng = random.Random(SEED + 2)  # noqa: S311
+    faulty = [make_person(rng, faults=0.03) for _ in range(USERS)]
+    trusting = [_trusting(person) for person in faulty]
+    reliability = {
+        "P proposed, using data quality": summarise(_judge(faulty, proposed)),
+        "P proposed, ignoring data quality": summarise(_judge(trusting, proposed)),
+        "B personal baseline, using data quality": summarise(_judge(faulty, baseline)),
+        "B personal baseline, ignoring data quality": summarise(_judge(trusting, baseline)),
+    }
+    return {"paired_tests": paired, "missing_data": missing, "faulty_readings": reliability}
+
+
 def run() -> dict[str, object]:
     rng = random.Random(SEED)  # noqa: S311 - a simulation, not security
     people = [make_person(rng) for _ in range(USERS)]
@@ -210,6 +301,7 @@ def run() -> dict[str, object]:
         "events_that_should_alert": sum(e.real for e in events),
         "events_that_should_not": sum(not e.real for e in events),
         "results": results,
+        "extras": extras(people),
     }
 
 
@@ -220,7 +312,7 @@ def _cell(value: object) -> str:
 def markdown(report: dict[str, object]) -> str:
     results: dict[str, dict[str, object]] = report["results"]  # type: ignore[assignment]
     lines = [
-        "# Week 4 experiment: synthetic people with injected events",
+        "# Experiment: synthetic people with injected events",
         "",
         "Produced by `python -m research.experiment`. Do not edit by hand.",
         "",
@@ -272,6 +364,60 @@ def markdown(report: dict[str, object]) -> str:
             f"| {method} | {z} | {_cell(row['precision'])} | {_cell(row['recall'])} | "
             f"{_cell(row['f1'])} | {_cell(row['false_alerts_per_user_week'])} |"
         )
+    extra: dict[str, dict[str, dict[str, object]]] = report["extras"]  # type: ignore[assignment]
+    lines += [
+        "",
+        "## Is the difference between methods more than chance?",
+        "",
+        "Paired Wilcoxon signed-rank test over the same people, proposed (attention or higher) "
+        "against personal baseline, z = 2, two-sided.",
+        "",
+        "W+ is the rank sum of the people for whom the proposed method had the higher value: "
+        "0 means it was lower for every person who differed. So the proposed method raised "
+        "fewer false alerts and had a higher F1, and it also found fewer of the injected events "
+        "(lower recall). All three differences are unlikely to be chance in this simulation.",
+        "",
+        "| Measure per person | People who differ | W+ | p |",
+        "|---|---|---|---|",
+    ]
+    for name, test in extra["paired_tests"].items():
+        p = test["p"]
+        shown = "n/a" if p is None else ("< 0.001" if p < 0.001 else f"{p:.3f}")  # type: ignore[operator]
+        lines.append(
+            f"| {name.replace('_', ' ')} | {test['pairs_that_differ']} | {_cell(test['w_plus'])} "
+            f"| {shown} |"
+        )
+    lines += [
+        "",
+        "## With days missing",
+        "",
+        "The same simulated people with a share of all readings removed at random.",
+        "",
+        "| Readings missing | Method | Precision | Recall | F1 | False alerts per user-week |",
+        "|---|---|---|---|---|---|",
+    ]
+    for share, by_method in extra["missing_data"].items():
+        for name, row in by_method.items():  # type: ignore[attr-defined]
+            lines.append(
+                f"| {share} | {name} | {_cell(row['precision'])} | {_cell(row['recall'])} | "
+                f"{_cell(row['f1'])} | {_cell(row['false_alerts_per_user_week'])} |"
+            )
+    lines += [
+        "",
+        "## With faulty readings: does the data-quality check matter?",
+        "",
+        '3% of readings replaced by a far-out value from a partly recorded day. "Using data '
+        'quality" skips days marked as partial, as the app does; "ignoring" treats every '
+        "reading as good.",
+        "",
+        "| Method | Precision | Recall | F1 | False alerts per user-week |",
+        "|---|---|---|---|---|",
+    ]
+    for name, row in extra["faulty_readings"].items():
+        lines.append(
+            f"| {name} | {_cell(row['precision'])} | {_cell(row['recall'])} | {_cell(row['f1'])} "
+            f"| {_cell(row['false_alerts_per_user_week'])} |"
+        )
     lines += [
         "",
         "## Limits of this result",
@@ -283,6 +429,9 @@ def markdown(report: dict[str, object]) -> str:
         "engine's settings were fixed before this script was first run and were not tuned on it.",
         "- The proposed method raises fewer alerts by waiting for agreement or a second day, so "
         "it misses more small, short changes than the baseline method does.",
+        "- The faulty readings are marked as partial by construction, so the data-quality "
+        "comparison shows what the check is worth when it works, not how often it works on "
+        "real data.",
         "- Fixed limits are generic numbers used only for comparison. They are not clinical "
         "guidance.",
         '- Permitted wording: "detected injected deviations in simulated data with precision '

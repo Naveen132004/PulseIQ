@@ -26,6 +26,7 @@ from app.models.patient import (
     Surgery,
     Symptom,
 )
+from app.models.personal import AssistantConsent, ChatMessage, CycleConsent, CycleLog
 from app.models.safety import Alert, SosAcknowledgement, SosEvent
 
 __all__ = [
@@ -33,13 +34,17 @@ __all__ = [
     "Alert",
     "Allergy",
     "Appointment",
+    "AssistantConsent",
     "AuditLog",
     "AvailabilityRule",
     "Base",
+    "ChatMessage",
     "Consent",
     "ConsentReport",
     "ConsentRequest",
     "Consultation",
+    "CycleConsent",
+    "CycleLog",
     "DailySummary",
     "Department",
     "DoctorProfile",

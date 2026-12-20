@@ -18,6 +18,7 @@ dependencies = [
   "cryptography>=45",
   "python-multipart>=0.0.20",
   "email-validator>=2.2,<3",
+  "anthropic>=1,<2",
 ]
 
 [dependency-groups]
@@ -68,7 +69,15 @@ source_modules = ["app.services.sos"]
 forbidden_modules = ["app.agents", "app.intelligence"]
 
 [[tool.importlinter.contracts]]
-name = "The assistant cannot bypass the policy layer"
+name = "The assistant reads data only through services"
 type = "forbidden"
 source_modules = ["app.agents"]
-forbidden_modules = ["app.repositories", "app.services.sos"]
+forbidden_modules = ["app.repositories"]
+# Services use repositories; the assistant itself must not import them.
+allow_indirect_imports = "true"
+
+[[tool.importlinter.contracts]]
+name = "The assistant cannot reach SOS, even indirectly"
+type = "forbidden"
+source_modules = ["app.agents"]
+forbidden_modules = ["app.services.sos"]

@@ -503,3 +503,108 @@ test("an SOS link that is wrong or expired says so", async () => {
   open("/sos/bad");
   expect(await screen.findByRole("alert")).toHaveTextContent("not valid or has expired");
 });
+
+test("the assistant asks for agreement first and labels who wrote each reply", async () => {
+  const state = {
+    configured: true,
+    consent: null as { use_health_data: boolean; accepted_at: string } | null,
+    messages: [] as object[],
+  };
+  const reply = (
+    id: string,
+    role: string,
+    kind: string,
+    content: string,
+    tools: string[] = [],
+  ) => ({
+    id,
+    role,
+    kind,
+    content,
+    tools_used: tools,
+    created_at: "2026-12-20T10:00:00Z",
+  });
+  const calls = serve({
+    ...loggedIn,
+    "GET /patient/assistant": () => Response.json(state),
+    "PUT /patient/assistant/consent": () => {
+      state.consent = { use_health_data: true, accepted_at: "2026-12-20T10:00:00Z" };
+      return Response.json(state);
+    },
+    "POST /patient/assistant/messages": () => {
+      state.messages = [
+        reply("1", "user", "question", "How is my heart rate?"),
+        reply("2", "assistant", "answer", "It was 80 bpm on 19 December.", ["get_alerts"]),
+        reply("3", "user", "question", "I have chest pain"),
+        reply("4", "assistant", "urgent", "This may be an emergency. Call 112 now."),
+      ];
+      return Response.json([], { status: 201 });
+    },
+  });
+  open("/app/assistant");
+  expect(await screen.findByText(/sent to an AI service outside PulseIQ/)).toBeVisible();
+  expect(screen.queryByLabelText("Your question")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "I agree, turn the assistant on" }));
+
+  fireEvent.change(await screen.findByLabelText("Your question"), {
+    target: { value: "How is my heart rate?" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Ask" }));
+  expect(await screen.findByText("It was 80 bpm on 19 December.")).toBeVisible();
+  expect(screen.getByText(/Written by AI. It can be wrong.*It read: your alerts\./)).toBeVisible();
+  expect(screen.getByText("Fixed safety message. Not written by AI.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Call 112" })).toHaveAttribute("href", "tel:112");
+  expect(screen.getByRole("link", { name: "Open SOS" })).toHaveAttribute("href", "/app/sos");
+  expect(calls).toContain("PUT /patient/assistant/consent");
+});
+
+test("the assistant says so when the server has no AI key", async () => {
+  serve({
+    ...loggedIn,
+    "GET /patient/assistant": () =>
+      Response.json({
+        configured: false,
+        consent: { use_health_data: false, accepted_at: "2026-12-20T10:00:00Z" },
+        messages: [],
+      }),
+  });
+  open("/app/assistant");
+  expect(await screen.findByText(/not set up on this server yet/)).toBeVisible();
+});
+
+test("the cycle log is off until turned on and explains who can see it", async () => {
+  const state = {
+    enabled: false,
+    enabled_at: null as string | null,
+    logs: [] as object[],
+    summary: null as object | null,
+  };
+  const calls = serve({
+    ...loggedIn,
+    "GET /patient/cycle": () => Response.json(state),
+    "PUT /patient/cycle": () => {
+      Object.assign(state, {
+        enabled: true,
+        enabled_at: "2026-12-20T10:00:00Z",
+        logs: [{ day: "2026-12-18", flow: "medium", symptoms: ["cramps"], notes: null }],
+        summary: {
+          last_period_start: "2026-12-18",
+          cycles_counted: 1,
+          average_cycle_days: null,
+          shortest_cycle_days: null,
+          longest_cycle_days: null,
+        },
+      });
+      return Response.json(state);
+    },
+  });
+  open("/app/cycle");
+  expect(await screen.findByText(/Doctors can't, even ones you share/)).toBeVisible();
+  expect(screen.queryByText("Log a day")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Turn the cycle log on" }));
+  expect(await screen.findByText("Log a day")).toBeVisible();
+  expect(screen.getByText("Needs two full cycles")).toBeVisible();
+  expect(screen.getByText(/does not predict periods or fertile days/)).toBeVisible();
+  expect(screen.getByText(/Medium/, { selector: "div" })).toHaveTextContent("Cramps");
+  expect(calls).toContain("PUT /patient/cycle");
+});

@@ -9,6 +9,7 @@ from app.api.v1 import (
     hospital,
     patient,
     patient_care,
+    personal,
     records,
     safety,
 )
@@ -20,6 +21,7 @@ for module in (
     records,
     health_data,
     safety,
+    personal,
     patient_care,
     directory,
     doctor,

@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 os.environ["ENVIRONMENT"] = "test"
 os.environ["POSTGRES_DB"] = "pulseiq_test"
 os.environ["S3_BUCKET"] = "pulseiq-test"
+os.environ["ANTHROPIC_API_KEY"] = ""  # tests never call the real AI service
 
 # Unit tests need settings but no running services. Real values, when present, win.
 for key, value in {
