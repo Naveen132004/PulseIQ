@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/architecture/05-frontend-structure.md, section 5.4 */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-navy: #0f2740;
+  --color-muted: #475569;
+  --color-teal: #0f766e;
+  --color-teal-dark: #115e59;
+  --color-cyan-soft: #ddf1f4;
+  --color-surface: #ffffff;
+  --color-canvas: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-attention: #b45309;
+  /* High-priority alerts and SOS only */
+  --color-critical: #b91c1c;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-navy antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal;
+  }
+}

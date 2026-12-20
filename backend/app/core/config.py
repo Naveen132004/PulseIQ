@@ -1,0 +1,53 @@
+"""Application settings. Every value comes from the environment; secrets have no defaults."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(extra="ignore")
+
+    environment: Literal["development", "test", "production"] = "development"
+    log_level: str = "INFO"
+    cors_origins: list[str] = []
+
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_user: str
+    postgres_password: SecretStr
+    postgres_db: str
+
+    redis_host: str = "localhost"
+    redis_port: int = 6379
+    redis_password: SecretStr
+
+    s3_endpoint_url: str
+    s3_access_key: str
+    s3_secret_key: SecretStr
+    s3_bucket: str = "pulseiq-private"
+    s3_region: str = "us-east-1"
+
+    @property
+    def database_url(self) -> URL:
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.postgres_user,
+            password=self.postgres_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )
+
+    @property
+    def redis_url(self) -> str:
+        password = self.redis_password.get_secret_value()
+        return f"redis://:{password}@{self.redis_host}:{self.redis_port}/0"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

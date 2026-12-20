@@ -1,0 +1,120 @@
+# 11. Roadmap, Dependencies and Risks
+
+## 11.1 Phased roadmap
+
+Assumes about 16 weeks and a small team. **Change the weeks to match your college deadline**; the order matters more than the dates.
+
+| Phase | Weeks | Scope | Exit test |
+|---|---|---|---|
+| **0. Setup** | 1 | Repository, Docker stack, CI, migrations, design tokens, **Health Connect spike on your actual watch**, literature review begins | A fresh clone starts with one command; real readings seen from the watch, or the fallback is chosen |
+| **1. Foundation** | 2–5 | Authentication, roles, consent and policy engine, patient profile, records, doctor and hospital dashboards, verification, appointments | Two patients and two doctors: a doctor sees only consented data; every endpoint passes the role test matrix |
+| **2. Health management** | 6–9 | Mobile app, Health Connect sync, measurement pipeline, reliability checks, dashboard, food, water, sleep, exercise, timeline, baselines | Repeated sync creates no duplicates; baseline states are correct |
+| **3. Intelligence and care** | 10–13 | Detectors, context, alerts, explanations, notifications, SOS, AI assistant, women's health | Alerts trace to evidence; SOS passes failure tests; assistant passes the safety set |
+| **4. Finalisation** | 14–16 | Experiments, security review, PDF reports, deployment, report, presentation | Results reproducible from one script; demo rehearsed |
+
+Two items start early on purpose: **evaluation data preparation in week 6**, so experiments are not squeezed at the end, and **final report writing in Phase 1**.
+
+### Build order within Phase 1
+
+1. Database, configuration, authentication
+2. Policy engine and authorisation tests
+3. Patient profile and records
+4. Doctor profile, verification, consent
+5. Hospital, departments
+6. Appointments and consultations
+
+### If time runs short, cut in this order
+
+iOS → prescription records → SMS → nutrition suggestions → PDF reports → women's health module (reduce to basic logging).
+
+**Never cut:** policy engine, reliability assessment, baselines, context engine, explanations, evaluation, SOS core.
+
+## 11.2 Module coverage
+
+| Module | Phase | Module | Phase |
+|---|---|---|---|
+| 1 Patient | 1–2 | 8 Exercise, sleep, water | 2 |
+| 2 Doctor | 1, insights in 3 | 9 Women's health | 3 |
+| 3 Hospital | 1 | 10 SOS | 3 |
+| 4 Wearables | 0 spike, 2 | 11 Appointments | 1 |
+| 5 Monitoring engine | 2–3 | 12 Notifications | In-app 1, push 3 |
+| 6 AI assistant | 3 | 13 Analytics, reports | 2, 4 |
+
+## 11.3 External accounts and devices
+
+| Item | Needed for | Cost | When | Without it |
+|---|---|---|---|---|
+| Physical Android phone (Android 10+ recommended) | Health Connect, push, GPS | Own device | Phase 0 | Manual entry only |
+| Watch whose companion app writes to Health Connect | Real readings | Own device | Phase 0 | Use phone steps, or a Health Connect test writer labelled as sample |
+| LLM access | Assistant | Depends on choice, see R1 | Phase 3 | Fixture responses |
+| Firebase project | Push | Free tier | Phase 3 | In-app only |
+| SMS gateway and DLT registration | Real SMS in India | Paid | Optional | Console provider, push, phone's own SMS app |
+| Google Play Console | Public release only | Paid | Not needed | Install the APK directly |
+| Mac, iPhone, Apple Developer account | HealthKit | Paid | Optional | iOS adapter stays unimplemented and is documented as such |
+| Cloud host and domain | Deployment | Low or student credits | Phase 4 | Local demonstration |
+
+## 11.4 Device permissions (Android)
+
+| Permission | Feature | If denied |
+|---|---|---|
+| Health Connect read, per data type | Sync | Other types still work |
+| `READ_HEALTH_DATA_HISTORY` | Data older than 30 days before the first grant | Baseline starts from 30 days |
+| `READ_HEALTH_DATA_IN_BACKGROUND` | Background sync | Sync when the app opens |
+| Notifications | Push | In-app centre |
+| Location while in use | SOS | SOS sends without location |
+| Camera and files | Report upload | Other picker |
+| Biometric | App lock | PIN |
+
+The app uses the dialer for 112, so it needs no call permission. Health Connect change tokens expire after 30 days; the app falls back to a full re-read, which is safe because ingestion is idempotent.
+
+## 11.5 Risks
+
+| # | Risk | Severity | Response |
+|---|---|---|---|
+| R1 | **Gemini API terms (effective 23 March 2026)** prohibit use in clinical practice or to provide medical advice, say not to submit sensitive or personal information to the unpaid service, and bar apps likely to be used by under-18s | **High** | Education-only assistant; synthetic data only on the free tier; restrict PulseIQ to adults. Report explanation is the closest to the line. For real personal data use a paid tier after reading the terms in full, or a locally hosted open model through the same interface |
+| R2 | **Watch does not write to Health Connect.** No official confirmation was found for boAt, Noise or realme; a boAt page mentions Google Fit and Apple Health instead | **High** | Test your exact watch in week 1; do not claim support for an untested brand |
+| R3 | No labelled health-anomaly data | **High** | Injection protocol in [10-research-strategy.md](../research/10-research-strategy.md) |
+| R4 | Scope: 13 modules, 4 interfaces, 2 platforms | **High** | Must/should/could priorities and the cut list |
+| R5 | Unauthorised access to health data | High | One policy engine, full role matrix tests, repository functions that require a patient ID |
+| R6 | SMS needs DLT registration of sender and templates; whether an individual student can register is unclear | Medium | Provider adapter; ask the gateway; SMS is not on the critical path |
+| R7 | SOS fails when relied on | High | Outbox, retries, honest failure state, 112 always available, described as a prototype |
+| R8 | LLM gives unsafe or invented answers | High | Guardrails, citations, number check, fixed red-flag response |
+| R9 | Prompt injection in uploaded reports | Medium | Read-only tools, untrusted-text handling, tests |
+| R10 | Phone makers stop background sync | Medium | Sync on open; show last sync clearly |
+| R11 | Too many alerts | Medium | Episode grouping, rate limits, false-alert metric |
+| R12 | OCR misreads a lab value | Medium | Patient confirms text; show the source beside the answer |
+| R13 | DPDP duties. Rules notified November 2025, with most obligations reported to start 18 months later, around May 2027 | Medium | Consent, erasure and access logs built in; synthetic data in the demo; make no compliance claim |
+| R14 | **This project folder is inside OneDrive.** Syncing `node_modules` and build files causes locks and slow installs | Medium | Develop in `C:\dev\pulseiq` with Git; keep documents here if you like |
+
+## 11.6 Testing by phase
+
+| Type | Tool | Starts |
+|---|---|---|
+| Backend unit and integration | pytest with a real PostgreSQL container | Phase 0 |
+| Authorisation matrix | Generated pytest cases, endpoint × role | Phase 1 |
+| Web | Vitest, Testing Library, Playwright | Phase 1 |
+| Mobile | Jest; scripted checks on a device | Phase 2 |
+| Engine | pytest, Hypothesis, replay suite | Phase 2 |
+| Assistant safety | Fixed question set | Phase 3 |
+| Performance | Locust | Phase 4 |
+
+## 11.7 Decisions needed from you
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Submission date and team size | Needed to fix the calendar and cut list |
+| 2 | Phone and exact watch model | Needed for the week 1 test |
+| 3 | Platforms | Android and web; iOS as documented future work |
+| 4 | LLM | Gemini free tier with synthetic data only |
+| 5 | SMS | Simulated and labelled as such; real push |
+| 6 | Platform admin role | Add it, with a minimal screen |
+| 7 | Code location | Outside OneDrive |
+
+## 11.8 Sources checked on 20 December 2026
+
+- Health Connect: [read data](https://developer.android.com/health-and-fitness/health-connect/read-data), [FAQ](https://developer.android.com/health-and-fitness/guides/health-connect/frequently-asked-questions)
+- Gemini: [additional terms](https://aistudio.google.com/docs/terms), [pricing](https://ai.google.dev/gemini-api/docs/pricing)
+- boAt: [ProGear app](https://www.boat-lifestyle.com/pages/the-boat-progear-app)
+- DPDP Rules: [SCC Online summary](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/), [India Briefing](https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html/) (secondary sources; read the gazette)
+- DLT: [Plivo](https://www.plivo.com/docs/sms/concepts/dlt-registration-process), [Infobip](https://www.infobip.com/docs/essentials/asia-registration/dlt-registration)
+- Data sets: [LifeSnaps](https://zenodo.org/records/6832186), [PMData](https://datasets.simula.no/pmdata)

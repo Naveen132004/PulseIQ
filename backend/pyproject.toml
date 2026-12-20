@@ -1,0 +1,67 @@
+[project]
+name = "pulseiq-backend"
+version = "0.1.0"
+description = "PulseIQ API and background workers"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.168,<1",
+  "uvicorn[standard]>=0.58,<1",
+  "pydantic-settings>=2.16,<3",
+  "sqlalchemy>=2.1,<2.2",
+  "alembic>=1.20,<2",
+  "psycopg[binary]>=3.3,<4",
+  "celery[redis]>=5.7,<6",
+  "boto3>=1.45,<2",
+  "structlog>=26.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2,<10", "pytest-cov", "httpx2", "ruff>=0.17,<0.18", "mypy", "import-linter", "celery-types", "boto3-stubs[s3]"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs PostgreSQL, Redis and object storage"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app"]
+
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "Layers only depend downwards"
+type = "layers"
+layers = ["app.api", "app.services", "app.repositories", "app.models"]
+
+[[tool.importlinter.contracts]]
+name = "The API never runs the monitoring engine directly"
+type = "forbidden"
+source_modules = ["app.api"]
+forbidden_modules = ["app.intelligence"]
+
+[[tool.importlinter.contracts]]
+name = "SOS is independent of AI and anomaly detection"
+type = "forbidden"
+source_modules = ["app.services.sos"]
+forbidden_modules = ["app.agents", "app.intelligence"]
+
+[[tool.importlinter.contracts]]
+name = "The assistant cannot bypass the policy layer"
+type = "forbidden"
+source_modules = ["app.agents"]
+forbidden_modules = ["app.repositories", "app.services.sos"]
