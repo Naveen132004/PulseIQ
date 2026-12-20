@@ -105,12 +105,13 @@ def upload(
 
 
 def read_file(
-    db: Session, patient: PatientProfile, report_id: uuid.UUID
+    db: Session, patient: PatientProfile, report_id: uuid.UUID, reader: uuid.UUID | None = None
 ) -> tuple[MedicalReport, bytes]:
+    """`reader` is the user opening the file when it isn't the patient."""
     report = get_item(db, MedicalReport, patient.id, report_id)
     stored = get_storage().get_object(Bucket=get_settings().s3_bucket, Key=report.storage_key)
     content = decrypt(stored["Body"].read(), report.storage_key)
-    audit.record(db, "report.opened", patient.user_id, report.id)
+    audit.record(db, "report.opened", reader or patient.user_id, report.id)
     db.commit()
     return report, content
 

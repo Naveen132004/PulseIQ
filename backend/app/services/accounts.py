@@ -1,6 +1,7 @@
 """Registration, login and session lifecycle."""
 
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -18,8 +19,23 @@ from app.core.security import (
     new_refresh_token,
     verify_password,
 )
-from app.models import PatientProfile, RoleCode, User, UserSession
-from app.schemas.accounts import PRIVACY_VERSION, RegisterPatient, SessionOut
+from app.models import (
+    Base,
+    DoctorProfile,
+    Hospital,
+    PatientProfile,
+    RoleCode,
+    User,
+    UserSession,
+)
+from app.schemas.accounts import (
+    PRIVACY_VERSION,
+    Register,
+    RegisterDoctor,
+    RegisterHospital,
+    RegisterPatient,
+    SessionOut,
+)
 from app.services import audit
 
 REUSE_GRACE = timedelta(seconds=10)
@@ -48,9 +64,15 @@ def _issue(db: Session, user: User, family: uuid.UUID, user_agent: str | None) -
     return Tokens(create_access_token(AccessClaims(user.id, family)), refresh)
 
 
-def register_patient(db: Session, data: RegisterPatient, user_agent: str | None) -> Tokens:
+def _register(
+    db: Session,
+    role: RoleCode,
+    data: Register,
+    user_agent: str | None,
+    make_profile: Callable[[uuid.UUID], Base],
+) -> Tokens:
     user = User(
-        role=RoleCode.PATIENT,
+        role=role,
         email=data.email,
         password_hash=hash_password(data.password),
         privacy_version=PRIVACY_VERSION,
@@ -62,13 +84,52 @@ def register_patient(db: Session, data: RegisterPatient, user_agent: str | None)
     except IntegrityError as exc:
         db.rollback()
         raise AppError(409, "email_taken", "An account with this email already exists.") from exc
-    db.add(
-        PatientProfile(user_id=user.id, full_name=data.full_name, date_of_birth=data.date_of_birth)
-    )
+    db.add(make_profile(user.id))
     audit.record(db, "account.registered", user.id)
     tokens = _issue(db, user, uuid.uuid4(), user_agent)
     db.commit()
     return tokens
+
+
+def register_patient(db: Session, data: RegisterPatient, user_agent: str | None) -> Tokens:
+    return _register(
+        db,
+        RoleCode.PATIENT,
+        data,
+        user_agent,
+        lambda user_id: PatientProfile(
+            user_id=user_id, full_name=data.full_name, date_of_birth=data.date_of_birth
+        ),
+    )
+
+
+def register_doctor(db: Session, data: RegisterDoctor, user_agent: str | None) -> Tokens:
+    """The doctor starts unverified and is hidden from patients until a reviewer approves."""
+    fields = data.model_dump(include={"full_name", "specialization", "registration_no", "council"})
+    return _register(
+        db,
+        RoleCode.DOCTOR,
+        data,
+        user_agent,
+        lambda user_id: DoctorProfile(user_id=user_id, **fields),
+    )
+
+
+def register_hospital(db: Session, data: RegisterHospital, user_agent: str | None) -> Tokens:
+    """The hospital starts pending and is hidden until a platform administrator approves."""
+    return _register(
+        db,
+        RoleCode.HOSPITAL_ADMIN,
+        data,
+        user_agent,
+        lambda user_id: Hospital(
+            admin_user_id=user_id,
+            name=data.hospital_name,
+            address=data.address,
+            city=data.city,
+            phone=data.phone,
+        ),
+    )
 
 
 def login(db: Session, email: str, password: str, user_agent: str | None) -> Tokens:

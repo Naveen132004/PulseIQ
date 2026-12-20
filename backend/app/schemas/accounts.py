@@ -1,10 +1,34 @@
 import uuid
 from datetime import date, datetime
+from enum import StrEnum
 from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field
 
-from app.schemas.common import Name, age_on_today
+from app.schemas.common import (
+    Address,
+    Name,
+    Phone,
+    RegistrationNo,
+    ShortName,
+    Title,
+    age_on_today,
+)
+
+
+class Specialization(StrEnum):
+    GENERAL = "General medicine"
+    CARDIOLOGY = "Cardiology"
+    DERMATOLOGY = "Dermatology"
+    ENDOCRINOLOGY = "Endocrinology"
+    GYNAECOLOGY = "Gynaecology"
+    NEUROLOGY = "Neurology"
+    ORTHOPAEDICS = "Orthopaedics"
+    PAEDIATRICS = "Paediatrics"
+    PSYCHIATRY = "Psychiatry"
+    PULMONOLOGY = "Pulmonology"
+    OTHER = "Other"
+
 
 ADULT_AGE = 18
 PRIVACY_VERSION = "2026-12"
@@ -22,12 +46,29 @@ def _adult(value: date) -> date:
 AdultBirthDate = Annotated[date, AfterValidator(_adult)]
 
 
-class RegisterPatient(BaseModel):
+class Register(BaseModel):
     email: EmailStr
     password: str = Field(min_length=10, max_length=128)
+    accept_privacy: Literal[True]
+
+
+class RegisterPatient(Register):
     full_name: Name
     date_of_birth: AdultBirthDate
-    accept_privacy: Literal[True]
+
+
+class RegisterDoctor(Register):
+    full_name: Name
+    specialization: Specialization
+    registration_no: RegistrationNo
+    council: Name
+
+
+class RegisterHospital(Register):
+    hospital_name: Title
+    address: Address
+    city: ShortName
+    phone: Phone
 
 
 class Login(BaseModel):

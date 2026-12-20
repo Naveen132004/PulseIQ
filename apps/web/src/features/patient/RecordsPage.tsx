@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { api, send, unwrap, type Schemas } from "../../api/client";
+import { api, download, send, unwrap, type Schemas } from "../../api/client";
 import { formatDate, formValues } from "../../components/format";
 import { linkButton } from "../../components/styles";
 import { Button, ErrorMessage, Loaded, Section } from "../../components/ui";
@@ -19,20 +19,12 @@ const formatSize = (bytes: number) =>
     ? `${Math.max(1, Math.round(bytes / 1024))} KB`
     : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
-async function download(report: Report) {
-  const response = await send("GET", `/patient/records/${report.id}/content`);
-  const url = URL.createObjectURL(await response.blob());
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = report.filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
-}
-
 function ReportRow({ report }: { report: Report }) {
   const client = useQueryClient();
   const [editing, setEditing] = useState(false);
-  const open = useMutation({ mutationFn: () => download(report) });
+  const open = useMutation({
+    mutationFn: () => download(`/patient/records/${report.id}/content`, report.filename),
+  });
   if (editing) return <ReportForm report={report} onDone={() => setEditing(false)} />;
   return (
     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -67,7 +59,9 @@ function ReportRow({ report }: { report: Report }) {
           name={report.title}
           onDelete={async () => {
             await send("DELETE", `/patient/records/${report.id}`);
-            await client.invalidateQueries({ queryKey: ["patient", "records"] });
+            await client.invalidateQueries({
+              queryKey: ["patient", "records"],
+            });
           }}
         />
       </div>

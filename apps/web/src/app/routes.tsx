@@ -1,15 +1,24 @@
 import { Link, type RouteObject } from "react-router";
 
+import { AdminPage } from "../features/admin/AdminPage";
 import { LoginPage, RegisterPage } from "../features/auth/AuthPages";
 import { PrivacyPage } from "../features/auth/PrivacyPage";
-import { RequirePatient } from "../features/auth/session";
+import { RequireRole } from "../features/auth/session";
 import { SettingsPage } from "../features/auth/SettingsPage";
+import { AppointmentsPage } from "../features/care/AppointmentsPage";
+import { BookPage } from "../features/care/BookPage";
+import { FindDoctorsPage } from "../features/care/FindDoctorsPage";
+import { SharingPage } from "../features/care/SharingPage";
+import { DoctorHome } from "../features/doctor/DoctorHome";
+import { DoctorProfilePage } from "../features/doctor/DoctorProfilePage";
+import { PatientViewPage } from "../features/doctor/PatientViewPage";
 import { HomePage } from "../features/home/HomePage";
+import { HospitalPage } from "../features/hospital/HospitalPage";
 import { OverviewPage } from "../features/patient/OverviewPage";
 import { ProfilePage } from "../features/patient/ProfilePage";
 import { RecordsPage } from "../features/patient/RecordsPage";
 import { StatusPage } from "../features/status/StatusPage";
-import { PatientLayout, PublicLayout } from "./Layouts";
+import { AreaLayout, PublicLayout } from "./Layouts";
 
 function MessagePage({ title, text }: { title: string; text: string }) {
   return (
@@ -29,23 +38,61 @@ const errorElement = (
   </main>
 );
 
-export const routes: RouteObject[] = [
-  {
-    path: "/app",
-    element: <PatientLayout />,
+/** One kind of account: its pages in the menu, plus pages reached from them. */
+function area(
+  path: string,
+  role: string,
+  menu: [path: string, label: string, page: RouteObject["element"]][],
+  inner: RouteObject[] = [],
+): RouteObject {
+  const settings = [...menu, ["settings", "Settings", <SettingsPage />] as (typeof menu)[number]];
+  return {
+    path,
+    element: (
+      <AreaLayout
+        pages={settings.map(([p, label]) => [`${path}/${p}`.replace(/\/$/, ""), label])}
+      />
+    ),
     errorElement,
     children: [
       {
-        element: <RequirePatient />,
+        element: <RequireRole role={role} />,
         children: [
-          { index: true, element: <OverviewPage /> },
-          { path: "profile", element: <ProfilePage /> },
-          { path: "records", element: <RecordsPage /> },
-          { path: "settings", element: <SettingsPage /> },
+          ...settings.map(([p, , element]) =>
+            p ? { path: p, element } : { index: true, element },
+          ),
+          ...inner,
         ],
       },
     ],
-  },
+  };
+}
+
+export const routes: RouteObject[] = [
+  area(
+    "/app",
+    "patient",
+    [
+      ["", "Overview", <OverviewPage />],
+      ["profile", "Health profile", <ProfilePage />],
+      ["records", "Records", <RecordsPage />],
+      ["doctors", "Doctors", <FindDoctorsPage />],
+      ["appointments", "Appointments", <AppointmentsPage />],
+      ["sharing", "Sharing", <SharingPage />],
+    ],
+    [{ path: "doctors/:doctorId", element: <BookPage /> }],
+  ),
+  area(
+    "/doctor",
+    "doctor",
+    [
+      ["", "Appointments", <DoctorHome />],
+      ["profile", "Profile", <DoctorProfilePage />],
+    ],
+    [{ path: "patients/:patientId", element: <PatientViewPage /> }],
+  ),
+  area("/hospital", "hospital_admin", [["", "Hospital", <HospitalPage />]]),
+  area("/admin", "platform_admin", [["", "Reviews", <AdminPage />]]),
   {
     element: <PublicLayout />,
     errorElement,
@@ -53,6 +100,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: "login", element: <LoginPage /> },
       { path: "register", element: <RegisterPage /> },
+      { path: "register/doctor", element: <RegisterPage kind="doctor" /> },
+      { path: "register/hospital", element: <RegisterPage kind="hospital" /> },
       { path: "privacy", element: <PrivacyPage /> },
       { path: "status", element: <StatusPage /> },
       {
