@@ -3,13 +3,18 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
+# Tests never touch development data: they use their own database, bucket and rate limits.
+os.environ["ENVIRONMENT"] = "test"
+os.environ["POSTGRES_DB"] = "pulseiq_test"
+os.environ["S3_BUCKET"] = "pulseiq-test"
+
 # Unit tests need settings but no running services. Real values, when present, win.
 for key, value in {
-    "ENVIRONMENT": "test",
     "POSTGRES_USER": "unit",
     "POSTGRES_PASSWORD": "unit",
-    "POSTGRES_DB": "unit",
     "REDIS_PASSWORD": "unit",
+    "JWT_SECRET": "unit-test-secret-unit-test-secret-1",
+    "FIELD_ENCRYPTION_SECRET": "unit-test-secret-unit-test-secret-2",
     "S3_ENDPOINT_URL": "http://localhost:1",
     "S3_ACCESS_KEY": "unit",
     "S3_SECRET_KEY": "unit",

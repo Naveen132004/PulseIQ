@@ -58,7 +58,11 @@ def register_error_handlers(app: FastAPI) -> None:
     def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
         # Submitted values are left out: they may be health data or passwords.
         details = [
-            {"field": ".".join(map(str, e["loc"])), "message": e["msg"]} for e in exc.errors()
+            {
+                "field": ".".join(map(str, e["loc"])),
+                "message": e["msg"].removeprefix("Value error, "),
+            }
+            for e in exc.errors()
         ]
         return envelope(request, 422, "validation_error", "Some fields are invalid.", details)
 

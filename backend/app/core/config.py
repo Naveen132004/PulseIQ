@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     redis_host: str = "localhost"
     redis_port: int = 6379
     redis_password: SecretStr
+
+    jwt_secret: SecretStr = Field(min_length=32)
+    field_encryption_secret: SecretStr = Field(min_length=32)
+    access_token_minutes: int = 15
+    refresh_token_days: int = 14
 
     s3_endpoint_url: str
     s3_access_key: str

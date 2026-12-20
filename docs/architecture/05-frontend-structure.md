@@ -2,7 +2,7 @@
 
 ## 5.1 Web application (React, TypeScript, Vite, Tailwind)
 
-State and data: TanStack Query for server state, React Hook Form with Zod for forms, React Router for role-guarded routes, Recharts for charts. API types are generated from the backend's OpenAPI file.
+State and data: TanStack Query for server state, native HTML forms with the server as the single source of validation messages, React Router for role-guarded routes, Recharts for charts. API types are generated from the backend's OpenAPI file.
 
 ### Public
 

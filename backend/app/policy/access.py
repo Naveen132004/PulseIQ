@@ -1,0 +1,58 @@
+"""Who may call what. Every protected endpoint depends on one of these."""
+
+import uuid
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Annotated
+
+from fastapi import Depends
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.core.errors import AppError
+from app.core.security import read_access_token
+from app.models import PatientProfile, RoleCode, User
+from app.services.accounts import user_for_claims
+
+Db = Annotated[Session, Depends(get_db)]
+_bearer = HTTPBearer(auto_error=False)
+
+
+@dataclass(frozen=True)
+class Caller:
+    user: User
+    session_id: uuid.UUID
+
+
+def current_caller(
+    db: Db, credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)]
+) -> Caller:
+    claims = read_access_token(credentials.credentials) if credentials else None
+    user = user_for_claims(db, claims) if claims else None
+    if claims is None or user is None:
+        raise AppError(401, "unauthenticated", "Log in to continue.")
+    return Caller(user, claims.session_id)
+
+
+AnyCaller = Annotated[Caller, Depends(current_caller)]
+
+
+def require_role(role: RoleCode) -> Callable[[Caller], Caller]:
+    def check(caller: AnyCaller) -> Caller:
+        if caller.user.role != role:
+            raise AppError(403, "forbidden", "Your account can't use this feature.")
+        return caller
+
+    return check
+
+
+def current_patient(
+    db: Db, caller: Annotated[Caller, Depends(require_role(RoleCode.PATIENT))]
+) -> PatientProfile:
+    """The patient comes from the session, never from a request parameter."""
+    return db.scalars(select(PatientProfile).where(PatientProfile.user_id == caller.user.id)).one()
+
+
+CurrentPatient = Annotated[PatientProfile, Depends(current_patient)]
