@@ -26,9 +26,11 @@ from app.models.patient import (
     Surgery,
     Symptom,
 )
+from app.models.safety import Alert, SosAcknowledgement, SosEvent
 
 __all__ = [
     "AccessLog",
+    "Alert",
     "Allergy",
     "Appointment",
     "AuditLog",
@@ -53,6 +55,8 @@ __all__ = [
     "PatientProfile",
     "Role",
     "RoleCode",
+    "SosAcknowledgement",
+    "SosEvent",
     "Surgery",
     "Symptom",
     "User",

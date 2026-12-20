@@ -9,9 +9,9 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.models import DailySummary, HealthImport, Measurement, PatientProfile
+from app.models import Alert, DailySummary, HealthImport, Measurement, PatientProfile
 from app.schemas.health import UNITS, BaselineOut, DayPoint, Metric, MetricOverview, Trend
-from app.services import apple_health, audit, baselines
+from app.services import alerts, apple_health, audit, baselines
 
 MAX_UPLOAD_BYTES = 300 * 1024 * 1024
 MIN_HEART_RATE_SAMPLES = 24
@@ -91,6 +91,7 @@ def import_apple_health(db: Session, patient: PatientProfile, file: IO[bytes]) -
     added = _count(db, patient.id) - before
     if added:
         rebuild_summaries(db, patient.id)
+        alerts.evaluate(db, patient.id)
     record = HealthImport(
         source="apple_health_export",
         records_seen=reader.seen,
@@ -117,7 +118,7 @@ def imports(db: Session, patient_id: uuid.UUID) -> list[HealthImport]:
 
 def delete_all(db: Session, patient: PatientProfile) -> None:
     """Removes every imported reading and summary. The import history goes too."""
-    for model in (Measurement, DailySummary, HealthImport):
+    for model in (Measurement, DailySummary, HealthImport, Alert):
         db.execute(delete(model).where(model.patient_id == patient.id))
     audit.record(db, "health.deleted", patient.user_id)
     db.commit()

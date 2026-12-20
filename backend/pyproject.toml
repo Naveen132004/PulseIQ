@@ -58,6 +58,8 @@ name = "The API never runs the monitoring engine directly"
 type = "forbidden"
 source_modules = ["app.api"]
 forbidden_modules = ["app.intelligence"]
+# The API reaches the engine only through a service (alerts), never by importing it.
+allow_indirect_imports = "true"
 
 [[tool.importlinter.contracts]]
 name = "SOS is independent of AI and anomaly detection"

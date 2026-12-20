@@ -10,6 +10,7 @@ from app.api.v1 import (
     patient,
     patient_care,
     records,
+    safety,
 )
 
 router = APIRouter(prefix="/api/v1")
@@ -18,6 +19,7 @@ for module in (
     patient,
     records,
     health_data,
+    safety,
     patient_care,
     directory,
     doctor,

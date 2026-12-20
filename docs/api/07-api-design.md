@@ -72,9 +72,35 @@ Not built: live sync (Health Connect), manual entry of readings, per-source data
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/alerts`, `/alerts/{id}` | P | List, full explanation |
-| PATCH | `/alerts/{id}` | P | Viewed, reviewed, dismissed |
-| POST | `/alerts/{id}/feedback` | P | Usefulness rating |
+Built (week 4):
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET | `/patient/alerts` | P | Newest 100, each with its evidence |
+| POST | `/patient/alerts/{id}/acknowledge` | P | Mark as read; optional `feedback`: `expected` or `unexpected` |
+
+Alerts are recalculated for the newest 30 days of data after each import. One alert per day at
+most. Recalculating changes nothing if the data is the same, and never changes an alert the
+patient has acknowledged.
+
+**How a level is decided** (engine `context-1`, fixed rules, no model):
+
+1. A *signal* is a day's value at least 2 spreads beyond the personal usual range in the direction
+   that matters: resting heart rate or breathing rate high; heart rate variability, blood oxygen
+   or sleep low. Partial days and days without a 7-day baseline give no signal.
+2. One signal on one day is `notice`. Two signals, or one lasting two or more days, is
+   `attention`. Three signals, or two with one lasting, is `important`.
+3. If the patient walked far more than usual, or logged at least 20 minutes of vigorous activity,
+   on that day or the day before, and every signal is one that exercise commonly moves (not blood
+   oxygen or sleep), the level drops by one. A `notice` then becomes no alert.
+4. A symptom logged with severity 3 or more on that day or the day before raises the level by one.
+5. `important` needs every baseline to have at least 14 days; otherwise it is `attention`.
+
+`evidence` holds, for every signal, the value, the median and range it was compared against, the
+number of baseline days and days in a row; the context codes; and the steps above as they were
+applied. The message is built from fixed templates and always says it is not a diagnosis.
+
+Planned originally and not built: a separate usefulness rating and dismiss state.
 
 ### Lifestyle and women's health
 
@@ -102,12 +128,30 @@ Not built: live sync (Health Connect), manual entry of readings, per-source data
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| CRUD | `/emergency/contacts` | P | Contacts |
-| GET, PUT | `/emergency/settings` | P | Snapshot fields, designated doctor |
-| POST | `/emergency/sos` | P | Create event with client event ID |
-| POST | `/emergency/sos/{id}/cancel`, `/emergency/sos/{id}/resolve` | P | End event |
-| GET | `/emergency/sos`, `/emergency/sos/{id}` | P | History, live status |
-| GET, POST | `/public/sos/{token}`, `/public/sos/{token}/acknowledge` | Token | Recipient view |
+Built (week 4):
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| CRUD | `/patient/emergency-contacts` | P | Contacts |
+| POST | `/patient/sos` | P | Start, with `client_event_id` and optional `latitude`, `longitude` |
+| POST | `/patient/sos/{id}/cancel`, `/patient/sos/{id}/resolve` | P | End it |
+| GET | `/patient/sos` | P | Newest 20, with who has answered |
+| GET | `/public/sos/{token}` | Token | Helper view: name, times, status, location |
+| POST | `/public/sos/{token}/acknowledge` | Token | Helper says they have seen it |
+
+- Only the patient's own request starts an SOS. The SOS code cannot import the monitoring engine
+  or the assistant (checked by `python scripts/dev.py lint`).
+- **Nothing is sent automatically.** There is no SMS or call provider. The page gives a `tel:112`
+  link, call and text links for the patient's contacts, and a message to share.
+- A repeated request with the same `client_event_id` returns the first event; a request while one
+  is active returns the active one. The database allows one active SOS per patient.
+- SOS works with no location, no contacts and no health data.
+- The token is random (256 bits), stored as a hash for lookup and encrypted for showing again.
+  It stops working 24 hours after the SOS ends. A wrong or expired token gives 404.
+- Limits: 10 starts an hour per patient; 60 views and 10 answers a minute per link; 20 helpers.
+
+Planned originally and not built: emergency settings, a health snapshot for helpers, a designated
+doctor, automatic notifications.
 
 ### Doctors, appointments, consultations
 

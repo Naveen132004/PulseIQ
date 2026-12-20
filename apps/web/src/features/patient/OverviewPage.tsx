@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 
-import { api, unwrap } from "../../api/client";
+import { api, unwrap, type Schemas } from "../../api/client";
+import { useGet } from "../../api/hooks";
 import { formatDate } from "../../components/format";
 import { Loaded, Section } from "../../components/ui";
 import { useEntries } from "./EntryList";
@@ -62,6 +63,22 @@ function Summary({
   );
 }
 
+function OpenAlerts() {
+  const alerts = useGet<Schemas["AlertOut"][]>("/patient/alerts");
+  const open = (alerts.data ?? []).filter((alert) => !alert.acknowledged_at);
+  return (
+    <p className="mt-2 mb-6 text-muted">
+      {open.length === 0 ? (
+        "No new alerts."
+      ) : (
+        <Link to="/app/alerts" className="font-medium text-teal underline">
+          {open.length === 1 ? "1 new alert to read" : `${open.length} new alerts to read`}
+        </Link>
+      )}
+    </p>
+  );
+}
+
 const stillTaken = (entry: Entry) =>
   !entry.end_date || new Date(`${entry.end_date}T23:59:59`) >= new Date();
 
@@ -77,9 +94,7 @@ export function OverviewPage() {
       <h1 className="text-2xl font-semibold break-words">
         {profile.data ? `Hello, ${profile.data.full_name}` : "Hello"}
       </h1>
-      <p className="mt-2 mb-6 text-muted">
-        No watch data yet. Importing readings and alerts are still being built.
-      </p>
+      <OpenAlerts />
       <div className="grid gap-5 md:grid-cols-2">
         <Summary
           path="/patient/medications"

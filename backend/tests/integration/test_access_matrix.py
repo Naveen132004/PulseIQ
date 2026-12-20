@@ -18,6 +18,8 @@ PUBLIC = {
     ("POST", f"{PREFIX}/auth/login"),
     ("POST", f"{PREFIX}/auth/refresh"),
     ("GET", f"{PREFIX}/directory/specializations"),
+    ("GET", f"{PREFIX}/public/sos/{{token}}"),
+    ("POST", f"{PREFIX}/public/sos/{{token}}/acknowledge"),
 }
 # The only role allowed under each path. Anything else must be listed as open to all roles.
 OWNERS = {
@@ -26,7 +28,7 @@ OWNERS = {
     "/hospital/": "hospital_admin",
     "/admin/": "platform_admin",
 }
-ANY_ROLE = ("/me", "/auth/", "/directory/")
+ANY_ROLE = ("/me", "/auth/", "/directory/", "/public/")
 ENDPOINTS = [
     (method.upper(), path)
     for path, methods in create_app().openapi()["paths"].items()

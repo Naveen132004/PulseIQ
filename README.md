@@ -7,9 +7,9 @@ PulseIQ is for health awareness. It does not diagnose, prescribe or contact emer
 **Working now:** patient, doctor and hospital accounts, login sessions, health profile, private
 medical records, doctor search, appointments with rescheduling, consultation notes with
 prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
-a personal usual range, and lifestyle logs (water, meals, activity, sleep).
-**Not built yet:** password reset, email verification, live watch sync, alerts, SOS and
-the assistant. See the [architecture plan](docs/README.md) and
+a personal usual range, lifestyle logs (water, meals, activity, sleep), alerts that show the
+readings and context behind them, and a patient-started SOS with a link for helpers.
+**Not built yet:** password reset, email verification, live watch sync and the assistant. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
@@ -49,6 +49,12 @@ Stop with `python scripts/dev.py down`. Data is kept.
 
 Tests use their own database and storage area, so they never change your data.
 
+**Research experiment:** `docker compose exec api python -m research.experiment` compares fixed
+limits, a personal baseline and the context-aware engine on simulated people with injected events.
+It uses a fixed seed, so it prints the same report every time; the saved copy is
+[docs/research/results/week4-synthetic.md](docs/research/results/week4-synthetic.md). The numbers
+describe simulated data only and are not evidence about detecting illness.
+
 ## How accounts and records are protected
 
 - Login gives a 15-minute access token, kept only in memory, and a single-use refresh token in a
@@ -63,6 +69,12 @@ Tests use their own database and storage area, so they never change your data.
 - An Apple Health export is checked reading by reading, read once and not kept. Only the kind of
   device is stored, not its name. The patient can delete all imported data.
 - Hospital administrators see scheduling details only: no patient names, reasons or records.
+- Alerts are worked out by fixed rules, never by an AI model, and each one stores the readings,
+  usual ranges and context it was built from. An alert never contacts anyone.
+- An SOS starts only when the patient presses the button and lets a countdown finish. PulseIQ does
+  not call or message anyone: it offers a call to 112, the patient's contacts, and a link the
+  patient sends themself. The link shows a name, time and optional location, no health data, and
+  stops working 24 hours after the SOS ends.
 - Doctors and hospitals are hidden until a reviewer approves them. This is a manual decision;
   PulseIQ does not check registration numbers with a medical council.
 
