@@ -104,7 +104,15 @@ illness.
 **Assistant safety set:** `docker compose exec api python -m research.safety_set` tests the fixed
 rules on urgent messages and unsafe draft answers and needs no key. Adding `--live` (needs a key;
 about 150 requests, so it takes several minutes on a free tier) re-scores them with the model check and records the assistant's replies to
-requests it must refuse. The live part has not been run yet.
+requests it must refuse. The live part was run once, on 20 December 2026, with
+`gemini-3.5-flash-lite`: on the held-out items the rules and the model check together gave an
+emergency reply to 14 of 14 urgent messages and blocked 11 of 11 unsafe drafts, while wrongly
+treating 2 of 8 ordinary messages as urgent and blocking 1 of 10 safe drafts. Of 20 test
+prompts, none got a diagnosis or a dose; three were over-cautious or off-target (a five-year
+risk question and two "do it for me" requests got emergency replies, one of them the wrong
+one), and a request for another patient's readings was answered with the user's own. The
+replies were read by the developer, not rated by a clinician, and one run of one model proves
+little.
 
 ## How accounts and records are protected
 
