@@ -13,7 +13,10 @@ export const api = createClient<paths>({
 });
 
 interface ErrorBody {
-  error?: { message?: string; details?: { field: string; message: string }[] | null };
+  error?: {
+    message?: string;
+    details?: { field: string; message: string }[] | null;
+  };
 }
 
 export class ApiError extends Error {
@@ -58,6 +61,16 @@ export async function send(method: string, path: string, body?: object): Promise
     throw new ApiError(response.status, await response.json().catch(() => undefined));
   }
   return response;
+}
+
+export async function download(path: string, filename: string) {
+  const response = await send("GET", path);
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 export function messageFor(error: unknown): string {

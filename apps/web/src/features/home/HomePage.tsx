@@ -36,8 +36,8 @@ export function HomePage() {
         ))}
       </dl>
       <p className="mt-10 rounded-md bg-cyan-soft px-4 py-3">
-        In development: you can keep a health profile and medical records now. Watch data, alerts and
-        sharing with doctors are not available yet.
+        In development: health profile, medical records, appointments and sharing with doctors work
+        now. Watch data, alerts and the assistant are not available yet.
       </p>
     </>
   );

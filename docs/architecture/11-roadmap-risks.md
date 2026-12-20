@@ -16,6 +16,10 @@ Submission is about **31 January 2027**, six weeks from 20 December 2026. This r
 
 The report is written a little every week, starting in week 1.
 
+**Progress on 20 December 2026:** weeks 1 and 2 are built and pass their exit tests, ahead of the
+dates above. Left out of week 2: sharing measurements with a doctor (there are no measurements until
+week 3).
+
 ### Scope
 
 | Build fully | Build simply | Future work |

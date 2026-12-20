@@ -59,24 +59,21 @@ export function PublicLayout() {
   );
 }
 
-const patientPages = [
-  ["/app", "Overview"],
-  ["/app/profile", "Health profile"],
-  ["/app/records", "Records"],
-  ["/app/settings", "Settings"],
-] as const;
+type Pages = readonly (readonly [to: string, label: string])[];
 
-export function PatientLayout() {
+/** The signed-in frame for one kind of account. The first page is its home. */
+export function AreaLayout({ pages }: { pages: Pages }) {
   const me = useMe();
   const { end } = useSessionActions();
   const logout = useMutation({ mutationFn: () => end() });
+  const home = pages[0]?.[0] ?? "/";
   return (
     <Shell
-      home="/app"
+      home={home}
       nav={
         <>
-          {patientPages.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === "/app"} className={navClass}>
+          {pages.map(([to, label]) => (
+            <NavLink key={to} to={to} end={to === home} className={navClass}>
               {label}
             </NavLink>
           ))}

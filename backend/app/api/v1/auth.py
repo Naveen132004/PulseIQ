@@ -6,7 +6,15 @@ from fastapi import APIRouter, Cookie, Header, Request, Response
 from app.core.config import get_settings
 from app.core.rate_limit import limit
 from app.policy.access import AnyCaller, Db
-from app.schemas.accounts import Login, Me, RegisterPatient, SessionOut, TokenResponse
+from app.schemas.accounts import (
+    Login,
+    Me,
+    RegisterDoctor,
+    RegisterHospital,
+    RegisterPatient,
+    SessionOut,
+    TokenResponse,
+)
 from app.services import accounts
 
 router = APIRouter(tags=["accounts"])
@@ -45,6 +53,30 @@ def register_patient(
 ) -> TokenResponse:
     limit("register", _client(request), 10, seconds=600)
     return _respond(response, accounts.register_patient(db, data, user_agent))
+
+
+@router.post("/auth/register/doctor", status_code=201)
+def register_doctor(
+    data: RegisterDoctor,
+    request: Request,
+    response: Response,
+    db: Db,
+    user_agent: UserAgent = None,
+) -> TokenResponse:
+    limit("register", _client(request), 10, seconds=600)
+    return _respond(response, accounts.register_doctor(db, data, user_agent))
+
+
+@router.post("/auth/register/hospital", status_code=201)
+def register_hospital(
+    data: RegisterHospital,
+    request: Request,
+    response: Response,
+    db: Db,
+    user_agent: UserAgent = None,
+) -> TokenResponse:
+    limit("register", _client(request), 10, seconds=600)
+    return _respond(response, accounts.register_hospital(db, data, user_agent))
 
 
 @router.post("/auth/login")

@@ -4,9 +4,11 @@ An AI-enabled personal healthcare and wellness system. Final-year B.Tech project
 
 PulseIQ is for health awareness. It does not diagnose, prescribe or contact emergency services.
 
-**Working now:** patient accounts, login sessions, health profile, and private medical records.
-**Not built yet:** password reset, email verification, doctors, hospitals, watch data, alerts, SOS
-and the assistant. See the [architecture plan](docs/README.md) and
+**Working now:** patient, doctor and hospital accounts, login sessions, health profile, private
+medical records, doctor search, appointments with rescheduling, consultation notes with
+prescriptions, and sharing records with a doctor by consent.
+**Not built yet:** password reset, email verification, watch data, alerts, SOS and
+the assistant. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
@@ -54,6 +56,12 @@ Tests use their own database and storage area, so they never change your data.
   missed. The patient always comes from the session, never from the request.
 - Reports are checked by content, encrypted before storage, and served only through the API.
 - Logins and report access are written to a log that the database refuses to change or delete.
+- A doctor reads a patient's data only with that patient's live consent for that exact category.
+  Booking an appointment shares nothing. Every read is logged and shown to the patient, who can
+  stop sharing at any time. Reports are shared one by one.
+- Hospital administrators see scheduling details only: no patient names, reasons or records.
+- Doctors and hospitals are hidden until a reviewer approves them. This is a manual decision;
+  PulseIQ does not check registration numbers with a medical council.
 
 ## Common tasks
 
@@ -62,6 +70,8 @@ Tests use their own database and storage area, so they never change your data.
   generated file, and run `python scripts/dev.py up`.
 - **After an API change:** `npm run api:types --prefix apps/web`.
 - **After a Python dependency change:** run `uv lock` in `backend`, then `python scripts/dev.py up`.
+- **Create a platform administrator** (approves hospitals and doctors; there is no sign-up page
+  for this role): `docker compose exec api python -m app.cli create-admin you@example.com`.
 - **Check a watch:** [docs/testing/watch-check.md](docs/testing/watch-check.md).
 
 ## Layout

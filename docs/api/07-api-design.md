@@ -90,34 +90,55 @@ Base path `/api/v1`, JSON, bearer access token. FastAPI will generate the author
 
 ### Doctors, appointments, consultations
 
+Built in week 2. P = patient, D = doctor, D✓ = verified and active doctor, C = the patient's live
+consent for that category.
+
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/specializations`, `/hospitals`, `/doctors`, `/doctors/{id}`, `/doctors/{id}/slots` | Any | Directory |
-| GET, PATCH | `/doctor/profile` | D* | Profile |
-| GET, POST | `/doctor/verification` | D* | Verification |
-| GET | `/doctor/dashboard` | D | Overview |
-| CRUD | `/doctor/availability` | D | Slots and exceptions |
-| GET | `/doctor/patients` | D + C | Consented patients |
-| GET | `/doctor/patients/{id}/{summary\|history\|medications\|records\|measurements\|lifestyle\|symptoms\|alerts}` | D + C | Each checks its own scope |
-| POST | `/doctor/consent-requests` | D | Ask for access |
-| GET, POST | `/appointments` | P, D | List; patient requests |
-| GET | `/appointments/{id}` | P, D, H | Detail, shaped by role |
-| POST | `/appointments/{id}/{accept\|reject\|reschedule\|cancel\|complete}` | By role | Transitions |
-| GET, PUT | `/appointments/{id}/consultation` | D author, P read | Notes |
-| POST | `/consultations/{id}/prescriptions`, `/consultations/{id}/follow-ups` | D | Records |
+| POST | `/auth/register/doctor`, `/auth/register/hospital` | Public | New accounts start as pending |
+| GET | `/directory/specializations` | Public | List for forms |
+| GET | `/directory/hospitals`, `/directory/doctors`, `/directory/doctors/{id}` | Any | Approved hospitals; verified, active doctors |
+| GET | `/directory/doctors/{id}/slots?day=` | Any | Free 30-minute times (IST), up to 60 days ahead |
+| GET, PUT | `/doctor/profile` | D | Changing name, registration or hospital returns it to review |
+| GET, PUT | `/doctor/availability` | D✓ | Weekly consulting hours |
+| GET | `/doctor/appointments` | D✓ | With patient name and reason |
+| POST | `/doctor/appointments/{id}/{accept\|reject\|cancel\|complete}` | D✓ | Steps; 409 if not allowed now |
+| GET, PUT | `/doctor/appointments/{id}/consultation` | D✓ author | Notes, recommendations, prescription text, follow-up date |
+| GET | `/doctor/patients` | D✓ | Patients sharing now |
+| GET | `/doctor/patients/{id}` | D✓ | Name and shared categories; needs an appointment or consent |
+| POST | `/doctor/patients/{id}/consent-requests` | D✓ | Ask for access; needs an appointment |
+| GET | `/doctor/patients/{id}/{summary\|history\|medications\|symptoms\|records}` | D✓ + C | Each checks its own category and is logged |
+| GET | `/doctor/patients/{id}/records/{report_id}/content` | D✓ + C | Only reports the patient chose |
+| GET, POST | `/patient/appointments` | P | List; book a free slot |
+| POST | `/patient/appointments/{id}/cancel` | P | Frees the slot |
+| POST | `/patient/appointments/{id}/reschedule` | P | Move to a free time; the doctor accepts again |
+| GET | `/patient/appointments/{id}/consultation` | P | Read the doctor's notes |
+| GET, POST | `/patient/consents` | P | A new consent replaces the old one for that doctor |
+| DELETE | `/patient/consents/{id}` | P | Stop sharing at once |
+| GET | `/patient/consent-requests` | P | Requests from doctors |
+| POST | `/patient/consent-requests/{id}/decline` | P | Decline |
+| GET | `/patient/access-history` | P | Who opened what, and when |
+
+Without consent, and for an unknown patient, the answer is the same `403 not_shared`. Sharing
+measurements with a doctor is not built.
 
 ### Hospital and platform administration
 
+H = hospital administrator, H✓ = approved hospital, A = platform administrator (created with
+`python -m app.cli create-admin`).
+
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET, PATCH | `/hospital/profile` | H | Profile |
-| CRUD | `/hospital/departments` | H | Departments |
-| GET, POST, PATCH | `/hospital/doctors` | H | Add, assign, activate |
-| POST | `/hospital/doctors/{id}/verification-decision` | H | Verify |
-| GET | `/hospital/appointments`, `/hospital/reports/summary` | H | Metadata, statistics |
-| GET, POST | `/admin/hospitals`, `/admin/verifications` | A | Approvals |
-| CRUD | `/admin/knowledge-sources` | A | RAG content |
-| GET | `/admin/audit-logs` | A | Security audit |
+| GET, PUT | `/hospital/profile` | H | Profile |
+| GET, POST, DELETE | `/hospital/departments`, `/hospital/departments/{id}` | H | Departments |
+| GET | `/hospital/doctors` | H✓ | Doctors who chose this hospital |
+| PUT | `/hospital/doctors/{id}` | H✓ | Department, activate or deactivate |
+| POST | `/hospital/doctors/{id}/decision` | H✓ | Verify or reject |
+| GET | `/hospital/appointments`, `/hospital/summary` | H✓ | Time, doctor and status only; counts |
+| GET | `/admin/hospitals`, `/admin/doctors` | A | Waiting for review |
+| POST | `/admin/hospitals/{id}/decision`, `/admin/doctors/{id}/decision` | A | Approve or reject |
+
+Not built: knowledge sources, audit-log viewer.
 
 ### Notifications, reports, governance
 

@@ -40,7 +40,8 @@ function sendWithToken(request: Request): Promise<Response> {
   return globalThis.fetch(request);
 }
 
-const opensSession = /\/api\/v1\/auth\/(login|register)/;
+/** Endpoints that need no login, so no session is looked up for them. */
+const opensSession = /\/api\/v1\/(auth\/(login|register)|directory\/specializations)/;
 
 /** fetch, plus the access token and one retry after renewing it. */
 export async function sessionFetch(request: Request): Promise<Response> {

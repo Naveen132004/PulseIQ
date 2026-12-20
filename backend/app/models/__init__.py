@@ -1,6 +1,18 @@
 """Import every model here so Alembic can see it."""
 
 from app.models.base import Base
+from app.models.care import (
+    AccessLog,
+    Appointment,
+    AvailabilityRule,
+    Consent,
+    ConsentReport,
+    ConsentRequest,
+    Consultation,
+    Department,
+    DoctorProfile,
+    Hospital,
+)
 from app.models.identity import AuditLog, Role, RoleCode, User, UserSession
 from app.models.patient import (
     Allergy,
@@ -15,10 +27,20 @@ from app.models.patient import (
 )
 
 __all__ = [
+    "AccessLog",
     "Allergy",
+    "Appointment",
     "AuditLog",
+    "AvailabilityRule",
     "Base",
+    "Consent",
+    "ConsentReport",
+    "ConsentRequest",
+    "Consultation",
+    "Department",
+    "DoctorProfile",
     "EmergencyContact",
+    "Hospital",
     "MedicalCondition",
     "MedicalReport",
     "Medication",

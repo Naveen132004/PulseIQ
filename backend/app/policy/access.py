@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.core.security import read_access_token
-from app.models import PatientProfile, RoleCode, User
+from app.models import DoctorProfile, Hospital, PatientProfile, RoleCode, User
 from app.services.accounts import user_for_claims
 
 Db = Annotated[Session, Depends(get_db)]
@@ -56,3 +56,42 @@ def current_patient(
 
 
 CurrentPatient = Annotated[PatientProfile, Depends(current_patient)]
+
+
+def current_doctor(
+    db: Db, caller: Annotated[Caller, Depends(require_role(RoleCode.DOCTOR))]
+) -> DoctorProfile:
+    return db.scalars(select(DoctorProfile).where(DoctorProfile.user_id == caller.user.id)).one()
+
+
+CurrentDoctor = Annotated[DoctorProfile, Depends(current_doctor)]
+
+
+def verified_doctor(doctor: CurrentDoctor) -> DoctorProfile:
+    """Unverified doctors can only complete their profile."""
+    if doctor.verification_status != "verified" or not doctor.is_active:
+        raise AppError(403, "not_verified", "Available once your registration is verified.")
+    return doctor
+
+
+VerifiedDoctor = Annotated[DoctorProfile, Depends(verified_doctor)]
+
+
+def current_hospital(
+    db: Db, caller: Annotated[Caller, Depends(require_role(RoleCode.HOSPITAL_ADMIN))]
+) -> Hospital:
+    """Always the caller's own hospital, so one hospital can never act on another."""
+    return db.scalars(select(Hospital).where(Hospital.admin_user_id == caller.user.id)).one()
+
+
+CurrentHospital = Annotated[Hospital, Depends(current_hospital)]
+
+
+def approved_hospital(hospital: CurrentHospital) -> Hospital:
+    if hospital.status != "approved":
+        raise AppError(403, "not_approved", "Available once your hospital is approved.")
+    return hospital
+
+
+ApprovedHospital = Annotated[Hospital, Depends(approved_hospital)]
+PlatformAdmin = Annotated[Caller, Depends(require_role(RoleCode.PLATFORM_ADMIN))]

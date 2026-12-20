@@ -44,3 +44,11 @@ OptionalText1000 = Annotated[Annotated[str, _optional(1000)] | None, _BlankToNon
 OptionalText2000 = Annotated[Annotated[str, _optional(2000)] | None, _BlankToNone]
 PastDate = Annotated[date, AfterValidator(_not_future_date)]
 PastDateTime = Annotated[AwareDatetime, AfterValidator(_not_future_time)]
+
+Address = Annotated[str, _text(300)]
+ShortName = Annotated[str, _text(80)]
+LongText = Annotated[str, _text(4000)]
+Phone = Annotated[str, StringConstraints(pattern=r"^\+?[0-9][0-9 -]{6,17}$")]
+RegistrationNo = Annotated[
+    str, StringConstraints(strip_whitespace=True, pattern=r"^[A-Za-z0-9/ -]{3,40}$")
+]

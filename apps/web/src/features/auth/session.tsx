@@ -7,6 +7,16 @@ import { Loaded } from "../../components/ui";
 
 const ME = ["me"];
 
+const homes: Record<string, string> = {
+  patient: "/app",
+  doctor: "/doctor",
+  hospital_admin: "/hospital",
+  platform_admin: "/admin",
+};
+
+/** Where each kind of account starts. */
+export const homeFor = (role: string) => homes[role] ?? "/";
+
 async function fetchMe() {
   try {
     return await unwrap(api.GET("/api/v1/me"));
@@ -19,10 +29,13 @@ async function fetchMe() {
 /** The logged-in user, or null. */
 export const useMe = () => useQuery({ queryKey: ME, queryFn: fetchMe, retry: false });
 
+/** Not personal, and shown on logged-out pages, so it survives the end of a session. */
+const KEPT: unknown[] = [ME[0], "/directory/specializations"];
+
 /** Forgets everything loaded for the previous user. */
 function forget(client: QueryClient) {
   client.setQueryData(ME, null);
-  client.removeQueries({ predicate: (query) => query.queryKey[0] !== ME[0] });
+  client.removeQueries({ predicate: (query) => !KEPT.includes(query.queryKey[0]) });
 }
 
 export function connectSession(client: QueryClient) {
@@ -48,14 +61,14 @@ export function useSessionActions() {
 }
 
 /** Convenience only: the server checks the role again on every request. */
-export function RequirePatient() {
+export function RequireRole({ role }: { role: string }) {
   const me = useMe();
   const location = useLocation();
   return (
     <Loaded query={me}>
       {(user) => {
         if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-        if (user.role !== "patient") return <p>This area is for patient accounts.</p>;
+        if (user.role !== role) return <Navigate to={homeFor(user.role)} replace />;
         return <Outlet />;
       }}
     </Loaded>
