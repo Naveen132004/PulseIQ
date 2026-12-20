@@ -6,8 +6,9 @@ PulseIQ is for health awareness. It does not diagnose, prescribe or contact emer
 
 **Working now:** patient, doctor and hospital accounts, login sessions, health profile, private
 medical records, doctor search, appointments with rescheduling, consultation notes with
-prescriptions, and sharing records with a doctor by consent.
-**Not built yet:** password reset, email verification, watch data, alerts, SOS and
+prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
+a personal usual range, and lifestyle logs (water, meals, activity, sleep).
+**Not built yet:** password reset, email verification, live watch sync, alerts, SOS and
 the assistant. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
@@ -59,6 +60,8 @@ Tests use their own database and storage area, so they never change your data.
 - A doctor reads a patient's data only with that patient's live consent for that exact category.
   Booking an appointment shares nothing. Every read is logged and shown to the patient, who can
   stop sharing at any time. Reports are shared one by one.
+- An Apple Health export is checked reading by reading, read once and not kept. Only the kind of
+  device is stored, not its name. The patient can delete all imported data.
 - Hospital administrators see scheduling details only: no patient names, reasons or records.
 - Doctors and hospitals are hidden until a reviewer approves them. This is a manual decision;
   PulseIQ does not check registration numbers with a medical council.

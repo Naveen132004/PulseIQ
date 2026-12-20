@@ -1,7 +1,27 @@
 from fastapi import APIRouter
 
-from app.api.v1 import admin, auth, directory, doctor, hospital, patient, patient_care, records
+from app.api.v1 import (
+    admin,
+    auth,
+    directory,
+    doctor,
+    health_data,
+    hospital,
+    patient,
+    patient_care,
+    records,
+)
 
 router = APIRouter(prefix="/api/v1")
-for module in (auth, patient, records, patient_care, directory, doctor, hospital, admin):
+for module in (
+    auth,
+    patient,
+    records,
+    health_data,
+    patient_care,
+    directory,
+    doctor,
+    hospital,
+    admin,
+):
     router.include_router(module.router)

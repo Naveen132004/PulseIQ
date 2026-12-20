@@ -495,6 +495,138 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patient/health/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Imports */
+        get: operations["list_imports_api_v1_patient_health_imports_get"];
+        put?: never;
+        /**
+         * Import Export
+         * @description Reads an Apple Health export. The file is checked, read once and not kept.
+         *
+         *     Importing the same file again adds nothing.
+         */
+        post: operations["import_export_api_v1_patient_health_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Health Data
+         * @description Deletes every imported reading, summary and import record.
+         */
+        delete: operations["delete_health_data_api_v1_patient_health_data_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health Overview */
+        get: operations["health_overview_api_v1_patient_health_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/trends/{metric}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Health Trend
+         * @description Daily values with the usual range worked out from the 28 days before each day.
+         */
+        get: operations["health_trend_api_v1_patient_health_trends__metric__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lifestyle Day */
+        get: operations["lifestyle_day_api_v1_patient_lifestyle_get"];
+        put?: never;
+        /** Add Log */
+        post: operations["add_log_api_v1_patient_lifestyle_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lifestyle Week */
+        get: operations["lifestyle_week_api_v1_patient_lifestyle_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle/{log_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Log */
+        delete: operations["delete_log_api_v1_patient_lifestyle__log_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/patient/appointments": {
         parameters: {
             query?: never;
@@ -966,6 +1098,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/doctor/patients/{patient_id}/measurements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shared Measurements
+         * @description Daily summaries only, never single readings.
+         */
+        get: operations["shared_measurements_api_v1_doctor_patients__patient_id__measurements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/doctor/patients/{patient_id}/records": {
         parameters: {
             query?: never;
@@ -1228,6 +1380,31 @@ export interface components {
              */
             at: string;
         };
+        /** ActivityIn */
+        ActivityIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "activity";
+            /** Label */
+            label: string;
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "light" | "moderate" | "vigorous";
+            /**
+             * Amount
+             * @description minutes
+             */
+            amount: number;
+        };
         /** AllergyIn */
         AllergyIn: {
             /** Substance */
@@ -1301,6 +1478,26 @@ export interface components {
              * Format: time
              */
             end_time: string;
+        };
+        /** BaselineOut */
+        BaselineOut: {
+            /** Median */
+            median: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Days Used */
+            days_used: number;
+        };
+        /** Body_import_export_api_v1_patient_health_imports_post */
+        Body_import_export_api_v1_patient_health_imports_post: {
+            /**
+             * File
+             * Format: binary
+             * @description Apple Health export.zip or export.xml
+             */
+            file: string;
         };
         /** Body_upload_record_api_v1_patient_records_post */
         Body_upload_record_api_v1_patient_records_post: {
@@ -1504,6 +1701,48 @@ export interface components {
             relationship_label: string;
             /** Phone */
             phone: string;
+        };
+        /** DayPoint */
+        DayPoint: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Value */
+            value: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Samples */
+            samples: number;
+            /**
+             * Quality
+             * @enum {string}
+             */
+            quality: "ok" | "partial";
+            baseline: components["schemas"]["BaselineOut"] | null;
+            /** Position */
+            position: ("below" | "within" | "above") | null;
+        };
+        /** DayTotals */
+        DayTotals: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Water Ml */
+            water_ml: number;
+            /** Calories */
+            calories: number;
+            /** Meals */
+            meals: number;
+            /** Activity Minutes */
+            activity_minutes: number;
+            /** Sleep Minutes */
+            sleep_minutes: number;
         };
         /** Decision */
         Decision: {
@@ -1764,6 +2003,69 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** ImportOut */
+        ImportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Source */
+            source: string;
+            /** Records Seen */
+            records_seen: number;
+            /** Added */
+            added: number;
+            /** Duplicates */
+            duplicates: number;
+            /** Unsupported */
+            unsupported: number;
+            /** Rejected */
+            rejected: {
+                [key: string]: number;
+            };
+            /** First At */
+            first_at: string | null;
+            /** Last At */
+            last_at: string | null;
+        };
+        /** LifestyleDay */
+        LifestyleDay: {
+            totals: components["schemas"]["DayTotals"];
+            /** Water Goal Ml */
+            water_goal_ml: number;
+            /** Entries */
+            entries: components["schemas"]["LogOut"][];
+        };
+        /** LogOut */
+        LogOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "water" | "meal" | "activity" | "sleep";
+            /**
+             * Logged At
+             * Format: date-time
+             */
+            logged_at: string;
+            /** Amount */
+            amount: number | null;
+            /** Label */
+            label: string | null;
+            /** Detail */
+            detail: string | null;
+        };
         /** Login */
         Login: {
             /**
@@ -1787,6 +2089,31 @@ export interface components {
             role: string;
             /** Is Sample */
             is_sample: boolean;
+        };
+        /** MealIn */
+        MealIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "meal";
+            /** Label */
+            label: string;
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "breakfast" | "lunch" | "dinner" | "snack";
+            /**
+             * Amount
+             * @description kilocalories, if known
+             */
+            amount?: number | null;
         };
         /** MedicationIn */
         MedicationIn: {
@@ -1830,6 +2157,32 @@ export interface components {
             allergies: components["schemas"]["AllergyOut"][];
             /** Medications */
             medications: components["schemas"]["MedicationOut"][];
+        };
+        /**
+         * Metric
+         * @enum {string}
+         */
+        Metric: "heart_rate" | "resting_heart_rate" | "hrv_sdnn" | "respiratory_rate" | "spo2" | "steps" | "sleep";
+        /** MetricOverview */
+        MetricOverview: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * First Day
+             * Format: date
+             */
+            first_day: string;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /** Days */
+            days: number;
+            /** Missing Days */
+            missing_days: number;
+            latest: components["schemas"]["DayPoint"];
         };
         /**
          * PatientAccess
@@ -2099,7 +2452,7 @@ export interface components {
          * @description What a patient can share with a doctor. Each is granted and checked separately.
          * @enum {string}
          */
-        Scope: "profile_basic" | "conditions_history" | "allergies_medications" | "symptoms" | "reports_selected";
+        Scope: "profile_basic" | "conditions_history" | "allergies_medications" | "symptoms" | "reports_selected" | "measurements";
         /** SessionOut */
         SessionOut: {
             /**
@@ -2116,6 +2469,30 @@ export interface components {
             last_used_at: string;
             /** Current */
             current: boolean;
+        };
+        /** SleepIn */
+        SleepIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "sleep";
+            /**
+             * Amount
+             * @description minutes slept
+             */
+            amount: number;
+            /**
+             * Detail
+             * @description quality, 1 poor to 5 very good
+             * @enum {string}
+             */
+            detail: "1" | "2" | "3" | "4" | "5";
         };
         /**
          * Specialization
@@ -2204,6 +2581,14 @@ export interface components {
             /** Expires In */
             expires_in: number;
         };
+        /** Trend */
+        Trend: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /** Points */
+            points: components["schemas"]["DayPoint"][];
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -2216,6 +2601,24 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WaterIn */
+        WaterIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "water";
+            /**
+             * Amount
+             * @description millilitres
+             */
+            amount: number;
         };
     };
     responses: never;
@@ -3470,6 +3873,243 @@ export interface operations {
             };
         };
     };
+    list_imports_api_v1_patient_health_imports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"][];
+                };
+            };
+        };
+    };
+    import_export_api_v1_patient_health_imports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_export_api_v1_patient_health_imports_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_health_data_api_v1_patient_health_data_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    health_overview_api_v1_patient_health_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricOverview"][];
+                };
+            };
+        };
+    };
+    health_trend_api_v1_patient_health_trends__metric__get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path: {
+                metric: components["schemas"]["Metric"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trend"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lifestyle_day_api_v1_patient_lifestyle_get: {
+        parameters: {
+            query?: {
+                day?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LifestyleDay"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_log_api_v1_patient_lifestyle_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WaterIn"] | components["schemas"]["MealIn"] | components["schemas"]["ActivityIn"] | components["schemas"]["SleepIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lifestyle_week_api_v1_patient_lifestyle_week_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayTotals"][];
+                };
+            };
+        };
+    };
+    delete_log_api_v1_patient_lifestyle__log_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_appointments_api_v1_patient_appointments_get: {
         parameters: {
             query?: never;
@@ -4317,6 +4957,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SymptomOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_measurements_api_v1_doctor_patients__patient_id__measurements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricOverview"][];
                 };
             };
             /** @description Validation Error */

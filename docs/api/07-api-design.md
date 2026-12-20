@@ -34,18 +34,39 @@ Base path `/api/v1`, JSON, bearer access token. FastAPI will generate the author
 | GET | `/patient/records/{id}/content` | P | Authorised stream |
 | GET, POST | `/patient/timeline`, `/patient/timeline/events` | P | Timeline, custom events |
 
-### Measurements and wearables
+### Measurements and lifestyle
+
+Built in week 3. Readings come from an uploaded Apple Health export, not from a live connection.
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET, POST | `/wearables/connections` | P | List, register source |
-| PATCH, DELETE | `/wearables/connections/{id}` | P | Permissions, disconnect |
-| GET | `/wearables/connections/{id}/sync-logs` | P | History |
-| POST | `/measurements/batch` | P | Idempotent sync, maximum 5,000 |
-| POST | `/measurements` | P | Manual entry |
-| GET | `/measurements`, `/measurements/latest`, `/measurements/aggregates` | P | Query |
-| GET | `/baselines` | P | Baselines, including `insufficient_data` |
-| GET | `/data-quality` | P | Issues by source |
+| POST | `/patient/health/imports` | P | Upload `export.zip` or `export.xml` (up to 300 MB). Read once, not kept. Re-importing adds nothing |
+| GET | `/patient/health/imports` | P | What each import added, skipped and refused |
+| GET | `/patient/health/overview` | P | Per metric: span, missing days, newest day with its usual range |
+| GET | `/patient/health/trends/{metric}?days=` | P | Daily values, each with the range from the 28 days before it |
+| DELETE | `/patient/health/data` | P | Delete every imported reading and summary |
+| GET | `/patient/lifestyle?day=`, `/patient/lifestyle/week` | P | A day's logs and totals; seven days of totals |
+| POST | `/patient/lifestyle` | P | Log water, a meal, activity or sleep |
+| DELETE | `/patient/lifestyle/{id}` | P | Remove a log |
+| GET | `/doctor/patients/{id}/measurements` | D✓ + C | Daily summaries only, with the `measurements` consent |
+
+Metrics: `heart_rate`, `resting_heart_rate`, `hrv_sdnn`, `respiratory_rate`, `spo2`, `steps`, `sleep`.
+
+**Import checks.** A reading is refused, and counted by reason, if its value is outside what a body
+can produce, its unit is unexpected, its dates are unreadable, reversed, in the future or before
+2000, it lasts more than a day, or it has more steps than fit in its time. The limits are sanity
+checks, not medical thresholds. The XML reader rejects entity declarations, and zip size is capped.
+
+**Daily summaries.** Steps and sleep use the one device that recorded the most that day, so the
+phone and watch are not added together. Sleep counts asleep stages only and belongs to the day it
+ends. A day is `partial` (shown, never compared, never used in a range) when it has fewer than 24
+heart readings, a night under 2 or over 16 hours, or it is the last day in the data.
+
+**Usual range.** Median ± 2 × (1.4826 × median absolute deviation) of the `ok` days in the 28 days
+before the day, with at least 7 such days and a minimum width of 3% of the median. The day itself
+and later days are never read. It is the person's own range, not a clinical reference range.
+
+Not built: live sync (Health Connect), manual entry of readings, per-source data-quality reports.
 
 ### Alerts
 

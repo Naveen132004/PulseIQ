@@ -13,6 +13,7 @@ from app.models.care import (
     DoctorProfile,
     Hospital,
 )
+from app.models.health import DailySummary, HealthImport, LifestyleLog, Measurement
 from app.models.identity import AuditLog, Role, RoleCode, User, UserSession
 from app.models.patient import (
     Allergy,
@@ -37,10 +38,14 @@ __all__ = [
     "ConsentReport",
     "ConsentRequest",
     "Consultation",
+    "DailySummary",
     "Department",
     "DoctorProfile",
     "EmergencyContact",
+    "HealthImport",
     "Hospital",
+    "LifestyleLog",
+    "Measurement",
     "MedicalCondition",
     "MedicalReport",
     "Medication",

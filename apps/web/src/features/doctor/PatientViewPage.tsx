@@ -7,6 +7,7 @@ import { formatDate, formatDateTime } from "../../components/format";
 import { linkButton } from "../../components/styles";
 import { Button, ErrorMessage, Loaded, Section } from "../../components/ui";
 import { scopeLabels, scopes, type Scope } from "../care/labels";
+import { describePosition, formatValue, metricLabels } from "../health/metrics";
 import { lists, type Entry } from "../patient/lists";
 
 type Access = Schemas["PatientAccess"];
@@ -88,6 +89,31 @@ function view(scope: Scope, base: string): ReactNode {
       return (
         <Shared<unknown[]> path={`${base}/symptoms`}>
           {(items) => <Entries kind="symptoms" items={items} />}
+        </Shared>
+      );
+    case "measurements":
+      return (
+        <Shared<Schemas["MetricOverview"][]> path={`${base}/measurements`}>
+          {(lines) =>
+            lines.length === 0 ? (
+              <p className="text-muted">No readings have been imported.</p>
+            ) : (
+              <ul className="space-y-1">
+                {lines.map((line) => (
+                  <li key={line.metric} className="break-words">
+                    <span className="font-medium">{metricLabels[line.metric]}:</span>{" "}
+                    {formatValue(line.metric, line.latest.value, line.unit)} on{" "}
+                    {formatDate(line.latest.day)}
+                    <span className="text-muted">
+                      {" "}
+                      · {describePosition(line.latest).replace("your", "the patient's own")} ·{" "}
+                      {line.days} days of data
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
         </Shared>
       );
     case "reports_selected":

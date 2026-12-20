@@ -8,6 +8,7 @@ export const scopeLabels: Record<Scope, string> = {
   allergies_medications: "Allergies and medications",
   symptoms: "Symptoms",
   reports_selected: "Reports you choose",
+  measurements: "Watch and phone readings (daily summaries)",
 };
 export const scopes = Object.keys(scopeLabels) as Scope[];
 

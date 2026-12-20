@@ -16,9 +16,9 @@ Submission is about **31 January 2027**, six weeks from 20 December 2026. This r
 
 The report is written a little every week, starting in week 1.
 
-**Progress on 20 December 2026:** weeks 1 and 2 are built and pass their exit tests, ahead of the
-dates above. Left out of week 2: sharing measurements with a doctor (there are no measurements until
-week 3).
+**Progress on 20 December 2026:** weeks 1, 2 and 3 are built and pass their exit tests, ahead of
+the dates above. Week 3 reads an Apple Health export; the Health Connect path with labelled sample
+data and manual entry of readings are not built. Lifestyle days use Indian Standard Time.
 
 ### Scope
 
