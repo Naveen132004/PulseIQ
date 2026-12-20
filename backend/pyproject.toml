@@ -19,6 +19,7 @@ dependencies = [
   "python-multipart>=0.0.20",
   "email-validator>=2.2,<3",
   "anthropic>=1,<2",
+  "google-genai>=2.3,<3",
 ]
 
 [dependency-groups]

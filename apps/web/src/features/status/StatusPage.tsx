@@ -30,8 +30,8 @@ export function StatusPage() {
         {isPending && <p className="text-muted">Checking services…</p>}
         {isError && (
           <p role="alert" className="text-critical">
-            The PulseIQ server can't be reached. Start it with{" "}
-            <code>python scripts/dev.py up</code>, then check again.
+            The PulseIQ server can't be reached. Start it with <code>python scripts/dev.py up</code>
+            , then check again.
           </p>
         )}
         {data && !isError && (

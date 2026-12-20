@@ -16,6 +16,13 @@ Submission is about **31 January 2027**, six weeks from 20 December 2026. This r
 
 The report is written a little every week, starting in week 1.
 
+**Week 6, started 20 December 2026:** a labelled sample-data command
+(`python scripts/dev.py demo`) and a demonstration script
+([demo-walkthrough.md](../testing/demo-walkthrough.md)) exist. All four roles were walked through
+in a browser with the sample accounts, the patient pages also at phone width; one fault was found
+and fixed (the imports list showed "Invalid Date"). Not done: the project report, slides, and a
+run on a real phone.
+
 **Progress on 20 December 2026:** weeks 1 to 4 are built and pass their exit tests, ahead of
 the dates above. Week 5 is built except for one part of its exit test: results come from one
 script each (`research.experiment`, `research.safety_set`), but the assistant has only been run

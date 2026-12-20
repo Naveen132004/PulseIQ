@@ -40,6 +40,9 @@ class ChatMessageOut(BaseModel):
 
 class AssistantState(BaseModel):
     configured: bool = Field(description="False when the server has no AI key")
+    provider: Literal["anthropic", "google"] | None = Field(
+        description="The outside AI service questions are sent to"
+    )
     consent: AssistantConsentOut | None
     messages: list[ChatMessageOut]
 

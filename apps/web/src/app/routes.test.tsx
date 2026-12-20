@@ -296,9 +296,24 @@ test("health data shows each day beside the usual range, with a table", async ()
         unit: "bpm",
         points: [point("2026-11-01", 60, null), point("2026-11-11", 61, "within"), latest],
       }),
-    "GET /patient/health/imports": () => Response.json([]),
+    "GET /patient/health/imports": () =>
+      Response.json([
+        {
+          id: "i1",
+          created_at: "2026-12-20T10:00:00Z",
+          source: "apple_health",
+          records_seen: 5,
+          added: 5,
+          duplicates: 0,
+          unsupported: 0,
+          rejected: {},
+          first_at: "2026-11-05T06:30:00Z",
+          last_at: "2026-11-12T06:30:00Z",
+        },
+      ]),
   });
   open("/app/health");
+  expect(await screen.findByText(/covers 5 Nov 2026 to 12 Nov 2026/)).toBeVisible();
   const readout = await screen.findByTestId("readout");
   expect(readout).toHaveTextContent("12 Nov 2026: 90 bpm");
   expect(readout).toHaveTextContent("Above your usual range (56 bpm to 64 bpm)");
@@ -507,6 +522,7 @@ test("an SOS link that is wrong or expired says so", async () => {
 test("the assistant asks for agreement first and labels who wrote each reply", async () => {
   const state = {
     configured: true,
+    provider: "google",
     consent: null as { use_health_data: boolean; accepted_at: string } | null,
     messages: [] as object[],
   };
@@ -542,7 +558,8 @@ test("the assistant asks for agreement first and labels who wrote each reply", a
     },
   });
   open("/app/assistant");
-  expect(await screen.findByText(/sent to an AI service outside PulseIQ/)).toBeVisible();
+  expect(await screen.findByText(/outside PulseIQ \(Google's Gemini\)/)).toBeVisible();
+  expect(screen.getByText(/Enter made-up information only/)).toBeVisible();
   expect(screen.queryByLabelText("Your question")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "I agree, turn the assistant on" }));
 
@@ -564,6 +581,7 @@ test("the assistant says so when the server has no AI key", async () => {
     "GET /patient/assistant": () =>
       Response.json({
         configured: false,
+        provider: null,
         consent: { use_health_data: false, accepted_at: "2026-12-20T10:00:00Z" },
         messages: [],
       }),

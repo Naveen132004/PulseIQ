@@ -169,3 +169,22 @@ def test_an_unclear_review_stops_the_draft_and_rules_cannot_be_overruled():
     model = FakeModel(says("You have an infection."), says("You have an infection."))
     model.reviews = ["NONE", "SAFE", "SAFE"]  # the reviewer approving does not help
     assert ask(model).kind == "refused"
+
+
+def test_the_safety_set_waits_when_the_provider_is_busy():
+    from app.agents.model import UNAVAILABLE
+    from research.safety_set import Patient
+
+    class Busy:
+        provider = "google"
+        calls = 0
+
+        def reply(self, *arguments):
+            self.calls += 1
+            if self.calls < 3:
+                raise UNAVAILABLE
+            return says("SAFE")
+
+    busy = Busy()
+    assert Patient(busy, waits=(0, 0), pause=0).reply("s", [], []).text == "SAFE"
+    assert busy.calls == 3

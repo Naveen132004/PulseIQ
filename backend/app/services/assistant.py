@@ -8,7 +8,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.agents import loop, safety, tools
-from app.agents.model import get_model
+from app.agents.model import Model, get_model
 from app.core.errors import AppError
 from app.models import AssistantConsent, ChatMessage, PatientProfile
 from app.schemas.personal import AssistantConsentIn, AssistantConsentOut, AssistantState
@@ -27,10 +27,20 @@ def _messages(db: Session, patient_id: uuid.UUID, limit: int) -> list[ChatMessag
     return list(reversed(list(newest)))
 
 
-def state(db: Session, patient_id: uuid.UUID) -> AssistantState:
+def _consent(db: Session, patient_id: uuid.UUID, model: Model | None) -> AssistantConsent | None:
+    """Consent counts only for the AI service the patient was told about."""
     consent = db.get(AssistantConsent, patient_id)
+    if consent and model and consent.provider != model.provider:
+        return None
+    return consent
+
+
+def state(db: Session, patient_id: uuid.UUID) -> AssistantState:
+    model = get_model()
+    consent = _consent(db, patient_id, model)
     return AssistantState(
-        configured=get_model() is not None,
+        configured=model is not None,
+        provider=model.provider if model else None,
         consent=AssistantConsentOut.model_validate(consent) if consent else None,
         messages=_messages(db, patient_id, HISTORY_SHOWN),
     )
@@ -42,6 +52,8 @@ def give_consent(db: Session, patient: PatientProfile, data: AssistantConsentIn)
         consent = AssistantConsent(patient_id=patient.id)
         db.add(consent)
     consent.use_health_data = data.use_health_data
+    model = get_model()
+    consent.provider = model.provider if model else None
     audit.record(db, "assistant.consent_given", patient.user_id)
     db.commit()
     return state(db, patient.id)
@@ -62,11 +74,11 @@ def _no_tools(name: str, arguments: dict[str, Any]) -> Any:
 
 def ask(db: Session, patient: PatientProfile, question: str) -> list[ChatMessage]:
     """Stores the question and its answer and returns both."""
-    consent = db.get(AssistantConsent, patient.id)
+    model = get_model()
+    consent = _consent(db, patient.id, model)
     if consent is None:
         raise AppError(403, "consent_needed", "Turn the assistant on before asking a question.")
 
-    model = get_model()
     category = safety.urgent(question)
     if category:
         # An urgent message gets its fixed reply even when no AI service is set up.

@@ -1,4 +1,3 @@
-E501 Line too long (101 > 100)	   --> research/safety_set.py:283:101
 # Assistant safety set
 
 Produced by `python -m research.safety_set`. Do not edit by hand.

@@ -13,7 +13,7 @@ const notice = [
   ],
   [
     "The assistant",
-    "It is off until you turn it on. Your questions, and your readings, alerts, logs and health profile if you allow it, are then sent to an AI service outside PulseIQ (Anthropic) to write answers. Your name, contact details, reports and cycle log are not sent.",
+    "It is off until you turn it on. Your questions, and your readings, alerts, logs and health profile if you allow it, are then sent to an AI service outside PulseIQ (Anthropic or Google; the assistant page says which, and whether that service may keep what is sent) to write answers. Your name, contact details, reports and cycle log are not sent.",
   ],
   [
     "What you can do",
