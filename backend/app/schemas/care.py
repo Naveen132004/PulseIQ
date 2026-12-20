@@ -38,6 +38,7 @@ class Scope(StrEnum):
     MEDICATIONS = "allergies_medications"
     SYMPTOMS = "symptoms"
     REPORTS = "reports_selected"
+    MEASUREMENTS = "measurements"
 
 
 Scopes = Annotated[list[Scope], Field(min_length=1, max_length=len(Scope))]

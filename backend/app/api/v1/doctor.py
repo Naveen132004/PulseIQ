@@ -8,8 +8,8 @@ from app import models
 from app.core.errors import AppError
 from app.policy.access import AnyCaller, CurrentDoctor, Db, VerifiedDoctor
 from app.policy.consent import authorize
-from app.schemas import care, patient
-from app.services import appointments, consents, doctors, patients, records
+from app.schemas import care, health, patient
+from app.services import appointments, consents, doctors, measurements, patients, records
 
 router = APIRouter(prefix="/doctor", tags=["doctor"])
 
@@ -128,6 +128,15 @@ def symptoms(patient_id: uuid.UUID, doctor: VerifiedDoctor, db: Db) -> list[pati
     authorize(db, doctor, patient_id, care.Scope.SYMPTOMS)
     rows = patients.list_items(db, models.Symptom, patient_id)
     return [patient.SymptomOut.model_validate(row) for row in rows]
+
+
+@router.get("/patients/{patient_id}/measurements")
+def shared_measurements(
+    patient_id: uuid.UUID, doctor: VerifiedDoctor, db: Db
+) -> list[health.MetricOverview]:
+    """Daily summaries only, never single readings."""
+    authorize(db, doctor, patient_id, care.Scope.MEASUREMENTS)
+    return measurements.overview(db, patient_id)
 
 
 @router.get("/patients/{patient_id}/records")

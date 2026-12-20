@@ -207,7 +207,7 @@ test("a doctor sees only shared sections and can ask for the rest", async () => 
   });
   open("/doctor/patients/p1");
   expect(await screen.findByText("Cough")).toBeVisible();
-  expect(screen.getAllByText("Not shared.")).toHaveLength(4);
+  expect(screen.getAllByText("Not shared.")).toHaveLength(5);
   expect(calls).not.toContain("GET /doctor/patients/p1/history");
   fireEvent.click(screen.getByRole("button", { name: /Ask the patient/ }));
   expect(await screen.findByRole("status")).toHaveTextContent("has not answered yet");
@@ -260,4 +260,92 @@ test("the doctor sign-up form lists specializations for a logged-out visitor", a
   serve({ ...loggedOut, "GET /directory/specializations": () => Response.json(["Cardiology"]) });
   open("/register/doctor");
   expect(await screen.findByRole("option", { name: "Cardiology" })).toBeInTheDocument();
+});
+
+const point = (day: string, value: number, position: string | null) => ({
+  day,
+  value,
+  low: value,
+  high: value,
+  samples: 1,
+  quality: "ok",
+  baseline: position ? { median: 60, low: 56, high: 64, days_used: 10 } : null,
+  position,
+});
+
+test("health data shows each day beside the usual range, with a table", async () => {
+  const latest = point("2026-11-12", 90, "above");
+  serve({
+    ...loggedIn,
+    "GET /patient/health/overview": () =>
+      Response.json([
+        {
+          metric: "resting_heart_rate",
+          unit: "bpm",
+          first_day: "2026-11-01",
+          last_day: "2026-11-12",
+          days: 11,
+          missing_days: 1,
+          latest,
+        },
+      ]),
+    "GET /patient/health/trends/resting_heart_rate": () =>
+      Response.json({
+        metric: "resting_heart_rate",
+        unit: "bpm",
+        points: [point("2026-11-01", 60, null), point("2026-11-11", 61, "within"), latest],
+      }),
+    "GET /patient/health/imports": () => Response.json([]),
+  });
+  open("/app/health");
+  const readout = await screen.findByTestId("readout");
+  expect(readout).toHaveTextContent("12 Nov 2026: 90 bpm");
+  expect(readout).toHaveTextContent("Above your usual range (56 bpm to 64 bpm)");
+  expect(screen.getByText(/1 days between/)).toBeVisible();
+  expect(screen.getByText(/not a medical normal range/)).toBeVisible();
+  expect(screen.getAllByRole("row")).toHaveLength(4);
+  expect(screen.getByText("Not enough earlier days to compare")).toBeInTheDocument();
+});
+
+test("a patient with no readings is pointed to the import", async () => {
+  serve({
+    ...loggedIn,
+    "GET /patient/health/overview": () => Response.json([]),
+    "GET /patient/health/imports": () => Response.json([]),
+  });
+  open("/app/health");
+  expect(await screen.findByText(/No readings yet/)).toBeVisible();
+  expect(screen.getByLabelText("Apple Health export")).toBeRequired();
+  expect(screen.getByText(/not a live connection/)).toBeVisible();
+});
+
+test("water can be logged in one tap and counts towards the day", async () => {
+  let water = 250;
+  const calls = serve({
+    ...loggedIn,
+    "GET /patient/lifestyle": () =>
+      Response.json({
+        totals: {
+          day: "2026-12-20",
+          water_ml: water,
+          calories: 0,
+          meals: 0,
+          activity_minutes: 0,
+          sleep_minutes: 0,
+        },
+        water_goal_ml: 2000,
+        entries: [],
+      }),
+    "GET /patient/lifestyle/week": () => Response.json([]),
+    "POST /patient/lifestyle": () => {
+      water += 500;
+      return Response.json({}, { status: 201 });
+    },
+  });
+  open("/app/lifestyle");
+  expect(await screen.findByText("250 ml")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Add 500 ml" }));
+  expect(await screen.findByText("750 ml")).toBeVisible();
+  expect(calls).toContain("POST /patient/lifestyle");
+  expect(screen.getByText(/not medical advice/)).toBeVisible();
 });

@@ -16,6 +16,7 @@ VIEWS = {
     "medications": "allergies_medications",
     "symptoms": "symptoms",
     "records": "reports_selected",
+    "measurements": "measurements",
 }
 
 
