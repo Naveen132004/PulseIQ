@@ -26,7 +26,12 @@ def ask(person, message):
 
 def test_the_assistant_is_off_until_the_patient_agrees(patient, model):
     state = patient.call("GET", "/patient/assistant").json()
-    assert state == {"configured": True, "consent": None, "messages": []}
+    assert state == {
+        "configured": True,
+        "provider": "anthropic",
+        "consent": None,
+        "messages": [],
+    }
     refused = ask(patient, "Hello")
     assert (refused.status_code, refused.json()["error"]["code"]) == (403, "consent_needed")
     assert model.seen == []
@@ -113,3 +118,24 @@ def test_an_unsafe_reply_is_replaced_and_history_can_be_deleted(patient, model):
     assert patient.call("GET", "/patient/assistant").json()["messages"] == []
     assert patient.call("DELETE", "/patient/assistant/consent").status_code == 204
     assert patient.call("GET", "/patient/assistant").json()["consent"] is None
+
+
+def test_consent_is_asked_again_when_the_ai_service_changes(patient, model):
+    agreed = patient.call("PUT", "/patient/assistant/consent", json=YES).json()
+    assert (agreed["provider"], agreed["consent"] is not None) == ("anthropic", True)
+
+    model.provider = "google"  # the server now sends questions somewhere else
+    state = patient.call("GET", "/patient/assistant").json()
+    assert (state["provider"], state["consent"]) == ("google", None)
+    asked = patient.call("POST", "/patient/assistant/messages", json={"message": "What is HRV?"})
+    assert (asked.status_code, asked.json()["error"]["code"]) == (403, "consent_needed")
+    assert model.seen == []
+
+    patient.call("PUT", "/patient/assistant/consent", json=YES)
+    model.turns = [says("It is the variation between heartbeats.")]
+    assert (
+        patient.call(
+            "POST", "/patient/assistant/messages", json={"message": "What is HRV?"}
+        ).status_code
+        == 201
+    )

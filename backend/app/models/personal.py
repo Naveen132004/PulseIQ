@@ -28,6 +28,8 @@ class AssistantConsent(_OnePerPatient, Base):
     __tablename__ = "assistant_consents"
 
     use_health_data: Mapped[bool] = mapped_column(Boolean)
+    # The AI service named in the notice the patient agreed to. A different one needs new consent.
+    provider: Mapped[str | None] = mapped_column(String(20))
 
 
 class ChatMessage(PatientOwned, Base):

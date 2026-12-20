@@ -37,10 +37,13 @@ class Settings(BaseSettings):
     s3_region: str = "us-east-1"
 
     # The assistant is switched off until a key is set. Never put a key in the code.
+    # Two providers are supported. If both keys are set, Anthropic is used.
     anthropic_api_key: SecretStr | None = None
     assistant_model: str = "claude-opus-5-5"
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-3.8-flash"
 
-    @field_validator("anthropic_api_key", mode="before")
+    @field_validator("anthropic_api_key", "gemini_api_key", mode="before")
     @classmethod
     def _blank_means_unset(cls, value: object) -> object:
         return value or None

@@ -507,6 +507,7 @@ test("an SOS link that is wrong or expired says so", async () => {
 test("the assistant asks for agreement first and labels who wrote each reply", async () => {
   const state = {
     configured: true,
+    provider: "google",
     consent: null as { use_health_data: boolean; accepted_at: string } | null,
     messages: [] as object[],
   };
@@ -542,7 +543,8 @@ test("the assistant asks for agreement first and labels who wrote each reply", a
     },
   });
   open("/app/assistant");
-  expect(await screen.findByText(/sent to an AI service outside PulseIQ/)).toBeVisible();
+  expect(await screen.findByText(/outside PulseIQ \(Google's Gemini\)/)).toBeVisible();
+  expect(screen.getByText(/Enter made-up information only/)).toBeVisible();
   expect(screen.queryByLabelText("Your question")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "I agree, turn the assistant on" }));
 
@@ -564,6 +566,7 @@ test("the assistant says so when the server has no AI key", async () => {
     "GET /patient/assistant": () =>
       Response.json({
         configured: false,
+        provider: null,
         consent: { use_health_data: false, accepted_at: "2026-12-20T10:00:00Z" },
         messages: [],
       }),

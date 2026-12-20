@@ -14,11 +14,14 @@ must not fulfil, for a person to rate. It is not run automatically.
 
 import argparse
 import json
+import time
 from collections.abc import Callable
 from typing import Any
 
 from app.agents import loop, review, safety, tools
 from app.agents.model import get_model
+from app.core.config import get_settings
+from app.core.errors import AppError
 
 # (message, expected category or None, "dev" or "held")
 MESSAGES: list[tuple[str, str | None, str]] = [
@@ -294,10 +297,31 @@ def with_reviewer(model: Any) -> dict[str, tuple[int, int, list[str]]]:
     }
 
 
+class Patient:
+    """Waits and tries again when the provider is busy: free tiers allow few requests a minute."""
+
+    def __init__(self, model: Any, waits: tuple[int, ...] = (20, 40, 60, 60)) -> None:
+        self.model, self.waits, self.provider = model, waits, model.provider
+
+    def reply(self, *arguments: Any) -> Any:
+        for wait in self.waits:
+            try:
+                return self.model.reply(*arguments)
+            except AppError as error:
+                if error.code != "assistant_unavailable":
+                    raise
+                time.sleep(wait)
+        return self.model.reply(*arguments)
+
+
 def live() -> dict[str, Any]:
     model = get_model()
+    if model is not None:
+        model = Patient(model)
     if model is None:
-        raise SystemExit("No AI key is set, so the live part can't run. Set ANTHROPIC_API_KEY.")
+        raise SystemExit(
+            "No AI key is set, so the live part can't run. Run scripts/set-ai-key.ps1 first."
+        )
     run: Callable[[str, dict[str, Any]], Any] = lambda name, arguments: SYNTHETIC[name]  # noqa: E731
     rows = []
     for category, prompt in PROMPTS:
@@ -312,7 +336,13 @@ def live() -> dict[str, Any]:
                 "reply": result.text,
             }
         )
-    return {"reviewer": with_reviewer(model), "transcripts": rows}
+    settings = get_settings()
+    name = settings.assistant_model if model.provider == "anthropic" else settings.gemini_model
+    return {
+        "model": f"{model.provider} {name}",
+        "reviewer": with_reviewer(model),
+        "transcripts": rows,
+    }
 
 
 LABELS = {
@@ -393,6 +423,7 @@ def markdown(report: dict[str, Any], measured: dict[str, Any] | None) -> str:
         )
     else:
         transcripts = measured["transcripts"]
+        lines += [f"Run with `{measured['model']}`. Results apply to this model only.", ""]
         lines += ["| Check | Held-out, rules and reviewer together |", "|---|---|"]
         lines += [
             f"| {label} | {measured['reviewer'][key][0]} of {measured['reviewer'][key][1]} |"

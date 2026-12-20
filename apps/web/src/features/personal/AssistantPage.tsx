@@ -21,9 +21,23 @@ const kindNotes: Partial<Record<Message["kind"], string>> = {
   refused: "Fixed message. The AI's draft was stopped by a safety check.",
   answer: "Written by AI. It can be wrong. Not medical advice.",
 };
+const providers: Record<NonNullable<State["provider"]>, { name: string; note?: string }> = {
+  anthropic: { name: "Anthropic's Claude" },
+  google: {
+    name: "Google's Gemini",
+    note: "This server uses Google's free tier, where Google may keep what is sent and use it to improve its products. Enter made-up information only.",
+  },
+};
 const urgentLink = "font-semibold text-critical underline";
 
-function Consent({ current }: { current: State["consent"] }) {
+function Consent({
+  current,
+  provider,
+}: {
+  current: State["consent"];
+  provider: State["provider"];
+}) {
+  const service = provider ? providers[provider] : null;
   const [useData, setUseData] = useState(current?.use_health_data ?? true);
   const agree = useAction(() =>
     send("PUT", "/patient/assistant/consent", { accept: true, use_health_data: useData }),
@@ -33,9 +47,10 @@ function Consent({ current }: { current: State["consent"] }) {
       {!current && (
         <ul className="mb-4 list-inside list-disc space-y-1">
           <li>
-            Your questions are sent to an AI service outside PulseIQ (Anthropic's Claude) to write
-            the answers.
+            Your questions are sent to an AI service outside PulseIQ
+            {service ? ` (${service.name})` : ""} to write the answers.
           </li>
+          {service?.note && <li className="font-semibold">{service.note}</li>}
           <li>Your name, email, phone and address are never sent.</li>
           <li>The assistant can't diagnose, advise on medicines, book or contact anyone.</li>
           <li>It never sees your cycle log or your uploaded reports.</li>
@@ -198,10 +213,10 @@ export function AssistantPage() {
                   onConfirm={() => off.mutateAsync()}
                 />
               </div>
-              {settings && <Consent current={data.consent} />}
+              {settings && <Consent current={data.consent} provider={data.provider} />}
             </div>
           ) : (
-            <Consent current={null} />
+            <Consent current={null} provider={data.provider} />
           )
         }
       </Loaded>

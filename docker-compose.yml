@@ -21,6 +21,8 @@ x-backend: &backend
     # Optional. The assistant stays switched off until a key is set in .env.
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
   volumes: ["./backend:/srv"]
 
 services:

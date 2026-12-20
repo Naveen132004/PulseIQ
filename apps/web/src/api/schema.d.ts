@@ -1752,6 +1752,11 @@ export interface components {
              * @description False when the server has no AI key
              */
             configured: boolean;
+            /**
+             * Provider
+             * @description The outside AI service questions are sent to
+             */
+            provider: ("anthropic" | "google") | null;
             consent: components["schemas"]["AssistantConsentOut"] | null;
             /** Messages */
             messages: components["schemas"]["ChatMessageOut"][];

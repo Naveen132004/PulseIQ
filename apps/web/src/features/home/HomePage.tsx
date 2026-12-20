@@ -38,7 +38,7 @@ export function HomePage() {
       <p className="mt-10 rounded-md bg-cyan-soft px-4 py-3">
         In development: health profile, medical records, appointments, sharing with doctors, Apple
         Health import, lifestyle logs, explained alerts, SOS, an optional cycle log and the
-        assistant work now. The assistant needs an AI key on the server.
+        assistant work now. The assistant needs an AI key on the server; a free one works.
       </p>
     </>
   );

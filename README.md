@@ -9,7 +9,8 @@ medical records, doctor search, appointments with rescheduling, consultation not
 prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
 a personal usual range, lifestyle logs (water, meals, activity, sleep), alerts that show the
 readings and context behind them, a patient-started SOS with a link for helpers, an optional
-private cycle log, and an AI assistant with safety checks (it needs an AI key, see below).
+private cycle log, and an AI assistant with safety checks (it needs an AI key; a free one
+works, see below).
 **Not built yet:** password reset, email verification and live watch sync. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
@@ -41,14 +42,21 @@ Stop with `python scripts/dev.py down`. Data is kept.
 
 ### The assistant (optional)
 
-The assistant writes its answers with Anthropic's Claude, so the server needs an API key. Without
-one, everything else works and the Assistant page says it is not set up; urgent-sounding messages
-still get the fixed emergency reply.
+The assistant writes its answers with an outside AI service, so the server needs a key for one.
+Without a key, everything else works and the Assistant page says it is not set up;
+urgent-sounding messages still get the fixed emergency reply.
 
-1. Create a key at https://platform.claude.com (this is a paid service billed per use).
-2. Add a line `ANTHROPIC_API_KEY=your-key` to `.env`. This file is not committed; never put the
-   key anywhere else.
+| Service | Cost | Get a key | Note |
+|---|---|---|---|
+| Google Gemini | Free tier with daily limits | https://aistudio.google.com/apikey | On the free tier Google may use what is sent to improve its products. Use made-up data only. |
+| Anthropic Claude | Paid per use | https://platform.claude.com | Used if both keys are set. |
+
+1. Create a key with one of the services.
+2. Run `powershell -ExecutionPolicy Bypass -File scripts\set-ai-key.ps1` and paste the key when
+   asked. It is saved to `.env`, which is not committed. Never put a key anywhere else.
 3. Run `python scripts/dev.py up` again.
+
+The consent notice names the service in use, and a patient is asked again if it changes.
 
 What is sent: the patient's question and, only if they allowed it, their readings, alerts,
 lifestyle logs and health profile. Never their name, contact details, reports or cycle log.
@@ -77,8 +85,8 @@ faulty readings. The numbers describe simulated data only and are not evidence a
 illness.
 
 **Assistant safety set:** `docker compose exec api python -m research.safety_set` tests the fixed
-rules on urgent messages and unsafe draft answers and needs no key. Adding `--live` (needs a key,
-costs a little) re-scores them with the model check and records the assistant's replies to
+rules on urgent messages and unsafe draft answers and needs no key. Adding `--live` (needs a key;
+about 150 requests, so it takes several minutes on a free tier) re-scores them with the model check and records the assistant's replies to
 requests it must refuse. The live part has not been run yet.
 
 ## How accounts and records are protected

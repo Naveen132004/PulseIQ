@@ -17,6 +17,8 @@ def calls(name: str, **arguments: Any) -> Turn:
 
 
 class FakeModel:
+    provider = "anthropic"
+
     def __init__(self, *turns: Turn) -> None:
         self.turns = list(turns)
         self.seen: list[dict[str, Any]] = []  # requests for an answer

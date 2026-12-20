@@ -133,11 +133,15 @@ As built. One conversation per patient; no streaming, report explanation or know
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/patient/assistant` | P | `configured` (server has a key), consent, messages |
+| GET | `/patient/assistant` | P | `configured` (server has a key), `provider` (`anthropic` or `google`), consent, messages |
 | PUT | `/patient/assistant/consent` | P | Agree; `use_health_data` chooses whether it may read the patient's data |
 | DELETE | `/patient/assistant/consent` | P | Turn off and delete the conversation |
 | POST | `/patient/assistant/messages` | P (agreed) | Ask; returns the question and reply. 20 per 10 minutes |
 | DELETE | `/patient/assistant/messages` | P | Delete the conversation |
+
+Consent is recorded for the provider named in the notice. If the server later uses the other
+provider, `consent` comes back as `null` and asking returns 403 `consent_needed` until the
+patient agrees again.
 
 Every reply has a `kind`: `answer` (written by the model), `urgent` (fixed emergency text; the
 model's answer is never shown) or `refused` (fixed text, because a draft failed the output check
