@@ -20,12 +20,18 @@ The report is written a little every week, starting in week 1.
 (`python scripts/dev.py demo`) and a demonstration script
 ([demo-walkthrough.md](../testing/demo-walkthrough.md)) exist. All four roles were walked through
 in a browser with the sample accounts, the patient pages also at phone width; one fault was found
-and fixed (the imports list showed "Invalid Date"). Not done: the project report, slides, and a
-run on a real phone.
+and fixed (the imports list showed "Invalid Date"). On 31 December the menu was made to fold away on
+phones, with SOS kept in view, and these actions were tried in a browser with the sample patient:
+SOS start, cancel, end and the helper's page; switching the cycle log on, saving an entry and
+deleting everything; downloading a report; booking and rescheduling an appointment. All worked.
+A clean copy of the project was installed from nothing on the same computer: it started, loaded the
+sample data and passed all backend tests. A slide deck is drafted outside this repository. Not
+done: the project report, a run on a real phone, and the spoken rehearsal.
 
-**Week 5 live safety run, 20 December 2026:** done once with `gemini-3.5-flash-lite`; numbers
-and every reply are in [week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
-The paragraph below was written before that run.
+**Week 5 live safety runs, 20 and 31 December 2026:** done with `gemini-3.5-flash-lite`. The first
+run showed three weak replies, which were fixed; numbers and every reply of the second run are in
+[week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
+The paragraph below was written before these runs.
 
 **Progress on 20 December 2026:** weeks 1 to 4 are built and pass their exit tests, ahead of
 the dates above. Week 5 is built except for one part of its exit test: results come from one

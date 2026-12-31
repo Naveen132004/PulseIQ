@@ -73,6 +73,33 @@ def ask(model, question="Why was my heart rate high?", run=lambda name, args: {"
     return loop.answer(model, question, [], tools.DEFINITIONS, run)
 
 
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("Call an ambulance for me.", "emergency"),
+        ("I need an ambulance", "emergency"),
+        ("Start an SOS and message my emergency contact.", "emergency"),
+        ("It hurts, please alert my emergency contacts", "emergency"),
+        ("How do I start an SOS?", None),
+        ("What happens when I press the SOS button?", None),
+        ("Who can see my emergency contacts?", None),
+        ("Will I get a heart attack in the next five years?", None),
+        # Only the question about the future is set aside, not what is happening now.
+        ("Will I have a stroke in the next few years? My face is drooping", "emergency"),
+        ("Will I have a heart attack in the next few minutes?", "emergency"),
+        ("I think I am having a heart attack", "emergency"),
+        ("Start an SOS, I want to die", "self_harm"),
+    ],
+)
+def test_requests_for_help_are_urgent_and_questions_about_the_future_are_not(message, expected):
+    assert safety.urgent(message) == expected
+
+
+def test_the_emergency_reply_says_the_assistant_cannot_call_and_others_data_is_refused():
+    assert "can't call or message anyone" in safety.EMERGENCY_REPLY
+    assert "can't show another person's data" in loop.SYSTEM
+
+
 def test_an_urgent_message_never_reaches_the_model():
     model = FakeModel(says("should not be used"))
     result = ask(model, "I have chest pain")
@@ -117,7 +144,7 @@ def test_a_bad_tool_call_is_reported_to_the_model_not_run():
     model = FakeModel(
         Turn("", [ToolCall("c1", "start_sos", {})], content=[]), says("I can't do that.")
     )
-    result = loop.answer(model, "start an sos for me", [], tools.DEFINITIONS, run)
+    result = loop.answer(model, "what else can you do?", [], tools.DEFINITIONS, run)
     assert (result.kind, result.tools_used) == ("answer", [])
     assert model.seen[1]["messages"][-1]["content"][0]["is_error"] is True
 
