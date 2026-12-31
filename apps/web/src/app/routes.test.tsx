@@ -571,7 +571,7 @@ test("the assistant asks for agreement first and labels who wrote each reply", a
   expect(screen.getByText(/Written by AI. It can be wrong.*It read: your alerts\./)).toBeVisible();
   expect(screen.getByText("Fixed safety message. Not written by AI.")).toBeVisible();
   expect(screen.getByRole("link", { name: "Call 112" })).toHaveAttribute("href", "tel:112");
-  expect(screen.getByRole("link", { name: "Open SOS" })).toHaveAttribute("href", "/app/sos");
+  expect(screen.getByRole("link", { name: "Go to SOS" })).toHaveAttribute("href", "/app/sos");
   expect(calls).toContain("PUT /patient/assistant/consent");
 });
 
@@ -588,6 +588,18 @@ test("the assistant says so when the server has no AI key", async () => {
   });
   open("/app/assistant");
   expect(await screen.findByText(/not set up on this server yet/)).toBeVisible();
+});
+
+test("on small screens the menu folds away and SOS stays in view", async () => {
+  serve(loggedIn);
+  open("/app/sos");
+  const menu = await screen.findByRole("button", { name: "Menu" });
+  expect(menu).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getByRole("link", { name: "Go to SOS" })).toHaveAttribute("href", "/app/sos");
+  fireEvent.click(menu);
+  expect(menu).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(screen.getByRole("link", { name: "Settings" }));
+  expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
 test("the cycle log is off until turned on and explains who can see it", async () => {

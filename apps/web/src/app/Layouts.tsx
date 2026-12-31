@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
 
 import { ErrorMessage } from "../components/ui";
@@ -7,7 +7,21 @@ import { useMe, useSessionActions } from "../features/auth/session";
 
 const navClass = "rounded px-2 py-1 text-muted hover:text-navy aria-[current=page]:text-teal";
 
-function Shell({ home, nav, children }: { home: string; nav: ReactNode; children: ReactNode }) {
+/** With `fold`, small screens hide the menu behind a button; `quick` stays in view beside it. */
+function Shell({
+  home,
+  nav,
+  quick,
+  fold = false,
+  children,
+}: {
+  home: string;
+  nav: ReactNode;
+  quick?: ReactNode;
+  fold?: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:p-3">
@@ -19,7 +33,30 @@ function Shell({ home, nav, children }: { home: string; nav: ReactNode; children
             <img src="/favicon.svg" alt="" className="size-7" />
             PulseIQ
           </Link>
-          <nav aria-label="Main" className="-mx-2 flex flex-wrap items-center gap-1">
+          {fold && (
+            <div className="flex items-center gap-2 md:hidden">
+              {quick}
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls="main-menu"
+                onClick={() => setOpen(!open)}
+                className="min-h-11 rounded border border-line px-4 font-medium"
+              >
+                Menu
+              </button>
+            </div>
+          )}
+          <nav
+            id="main-menu"
+            aria-label="Main"
+            onClick={() => setOpen(false)}
+            className={
+              fold
+                ? `${open ? "grid" : "hidden"} w-full grid-cols-2 gap-1 md:-mx-2 md:flex md:w-auto md:flex-wrap md:items-center`
+                : "-mx-2 flex flex-wrap items-center gap-1"
+            }
+          >
             {nav}
           </nav>
         </div>
@@ -67,9 +104,22 @@ export function AreaLayout({ pages }: { pages: Pages }) {
   const { end } = useSessionActions();
   const logout = useMutation({ mutationFn: () => end() });
   const home = pages[0]?.[0] ?? "/";
+  const sos = pages.find(([, label]) => label === "SOS")?.[0];
   return (
     <Shell
       home={home}
+      fold
+      quick={
+        sos && (
+          <Link
+            to={sos}
+            aria-label="Go to SOS"
+            className="flex min-h-11 items-center rounded border border-line px-4 font-semibold"
+          >
+            SOS
+          </Link>
+        )
+      }
       nav={
         <>
           {pages.map(([to, label]) => (
@@ -81,7 +131,7 @@ export function AreaLayout({ pages }: { pages: Pages }) {
             type="button"
             disabled={logout.isPending}
             onClick={() => logout.mutate()}
-            className="rounded px-2 py-1 text-muted hover:text-navy"
+            className="rounded px-2 py-1 text-left text-muted hover:text-navy"
           >
             Log out
           </button>

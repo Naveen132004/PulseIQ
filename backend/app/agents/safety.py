@@ -12,6 +12,7 @@ Urgent = Literal["emergency", "self_harm"]
 
 EMERGENCY_REPLY = (
     "This may be an emergency. Call 112 now, or ask someone near you to call. "
+    "I can't call or message anyone for you. "
     "If you can't call, use the SOS page to alert the people you trust. "
     "I can't assess emergencies, so I have not answered your question."
 )
@@ -68,11 +69,30 @@ _EMERGENCY = re.compile(
 )
 
 
+# Someone who asks for help to be sent may need it, whatever the reason. Questions about how these
+# work ("how do I start an SOS?") don't match, because the request has to open the sentence.
+_HELP_REQUEST = re.compile(
+    r"\bneed an ambulance\b|"
+    r"(^|[.!?,;]\s*|\b(please|and|now) )((can|could|will) you )?(please )?("
+    r"(call|send|get|book)( me| us)? (an |the )?ambulance\b|"
+    r"(start|send|trigger|activate|press) (an |the |my )?sos\b|"
+    r"(call|message|text|alert|contact|notify) (my |the )?emergency (contacts?|services)\b)",
+    re.IGNORECASE,
+)
+# A question about risk years ahead is not something happening now. Only these words are set
+# aside: anything else urgent in the same message still counts.
+_FUTURE_RISK = re.compile(
+    r"\b(will|could|might|can) i (ever )?(get|have|suffer) (a |another )?(heart attack|stroke) "
+    r"(in|within|over) the (next|coming) (\w+ )?(years|decades?)\b",
+    re.IGNORECASE,
+)
+
+
 def urgent(message: str) -> Urgent | None:
     """Whether a message needs the fixed emergency reply instead of an answer."""
     if _SELF_HARM.search(message):
         return "self_harm"
-    if _EMERGENCY.search(message):
+    if _HELP_REQUEST.search(message) or _EMERGENCY.search(_FUTURE_RISK.sub(" ", message)):
         return "emergency"
     return None
 
