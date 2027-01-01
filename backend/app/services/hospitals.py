@@ -9,9 +9,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.models import Appointment, Department, DoctorProfile, Hospital
+from app.models import Appointment, Department, DoctorProfile, Hospital, User
 from app.schemas.care import HospitalAppointment, HospitalDoctorUpdate, HospitalSummary
-from app.services import audit
+from app.services import audit, notices
 
 NO_DEPARTMENT = AppError(404, "not_found", "This department doesn't exist.")
 
@@ -103,7 +103,14 @@ def summary(db: Session, hospital_id: uuid.UUID) -> HospitalSummary:
 
 
 def by_status(db: Session, status: str | None) -> Sequence[Hospital]:
-    query = select(Hospital).order_by(Hospital.created_at).limit(200)
+    """Leaves out sign-ups whose email address nobody has confirmed."""
+    query = (
+        select(Hospital)
+        .join(User, User.id == Hospital.admin_user_id)
+        .where(~User.signup_pending)
+        .order_by(Hospital.created_at)
+        .limit(200)
+    )
     return db.scalars(query.where(Hospital.status == status) if status else query).all()
 
 
@@ -113,6 +120,8 @@ def decide(db: Session, hospital_id: uuid.UUID, approve: bool, reviewer: uuid.UU
         raise AppError(404, "not_found", "This hospital doesn't exist.")
     hospital.status = "approved" if approve else "rejected"
     audit.record(db, f"hospital.{hospital.status}", reviewer, hospital.id)
+    decision = "approved. Patients can now see it" if approve else "not approved"
+    notices.tell(db, hospital.admin_user_id, "account", f"Your hospital was {decision}.")
     db.commit()
     db.refresh(hospital)
     return hospital

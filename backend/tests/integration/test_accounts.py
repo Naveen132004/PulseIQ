@@ -33,6 +33,7 @@ def test_register_then_use_the_account(patient):
         ({"email": "not-an-email"}, "body.email"),
         ({"accept_privacy": False}, "body.accept_privacy"),
         ({"full_name": "   "}, "body.full_name"),
+        ({"gender": "unknown"}, "body.gender"),
     ],
 )
 def test_registration_rejects_bad_input(client, change, field):
@@ -41,6 +42,7 @@ def test_registration_rejects_bad_input(client, change, field):
         "password": PASSWORD,
         "full_name": "A",
         "date_of_birth": "1999-05-04",
+        "gender": "female",
         "accept_privacy": True,
     }
     response = client.post("/api/v1/auth/register/patient", json=good | change)
@@ -54,6 +56,7 @@ def test_email_is_unique_regardless_of_case(patient):
         "password": PASSWORD,
         "full_name": "B",
         "date_of_birth": "1999-05-04",
+        "gender": "female",
         "accept_privacy": True,
     }
     response = patient.client.post("/api/v1/auth/register/patient", json=body)

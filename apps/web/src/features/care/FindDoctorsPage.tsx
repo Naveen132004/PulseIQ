@@ -8,7 +8,7 @@ import { buttonClass } from "../../components/styles";
 import { Button, Loaded } from "../../components/ui";
 
 type Doctor = Schemas["DoctorPublic"];
-const control = "mt-1 block rounded-md border border-slate-400 bg-surface px-3 py-2 font-normal";
+const control = "mt-1 block control font-normal";
 
 export function describeDoctor(doctor: Doctor) {
   return [
@@ -19,7 +19,7 @@ export function describeDoctor(doctor: Doctor) {
     doctor.department_name,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 }
 
 export function FindDoctorsPage() {
@@ -28,7 +28,7 @@ export function FindDoctorsPage() {
   const doctors = useGet<Doctor[]>(`/directory/doctors?${query}`);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Find a doctor</h1>
+      <h1 className="page-title">Find a doctor</h1>
       <p className="mt-2 mb-6 text-muted">
         A reviewer has accepted each doctor's registration details. PulseIQ does not check them with
         a medical council.
@@ -65,7 +65,7 @@ export function FindDoctorsPage() {
           items.length === 0 ? (
             <p className="text-muted">No doctors match this search.</p>
           ) : (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface px-5">
+            <ul className="divide-y divide-line rounded-2xl bg-surface px-6">
               {items.map((doctor) => (
                 <li
                   key={doctor.id}

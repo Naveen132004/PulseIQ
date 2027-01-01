@@ -1,0 +1,36 @@
+{
+	admin off
+	auto_https off
+	servers {
+		# HTTPS ends at the tunnel, which reaches Caddy from a private address and adds the visitor's
+		# address on the right. Strict reads from the right, so a visitor can't pretend to be another.
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+	}
+}
+
+:80 {
+	encode
+	header {
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=15552000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+
+	@api path /api/* /ready
+	handle @api {
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	handle {
+		root * /srv
+		@built path /assets/*
+		header @built Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}

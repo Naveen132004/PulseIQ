@@ -18,8 +18,33 @@ Base path `/api/v1`, JSON, bearer access token. FastAPI will generate the author
 | POST | `/auth/register/{patient\|doctor\|hospital}` | Public | Register |
 | POST | `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all` | Public / any | Session lifecycle |
 | POST | `/auth/password/forgot`, `/auth/password/reset` | Public | Recovery |
+| POST | `/me/email/verify` | Any | Confirm the address with the emailed code |
+| POST | `/me/email/verification` | Any | Email a new confirmation code |
+| POST | `/me/delete` | Any but A | Delete the account after checking the password |
 | GET | `/me` | Any | Account and role |
 | GET, DELETE | `/me/sessions`, `/me/sessions/{id}` | Any | Sessions |
+
+**Emailed codes** have six digits, last 10 minutes and work once. Only the newest code of each kind
+works, and it stops after five wrong tries. Only a keyed hash is stored. At most 3 codes in 15
+minutes and 10 a day are sent to an account. Asking for a reset gives the same answer, in the same
+time, whether or not the account exists. A reset logs out every session.
+
+**A new account is `signup_pending`** until its code is entered. Until then only `/me`, its sessions,
+the two code endpoints and account deletion work; everything else answers 403 `email_not_confirmed`.
+Registering an address again replaces a sign-up that was never confirmed, so nobody can block
+someone else's address.
+
+**Login** takes an optional `role`. If the password is right but the account is of another kind, the
+answer is 409 `other_kind`, naming the right one. It is a help for people, not a security check.
+
+**Gender** (`female`, `male`, `other`, `not_said`) is required when a patient registers. Only the
+patient's own profile returns it. The cycle log can be turned on only if it is `female`; a log that
+already exists stays reachable (`cycle_available`).
+
+**Deleting an account** removes stored report files first; if storage fails, nothing is changed. A
+doctor with appointments or sharing is closed instead: login, profile and hours go, open
+appointments are cancelled, and the name stays on notes that belong to patients. An active SOS must
+be ended first.
 
 ### Patient profile and records
 
@@ -44,7 +69,9 @@ Built in week 3. Readings come from an uploaded Apple Health export, not from a 
 | GET | `/patient/health/imports` | P | What each import added, skipped and refused |
 | GET | `/patient/health/overview` | P | Per metric: span, missing days, newest day with its usual range |
 | GET | `/patient/health/trends/{metric}?days=` | P | Daily values, each with the range from the 28 days before it |
-| DELETE | `/patient/health/data` | P | Delete every imported reading and summary |
+| POST, GET | `/patient/health/readings` | P | Enter a reading by hand; list the newest 100 |
+| DELETE | `/patient/health/readings/{id}` | P | Remove a reading entered by hand |
+| DELETE | `/patient/health/data` | P | Delete every reading, imported or by hand, and its summaries |
 | GET | `/patient/lifestyle?day=`, `/patient/lifestyle/week` | P | A day's logs and totals; seven days of totals |
 | POST | `/patient/lifestyle` | P | Log water, a meal, activity or sleep |
 | DELETE | `/patient/lifestyle/{id}` | P | Remove a log |
@@ -57,6 +84,10 @@ can produce, its unit is unexpected, its dates are unreadable, reversed, in the 
 2000, it lasts more than a day, or it has more steps than fit in its time. The limits are sanity
 checks, not medical thresholds. The XML reader rejects entity declarations, and zip size is capped.
 
+**Readings by hand** use the same limits and are marked `by_hand` in every daily value they reach.
+Heart rate variability can't be entered, because devices work it out in ways that can't be compared.
+Steps are for a whole day that has ended.
+
 **Daily summaries.** Steps and sleep use the one device that recorded the most that day, so the
 phone and watch are not added together. Sleep counts asleep stages only and belongs to the day it
 ends. A day is `partial` (shown, never compared, never used in a range) when it has fewer than 24
@@ -66,7 +97,7 @@ heart readings, a night under 2 or over 16 hours, or it is the last day in the d
 before the day, with at least 7 such days and a minimum width of 3% of the median. The day itself
 and later days are never read. It is the person's own range, not a clinical reference range.
 
-Not built: live sync (Health Connect), manual entry of readings, per-source data-quality reports.
+Not built: live sync (Health Connect), per-source data-quality reports.
 
 ### Alerts
 
@@ -244,16 +275,14 @@ Not built: knowledge sources, audit-log viewer.
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET, PATCH | `/notifications` | Any | List, mark read |
-| GET, PUT | `/notifications/preferences` | Any | Types, channels, quiet hours |
-| POST, DELETE | `/devices/push-token` | Any | Register device |
-| CRUD | `/reminders` | P | Reminders |
-| WS | `/ws/notifications` | Any | Live updates; one-time ticket authentication |
+| GET | `/me/notifications` | Any | Newest 50 and the unread count. Kept for 90 days |
+| POST | `/me/notifications/read`, `/me/notifications/{id}/read` | Any | Mark all, or one, as read |
+| CRUD | `/patient/reminders` | P | Weekly reminders: text, time (IST), days, on or off |
 | GET | `/analytics/{daily\|weekly\|monthly}` | P | Summaries |
 | POST, GET | `/reports`, `/reports/{id}/download` | P | PDF summaries |
 | GET, POST, DELETE | `/consents` | P | Grant, list, revoke |
 | GET | `/privacy/access-history` | P | Who viewed data |
-| POST | `/privacy/export`, `/privacy/deletion` | P | Data rights |
+| POST | `/privacy/export` | P | Data rights |
 
 ## 7.3 Key payloads
 

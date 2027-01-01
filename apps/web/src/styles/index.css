@@ -1,26 +1,126 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
 
 /* Design tokens: docs/architecture/05-frontend-structure.md, section 5.4 */
 @theme {
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --color-navy: #0f2740;
-  --color-muted: #475569;
-  --color-teal: #0f766e;
-  --color-teal-dark: #115e59;
-  --color-cyan-soft: #ddf1f4;
+  --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, sans-serif;
+  --color-ink: #10262b;
+  --color-muted: #48605f;
+  /* Operating-theatre green: the menu, the account pages and the "your usual" panels */
+  --color-theatre: #0c3a38;
+  --color-theatre-line: #1f5450;
+  --color-theatre-grid: #144744;
+  --color-leaf: #0b6e63;
+  --color-leaf-dark: #075048;
+  --color-mint: #dcefe9;
   --color-surface: #ffffff;
-  --color-canvas: #f8fafc;
-  --color-line: #e2e8f0;
-  --color-attention: #b45309;
+  --color-canvas: #edf4f2;
+  --color-line: #d3e0dc;
+  --color-control: #6b8781;
+  /* Only for "outside your usual range". Too light to be used as text on white. */
+  --color-marigold: #f2a93b;
+  --color-attention: #9a4a06;
   /* High-priority alerts and SOS only */
-  --color-critical: #b91c1c;
+  --color-critical: #b3192a;
 }
 
 @layer base {
   body {
-    @apply bg-canvas text-navy antialiased;
+    @apply bg-canvas text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  select,
+  [type="checkbox"],
+  [type="radio"],
+  [type="file"] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  [type="checkbox"],
+  [type="radio"] {
+    accent-color: var(--color-leaf);
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-teal;
+    @apply outline-2 outline-offset-2 outline-leaf;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-3xl leading-tight font-bold;
+  }
+  .card {
+    @apply rounded-2xl bg-surface p-5 sm:p-6;
+  }
+  .note {
+    @apply rounded-xl bg-mint px-4 py-3;
+  }
+  .control {
+    @apply min-h-11 rounded-lg border border-control bg-surface px-3 py-2 transition-colors hover:border-ink;
+  }
+  progress {
+    @apply h-4 w-full appearance-none overflow-hidden rounded-full border-0 bg-mint;
+  }
+  progress::-webkit-progress-bar {
+    @apply bg-mint;
+  }
+  progress::-webkit-progress-value {
+    @apply rounded-full bg-leaf transition-[width] duration-300;
+  }
+  progress::-moz-progress-bar {
+    @apply rounded-full bg-leaf;
+  }
+  .menu-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-theatre-line) transparent;
+  }
+  /* The grid of a paper monitor strip: five small squares to each large one. */
+  .strip {
+    background-image:
+      linear-gradient(var(--color-theatre-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-theatre-grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+  }
+}
+
+/* One moment of motion, on the home page: the trace draws itself, then the odd day is marked. */
+.trace-line {
+  stroke-dasharray: 1;
+  animation: draw 1.8s ease-out both;
+}
+.trace-mark {
+  animation: appear 0.4s 1.7s ease-out both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

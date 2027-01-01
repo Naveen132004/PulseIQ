@@ -7,9 +7,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
-from app.models import AvailabilityRule, DoctorProfile, Hospital
+from app.models import AvailabilityRule, DoctorProfile, Hospital, User
 from app.schemas.care import AvailabilityIn, DoctorProfileIn, PendingDoctorOut
-from app.services import audit
+from app.services import audit, notices
 
 # Changing any of these means the earlier review no longer applies.
 REVIEWED_FIELDS = ("full_name", "registration_no", "council", "hospital_id")
@@ -50,6 +50,12 @@ def set_availability(
 def decide(db: Session, doctor: DoctorProfile, approve: bool, reviewer: uuid.UUID) -> DoctorProfile:
     doctor.verification_status = "verified" if approve else "rejected"
     audit.record(db, f"doctor.{doctor.verification_status}", reviewer, doctor.id)
+    message = (
+        "Your registration was approved. Patients can find you once you set your hours."
+        if approve
+        else "Your registration was not approved. Check the details in your profile."
+    )
+    notices.tell(db, doctor.user_id, "account", message)
     db.commit()
     db.refresh(doctor)
     return doctor
@@ -67,7 +73,8 @@ def awaiting_review(db: Session) -> list[PendingDoctorOut]:
     rows = db.execute(
         select(DoctorProfile, Hospital.name)
         .outerjoin(Hospital, Hospital.id == DoctorProfile.hospital_id)
-        .where(DoctorProfile.verification_status == "pending")
+        .join(User, User.id == DoctorProfile.user_id)
+        .where(DoctorProfile.verification_status == "pending", ~User.signup_pending)
         .order_by(DoctorProfile.created_at)
         .limit(200)
     )

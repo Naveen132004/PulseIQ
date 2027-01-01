@@ -7,6 +7,8 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
+from app.schemas.common import PastDate, PastDateTime
+
 
 class Metric(StrEnum):
     HEART_RATE = "heart_rate"
@@ -44,6 +46,33 @@ class ImportOut(BaseModel):
     last_at: datetime | None
 
 
+class MomentReadingIn(BaseModel):
+    """Heart rate variability is left out: devices work it out in ways that can't be compared."""
+
+    metric: Literal["heart_rate", "resting_heart_rate", "respiratory_rate", "spo2"]
+    value: float
+    at: PastDateTime
+
+
+class DayReadingIn(BaseModel):
+    metric: Literal["steps", "sleep"]
+    value: float = Field(description="Steps in the whole day, or minutes asleep in the night")
+    day: PastDate = Field(description="For sleep, the day the person woke up")
+
+
+ReadingIn = Annotated[MomentReadingIn | DayReadingIn, Field(discriminator="metric")]
+
+
+class ReadingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    metric: Metric
+    value: float
+    local_day: date
+    start_at: datetime
+
+
 class BaselineOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -63,6 +92,7 @@ class DayPoint(BaseModel):
     high: float
     samples: int
     quality: Literal["ok", "partial"]
+    by_hand: bool = Field(description="The value includes a reading entered by hand")
     baseline: BaselineOut | None
     position: Position | None
 

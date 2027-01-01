@@ -8,6 +8,7 @@ os.environ["ENVIRONMENT"] = "test"
 os.environ["POSTGRES_DB"] = "pulseiq_test"
 os.environ["S3_BUCKET"] = "pulseiq-test"
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["SMTP_HOST"] = ""  # nor send real email
 os.environ["ANTHROPIC_API_KEY"] = ""  # tests never call the real AI service
 
 # Unit tests need settings but no running services. Real values, when present, win.

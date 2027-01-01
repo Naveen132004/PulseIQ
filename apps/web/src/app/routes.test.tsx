@@ -54,6 +54,8 @@ const user = {
   email: "a@example.com",
   role: "patient",
   is_sample: false,
+  email_verified: true,
+  signup_pending: false,
 };
 
 /** A small fake server: "METHOD /path" to a response. */
@@ -270,6 +272,7 @@ const point = (day: string, value: number, position: string | null) => ({
   high: value,
   samples: 1,
   quality: "ok",
+  by_hand: false,
   baseline: position ? { median: 60, low: 56, high: 64, days_used: 10 } : null,
   position,
 });
@@ -637,4 +640,199 @@ test("the cycle log is off until turned on and explains who can see it", async (
   expect(screen.getByText(/does not predict periods or fertile days/)).toBeVisible();
   expect(screen.getByText(/Medium/, { selector: "div" })).toHaveTextContent("Cramps");
   expect(calls).toContain("PUT /patient/cycle");
+});
+
+const done = () => new Response(null, { status: 204 });
+
+test("deleting an account needs the password and ends on a goodbye page", async () => {
+  let tries = 0;
+  const calls = serve({
+    ...loggedIn,
+    "GET /me/sessions": () => Response.json([]),
+    "POST /me/delete": () => (tries++ ? done() : problem(403, "The password is incorrect.")),
+  });
+  open("/app/settings");
+  fireEvent.click(await screen.findByRole("button", { name: "Delete my account" }));
+  expect(calls).not.toContain("POST /me/delete");
+  const password = screen.getByLabelText("Your password, to confirm");
+  fireEvent.submit(password);
+  expect(await screen.findByRole("alert")).toHaveTextContent("password is incorrect");
+  fireEvent.submit(password);
+  expect(await screen.findByRole("heading", { name: "Your account was deleted" })).toBeVisible();
+});
+
+test("a forgotten password is changed with the emailed code", async () => {
+  const sent: unknown[] = [];
+  vi.stubGlobal("fetch", async (request: Request) => {
+    if (request.url.includes("/auth/refresh")) return problem(401, "ended");
+    sent.push(await request.json());
+    return done();
+  });
+  open("/login");
+  fireEvent.click(await screen.findByRole("link", { name: "Forgot your password?" }));
+  const email = await screen.findByLabelText("Email");
+  fireEvent.change(email, { target: { value: "a@example.com" } });
+  fireEvent.submit(email);
+  // The same words whether or not the address has an account.
+  expect(await screen.findByRole("status")).toHaveTextContent("If a@example.com has a PulseIQ");
+  fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "012 345" } });
+  fireEvent.change(screen.getByLabelText("New password"), {
+    target: { value: "four random words here" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Save the new password" }));
+  expect(await screen.findByText(/password was changed/)).toBeVisible();
+  expect(sent).toEqual([
+    { email: "a@example.com" },
+    { email: "a@example.com", code: "012345", password: "four random words here" },
+  ]);
+});
+
+test("a new account sees only the code page until its email is confirmed", async () => {
+  let pending = true;
+  const calls = serve({
+    ...loggedIn,
+    "GET /me": () => Response.json({ ...user, signup_pending: pending, email_verified: !pending }),
+    "POST /me/email/verify": () => {
+      pending = false;
+      return done();
+    },
+  });
+  open("/app/sos");
+  expect(await screen.findByRole("heading", { name: "Check your email" })).toBeVisible();
+  expect(screen.queryByRole("link", { name: "Records" })).toBeNull();
+  expect(screen.getByRole("button", { name: /Send a new code in/ })).toBeDisabled();
+  expect(calls).not.toContain("GET /patient/sos");
+  // The sixth digit sends it, without pressing the button.
+  fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "123456" } });
+  expect(await screen.findByRole("heading", { name: "SOS" })).toBeVisible();
+});
+
+test("the chosen kind of account and gender are sent", async () => {
+  const sent: Record<string, unknown>[] = [];
+  vi.stubGlobal("fetch", async (request: Request) => {
+    if (request.url.includes("/auth/refresh")) return problem(401, "ended");
+    sent.push((await request.json()) as Record<string, unknown>);
+    return problem(409, "This is a doctor account. Choose Doctor above.");
+  });
+  open("/login");
+  fireEvent.click(await screen.findByRole("radio", { name: "Hospital" }));
+  fireEvent.submit(screen.getByLabelText("Email"));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Choose Doctor above");
+  fireEvent.click(screen.getByRole("link", { name: "Create an account" }));
+  fireEvent.click(await screen.findByRole("radio", { name: "Female" }));
+  fireEvent.submit(screen.getByLabelText("Email"));
+  await waitFor(() => expect(sent).toHaveLength(2));
+  expect(sent[0]).toMatchObject({ role: "hospital_admin" });
+  expect(sent[1]).toMatchObject({ gender: "female" });
+  // The other kinds are one tap away, and don't ask for a gender.
+  fireEvent.click(screen.getByRole("link", { name: "Hospital" }));
+  expect(await screen.findByRole("heading", { name: "Register a hospital" })).toBeVisible();
+  expect(screen.queryByRole("radio")).toBeNull();
+});
+
+test.each([true, false])("the cycle log is in the menu only when offered: %s", async (offered) => {
+  serve({
+    ...loggedIn,
+    "GET /patient/profile": () => Response.json({ full_name: "A", cycle_available: offered }),
+    "GET /patient/cycle": () => Response.json({ enabled: false, logs: [], summary: null }),
+  });
+  open("/app/cycle");
+  if (offered) {
+    expect(await screen.findByRole("link", { name: "Cycle log" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Turn the cycle log on" })).toBeVisible();
+  } else {
+    expect(await screen.findByText(/offered when your gender is Female/)).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Cycle log" })).toBeNull();
+  }
+});
+
+test("logging out returns to the login page", async () => {
+  serve({
+    ...loggedIn,
+    "GET /me/sessions": () => Response.json([]),
+    "POST /auth/logout": done,
+    "POST /auth/logout-all": done,
+  });
+  open("/app/settings");
+  fireEvent.click(await screen.findByRole("button", { name: "Log out everywhere" }));
+  expect(await screen.findByRole("heading", { name: "Log in" })).toBeVisible();
+});
+
+test("unread messages are counted in the menu and can be marked as read", async () => {
+  let read = false;
+  const message = {
+    id: "n1",
+    kind: "alert",
+    text: "Something unusual",
+    created_at: "2026-12-31T10:00:00Z",
+  };
+  serve({
+    ...loggedIn,
+    "GET /me/notifications": () =>
+      Response.json({
+        unread: read ? 0 : 1,
+        items: [{ ...message, read_at: read ? "2026-12-31T11:00:00Z" : null }],
+      }),
+    "GET /patient/reminders": () => Response.json([]),
+    "POST /me/notifications/n1/read": () => {
+      read = true;
+      return done();
+    },
+  });
+  open("/app/notifications");
+  expect(await screen.findByText("Something unusual")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Notifications 1 unread" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Open alerts" })).toHaveAttribute("href", "/app/alerts");
+  fireEvent.click(screen.getByRole("button", { name: "Mark as read" }));
+  expect(await screen.findByRole("link", { name: "Notifications" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Mark all as read" })).toBeNull();
+});
+
+/** Like serve, but also keeps what was sent. */
+function record(handlers: Record<string, () => Response>) {
+  const sent: unknown[] = [];
+  const all = { ...loggedIn, ...handlers };
+  vi.stubGlobal("fetch", async (request: Request) => {
+    const key = `${request.method} ${new URL(request.url).pathname.replace("/api/v1", "")}`;
+    if (request.method === "POST" && !key.includes("refresh")) sent.push(await request.json());
+    return (all as typeof handlers)[key]?.() ?? Response.json({}, { status: 404 });
+  });
+  return sent;
+}
+
+test("a reminder is saved with its time and chosen days", async () => {
+  const sent = record({
+    "GET /me/notifications": () => Response.json({ unread: 0, items: [] }),
+    "GET /patient/reminders": () => Response.json([]),
+    "POST /patient/reminders": () => Response.json({}, { status: 201 }),
+  });
+  open("/app/notifications");
+  fireEvent.click(await screen.findByRole("button", { name: "Add reminder" }));
+  fireEvent.change(screen.getByLabelText("Remind me to"), { target: { value: "Walk" } });
+  fireEvent.click(screen.getByLabelText("Sat"));
+  fireEvent.click(screen.getByLabelText("Sun"));
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+  await waitFor(() =>
+    expect(sent).toEqual([{ label: "Walk", at_time: "09:00", days: [0, 1, 2, 3, 4] }]),
+  );
+  expect(await screen.findByRole("button", { name: "Add reminder" })).toBeVisible();
+});
+
+test("sleep typed in hours and minutes is sent as minutes", async () => {
+  const sent = record({
+    "GET /patient/health/overview": () => Response.json([]),
+    "GET /patient/health/imports": () => Response.json([]),
+    "GET /patient/health/readings": () => Response.json([]),
+    "POST /patient/health/readings": () => Response.json({}, { status: 201 }),
+  });
+  open("/app/health");
+  fireEvent.change(await screen.findByLabelText("What you measured"), {
+    target: { value: "sleep" },
+  });
+  fireEvent.change(screen.getByLabelText("Hours asleep"), { target: { value: "7" } });
+  fireEvent.change(screen.getByLabelText("Minutes"), { target: { value: "30" } });
+  fireEvent.change(screen.getByLabelText("Day you woke up"), { target: { value: "2026-12-01" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save reading" }));
+  expect(await screen.findByText("Reading saved.")).toBeVisible();
+  expect(sent).toEqual([{ metric: "sleep", value: 450, day: "2026-12-01" }]);
 });

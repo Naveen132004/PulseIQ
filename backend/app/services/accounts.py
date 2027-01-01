@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -77,7 +77,10 @@ def _register(
         password_hash=hash_password(data.password),
         privacy_version=PRIVACY_VERSION,
         privacy_accepted_at=datetime.now(UTC),
+        signup_pending=True,
     )
+    # A sign-up nobody confirmed holds nothing and must not block the address's real owner.
+    db.execute(delete(User).where(User.email == data.email, User.signup_pending))
     db.add(user)
     try:
         db.flush()
@@ -98,7 +101,10 @@ def register_patient(db: Session, data: RegisterPatient, user_agent: str | None)
         data,
         user_agent,
         lambda user_id: PatientProfile(
-            user_id=user_id, full_name=data.full_name, date_of_birth=data.date_of_birth
+            user_id=user_id,
+            full_name=data.full_name,
+            date_of_birth=data.date_of_birth,
+            gender=data.gender,
         ),
     )
 
@@ -132,13 +138,28 @@ def register_hospital(db: Session, data: RegisterHospital, user_agent: str | Non
     )
 
 
-def login(db: Session, email: str, password: str, user_agent: str | None) -> Tokens:
+KINDS = {
+    RoleCode.PATIENT: "patient",
+    RoleCode.DOCTOR: "doctor",
+    RoleCode.HOSPITAL_ADMIN: "hospital",
+}
+
+
+def login(
+    db: Session, email: str, password: str, user_agent: str | None, chosen: str | None = None
+) -> Tokens:
     user = db.scalar(select(User).where(User.email == email))
     valid = verify_password(password, user.password_hash if user else None)
     if not user or not valid or not user.is_active:
         audit.record(db, "login.failed", user.id if user else None)
         db.commit()
         raise AppError(401, "invalid_credentials", "The email or password is incorrect.")
+    # Only someone who knows the password is told which kind of account it is.
+    kind = KINDS.get(RoleCode(user.role))
+    if chosen and kind and chosen != user.role:
+        raise AppError(
+            409, "other_kind", f"This is a {kind} account. Choose {kind.capitalize()} above."
+        )
     audit.record(db, "login.succeeded", user.id)
     tokens = _issue(db, user, uuid.uuid4(), user_agent)
     db.commit()

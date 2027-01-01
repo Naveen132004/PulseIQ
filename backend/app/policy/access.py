@@ -36,7 +36,17 @@ def current_caller(
     return Caller(user, claims.session_id)
 
 
-AnyCaller = Annotated[Caller, Depends(current_caller)]
+# Also lets in a new account whose email is not confirmed: only for managing the account itself.
+SignedIn = Annotated[Caller, Depends(current_caller)]
+
+
+def confirmed_caller(caller: SignedIn) -> Caller:
+    if caller.user.signup_pending:
+        raise AppError(403, "email_not_confirmed", "Enter the code we sent to your email first.")
+    return caller
+
+
+AnyCaller = Annotated[Caller, Depends(confirmed_caller)]
 
 
 def require_role(role: RoleCode) -> Callable[[Caller], Caller]:

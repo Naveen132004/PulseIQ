@@ -101,3 +101,31 @@ def test_nobody_else_has_a_way_to_read_it():
     schemas = document["components"]["schemas"]
     for name in ("SosPublic", "PatientView", "MeasurementsOut"):
         assert "cycle" not in repr(schemas.get(name, {})).lower()
+
+
+def test_it_is_offered_only_to_patients_who_chose_female(new_patient):
+    person = new_patient(gender="male")
+    profile = person.call("GET", "/patient/profile").json()
+    assert (profile["gender"], profile["cycle_available"]) == ("male", False)
+    refused = person.call("PUT", "/patient/cycle", json={"accept": True})
+    assert (refused.status_code, refused.json()["error"]["code"]) == (403, "not_offered")
+
+    about = {"full_name": "Test Patient", "date_of_birth": "1999-05-04"}
+    changed = person.call("PUT", "/patient/profile", json=about | {"gender": "female"}).json()
+    assert changed["cycle_available"] is True
+    assert person.call("PUT", "/patient/cycle", json={"accept": True}).status_code == 200
+    # Changing it back never hides or deletes a log that already exists.
+    changed = person.call("PUT", "/patient/profile", json=about | {"gender": "male"}).json()
+    assert changed["cycle_available"] is True
+
+
+def test_a_doctor_is_not_shown_gender(patient, doctor):
+    from tests.integration.test_care import book
+
+    assert book(patient, doctor).status_code == 204
+    share = {"doctor_id": doctor.id, "scopes": ["profile_basic"], "days": 7}
+    assert patient.call("POST", "/patient/consents", json=share).status_code == 204
+    patient_id = patient.call("GET", "/patient/profile").json()["id"]
+    seen = doctor.call("GET", f"/doctor/patients/{patient_id}/summary")
+    assert seen.status_code == 200, seen.text
+    assert "gender" not in seen.json()

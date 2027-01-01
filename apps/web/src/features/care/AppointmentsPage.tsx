@@ -14,7 +14,7 @@ type Appointment = Schemas["PatientAppointment"];
 export function Notes({ path }: { path: string }) {
   const notes = useGet<Schemas["ConsultationOut"]>(path);
   return (
-    <div className="mt-3 rounded-md bg-canvas p-4">
+    <div className="mt-3 rounded-xl bg-canvas p-4">
       <Loaded query={notes}>
         {(found) => (
           <dl className="space-y-2">
@@ -57,7 +57,7 @@ function Row({ appointment }: { appointment: Appointment }) {
             {formatDateTime(appointment.starts_at)} with {appointment.doctor_name}
           </p>
           <p className="text-muted">
-            {[appointment.specialization, appointment.hospital_name].filter(Boolean).join(" · ")}
+            {[appointment.specialization, appointment.hospital_name].filter(Boolean).join(", ")}
           </p>
           <p>{statusLabels[appointment.status]}</p>
         </div>
@@ -98,7 +98,7 @@ export function AppointmentsPage() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Appointments</h1>
+        <h1 className="page-title">Appointments</h1>
         <Link to="/app/doctors" className={buttonClass()}>
           Find a doctor
         </Link>
@@ -108,7 +108,7 @@ export function AppointmentsPage() {
           items.length === 0 ? (
             <p className="text-muted">No appointments yet.</p>
           ) : (
-            <ul className="divide-y divide-line rounded-md border border-line bg-surface px-5">
+            <ul className="divide-y divide-line rounded-2xl bg-surface px-6">
               {items.map((appointment) => (
                 <Row key={appointment.id} appointment={appointment} />
               ))}

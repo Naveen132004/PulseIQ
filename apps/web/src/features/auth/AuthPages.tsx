@@ -5,16 +5,18 @@ import { Link, Navigate, useLocation } from "react-router";
 import { send, type Schemas } from "../../api/client";
 import { useGet } from "../../api/hooks";
 import { formValues, toDateInput } from "../../components/format";
+import { linkClass } from "../../components/styles";
 import { Button, ErrorMessage, Field, type FieldProps } from "../../components/ui";
+import { AuthFrame, choiceClass, kinds, type Kind } from "./AuthFrame";
+import { genders } from "./genders";
 import { homeFor, useMe, useSessionActions } from "./session";
-
-const linkClass = "font-medium text-teal underline";
 
 function AuthForm({
   title,
   note,
   submit,
   path,
+  before,
   children,
   footer,
 }: {
@@ -22,6 +24,7 @@ function AuthForm({
   note?: string;
   submit: string;
   path: string;
+  before?: ReactNode;
   children: (error: unknown) => ReactNode;
   footer: ReactNode;
 }) {
@@ -42,24 +45,23 @@ function AuthForm({
     return <Navigate to={from?.startsWith(home) ? from : home} replace />;
   }
   return (
-    <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-semibold">{title}</h1>
-      {note && <p className="mt-2 text-muted">{note}</p>}
+    <AuthFrame title={title} note={note}>
+      {before}
       <form
-        className="mt-6 space-y-5"
+        className="space-y-5"
         onSubmit={(event) => {
           event.preventDefault();
           mutation.mutate(event.currentTarget);
         }}
       >
-        <ErrorMessage error={mutation.error} />
         {children(mutation.error)}
+        <ErrorMessage error={mutation.error} />
         <Button type="submit" disabled={mutation.isPending} className="w-full">
           {mutation.isPending ? "Please wait…" : submit}
         </Button>
       </form>
       <p className="mt-6 text-muted">{footer}</p>
-    </div>
+    </AuthFrame>
   );
 }
 
@@ -88,15 +90,41 @@ export function LoginPage() {
     >
       {(error) => (
         <>
+          <fieldset>
+            <legend className="mb-2 font-semibold">I am a</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {kinds.map(({ role, label, Icon }, index) => (
+                <label
+                  key={role}
+                  className={`${choiceClass} cursor-pointer has-checked:border-leaf has-checked:bg-mint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-leaf`}
+                >
+                  <input
+                    type="radio"
+                    name="role"
+                    value={role}
+                    defaultChecked={index === 0}
+                    className="sr-only"
+                  />
+                  <Icon size={24} aria-hidden className="text-leaf" />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <Field {...email} error={error} />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            error={error}
-          />
+          <div>
+            <Field
+              label="Password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              error={error}
+            />
+            <Link to="/forgot-password" className={`mt-2 inline-block ${linkClass}`}>
+              Forgot your password?
+            </Link>
+          </div>
         </>
       )}
     </AuthForm>
@@ -109,10 +137,10 @@ const name: FieldProps = {
   maxLength: 120,
   required: true,
 };
-const kinds = {
+const forms = {
   patient: {
     title: "Create a patient account",
-    note: undefined,
+    note: "Track your readings, keep your reports and share them only when you choose.",
     fields: [
       { ...name, autoComplete: "name" },
       {
@@ -164,17 +192,33 @@ const kinds = {
       { label: "Phone", name: "phone", type: "tel", required: true },
     ],
   },
-} satisfies Record<string, { title: string; note?: string; fields: FieldProps[] }>;
+} satisfies Record<Kind, { title: string; note: string; fields: FieldProps[] }>;
 
-type Kind = keyof typeof kinds;
-const others: [Kind, string, string][] = [
-  ["patient", "/register", "Patient account"],
-  ["doctor", "/register/doctor", "Doctor account"],
-  ["hospital", "/register/hospital", "Hospital account"],
-];
+function GenderChoice() {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-semibold">Gender</legend>
+      <div className="grid grid-cols-2 gap-2">
+        {genders.map(([value, label]) => (
+          <label
+            key={value}
+            className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-control bg-surface px-3 py-2 hover:border-ink has-checked:border-leaf has-checked:bg-mint"
+          >
+            <input type="radio" name="gender" value={value} required className="size-4" />
+            {label}
+          </label>
+        ))}
+      </div>
+      <p className="mt-2 text-sm text-muted">
+        Choosing Female adds an optional, private period log. Doctors don&apos;t see your answer,
+        and you can change it later.
+      </p>
+    </fieldset>
+  );
+}
 
 export function RegisterPage({ kind = "patient" }: { kind?: Kind }) {
-  const { title, note, fields } = kinds[kind];
+  const { title, note, fields } = forms[kind];
   const specializations = useGet<string[]>("/directory/specializations", kind === "doctor");
   const adult = new Date();
   adult.setFullYear(adult.getFullYear() - 18);
@@ -191,22 +235,28 @@ export function RegisterPage({ kind = "patient" }: { kind?: Kind }) {
       note={note}
       submit="Create account"
       path={`/auth/register/${kind}`}
+      before={
+        <nav aria-label="Kind of account" className="mb-6 grid grid-cols-3 gap-2">
+          {kinds.map(({ kind: other, to, label, Icon }) => (
+            <Link
+              key={other}
+              to={to}
+              replace
+              aria-current={other === kind ? "page" : undefined}
+              className={`${choiceClass} aria-[current=page]:border-leaf aria-[current=page]:bg-mint`}
+            >
+              <Icon size={24} aria-hidden className="text-leaf" />
+              {label}
+            </Link>
+          ))}
+        </nav>
+      }
       footer={
         <>
           Already registered?{" "}
           <Link to="/login" className={linkClass}>
             Log in
           </Link>
-          {others
-            .filter(([other]) => other !== kind)
-            .map(([other, to, label]) => (
-              <span key={other}>
-                {" · "}
-                <Link to={to} className={linkClass}>
-                  {label}
-                </Link>
-              </span>
-            ))}
         </>
       }
     >
@@ -215,7 +265,12 @@ export function RegisterPage({ kind = "patient" }: { kind?: Kind }) {
           {fields.map((field) => (
             <Field key={field.name} {...field} {...extra[field.name]} error={error} />
           ))}
-          <Field {...email} error={error} />
+          {kind === "patient" && <GenderChoice />}
+          <Field
+            {...email}
+            hint="Use your own address, such as your Gmail. We'll send a code to it."
+            error={error}
+          />
           <Field
             label="Password"
             name="password"
@@ -228,7 +283,12 @@ export function RegisterPage({ kind = "patient" }: { kind?: Kind }) {
             error={error}
           />
           <label className="flex gap-3">
-            <input type="checkbox" name="accept_privacy" required className="mt-1 size-4" />
+            <input
+              type="checkbox"
+              name="accept_privacy"
+              required
+              className="mt-1 size-5 shrink-0"
+            />
             <span>
               I have read the{" "}
               <Link to="/privacy" target="_blank" className={linkClass}>

@@ -33,7 +33,7 @@ function NotesForm({ appointment, onDone }: { appointment: Appointment; onDone: 
     return <Loaded query={existing}>{() => null}</Loaded>;
   return (
     <form
-      className="mt-3 space-y-4 rounded-md bg-canvas p-4"
+      className="mt-3 space-y-4 rounded-xl bg-canvas p-4"
       onSubmit={(event) => {
         event.preventDefault();
         save.mutate(event.currentTarget);
@@ -108,8 +108,11 @@ function Row({ appointment }: { appointment: Appointment }) {
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-60 break-words">
           <p className="font-medium">
-            {formatDateTime(appointment.starts_at)} ·{" "}
-            <Link to={`/doctor/patients/${appointment.patient_id}`} className="text-teal underline">
+            {formatDateTime(appointment.starts_at)},{" "}
+            <Link
+              to={`/doctor/patients/${appointment.patient_id}`}
+              className="text-leaf underline underline-offset-4 hover:text-leaf-dark"
+            >
               {appointment.patient_name}
             </Link>
           </p>
@@ -180,7 +183,7 @@ function Appointments() {
                   <li key={patient.patient_id}>
                     <Link
                       to={`/doctor/patients/${patient.patient_id}`}
-                      className="text-teal underline"
+                      className="text-leaf underline underline-offset-4 hover:text-leaf-dark"
                     >
                       {patient.full_name}
                     </Link>
@@ -209,12 +212,8 @@ export function DoctorHome() {
         const locked = lockReason(found);
         return (
           <>
-            <h1 className="mb-6 text-2xl font-semibold break-words">Hello, {found.full_name}</h1>
-            {locked ? (
-              <p className="rounded-md bg-cyan-soft px-4 py-3">{locked}</p>
-            ) : (
-              <Appointments />
-            )}
+            <h1 className="mb-6 page-title break-words">Hello, {found.full_name}</h1>
+            {locked ? <p className="note">{locked}</p> : <Appointments />}
           </>
         );
       }}

@@ -14,7 +14,8 @@ from app.models.care import (
     Hospital,
 )
 from app.models.health import DailySummary, HealthImport, LifestyleLog, Measurement
-from app.models.identity import AuditLog, Role, RoleCode, User, UserSession
+from app.models.identity import AuditLog, EmailCode, Role, RoleCode, User, UserSession
+from app.models.notices import Notification, Reminder
 from app.models.patient import (
     Allergy,
     EmergencyContact,
@@ -48,6 +49,7 @@ __all__ = [
     "DailySummary",
     "Department",
     "DoctorProfile",
+    "EmailCode",
     "EmergencyContact",
     "HealthImport",
     "Hospital",
@@ -56,8 +58,10 @@ __all__ = [
     "MedicalCondition",
     "MedicalReport",
     "Medication",
+    "Notification",
     "PatientOwned",
     "PatientProfile",
+    "Reminder",
     "Role",
     "RoleCode",
     "SosAcknowledgement",

@@ -31,7 +31,7 @@ class Specialization(StrEnum):
 
 
 ADULT_AGE = 18
-PRIVACY_VERSION = "2026-12"
+PRIVACY_VERSION = "2026-12-31"
 
 
 def _adult(value: date) -> date:
@@ -46,15 +46,21 @@ def _adult(value: date) -> date:
 AdultBirthDate = Annotated[date, AfterValidator(_adult)]
 
 
+NewPassword = Annotated[str, Field(min_length=10, max_length=128)]
+EmailedCode = Annotated[str, Field(pattern=r"^[0-9]{6}$")]
+Gender = Literal["female", "male", "other", "not_said"]
+
+
 class Register(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=10, max_length=128)
+    password: NewPassword
     accept_privacy: Literal[True]
 
 
 class RegisterPatient(Register):
     full_name: Name
     date_of_birth: AdultBirthDate
+    gender: Gender
 
 
 class RegisterDoctor(Register):
@@ -74,6 +80,26 @@ class RegisterHospital(Register):
 class Login(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+    # The kind of account chosen on the login page. It is checked after the password.
+    role: Literal["patient", "doctor", "hospital_admin"] | None = None
+
+
+class DeleteAccount(BaseModel):
+    password: str = Field(min_length=1, max_length=128)
+
+
+class ForgotPassword(BaseModel):
+    email: EmailStr
+
+
+class ResetPassword(BaseModel):
+    email: EmailStr
+    code: EmailedCode
+    password: NewPassword
+
+
+class VerifyEmail(BaseModel):
+    code: EmailedCode
 
 
 class TokenResponse(BaseModel):
@@ -91,6 +117,8 @@ class Me(BaseModel):
     email: str
     role: str
     is_sample: bool
+    email_verified: bool
+    signup_pending: bool
 
 
 class SessionOut(BaseModel):

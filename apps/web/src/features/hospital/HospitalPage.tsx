@@ -120,12 +120,12 @@ function DoctorRow({ doctor, departments }: { doctor: Doctor; departments: Depar
   return (
     <li className="py-4">
       <p className="font-medium break-words">
-        {doctor.full_name} <span className="font-normal text-muted">· {doctor.specialization}</span>
+        {doctor.full_name} <span className="font-normal text-muted">({doctor.specialization})</span>
       </p>
       <p className="break-words text-muted">
-        Registration {doctor.registration_no}, {doctor.council} ·{" "}
+        Registration {doctor.registration_no}, {doctor.council},{" "}
         {reviewLabels[doctor.verification_status]}
-        {!doctor.is_active && " · Deactivated"}
+        {!doctor.is_active && ", deactivated"}
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {doctor.verification_status !== "verified" && (
@@ -152,7 +152,7 @@ function DoctorRow({ doctor, departments }: { doctor: Doctor; departments: Depar
           value={doctor.department_id ?? ""}
           disabled={busy}
           onChange={(event) => update.mutate({ department_id: event.target.value || null })}
-          className="rounded-md border border-slate-400 bg-surface px-3 py-2"
+          className="control"
         >
           <option value="">No department</option>
           {departments.map((department) => (
@@ -196,7 +196,7 @@ function Running({ departments }: { departments: Department[] }) {
                 {figures.map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-sm text-muted">{label}</dt>
-                    <dd className="text-xl font-semibold">{value}</dd>
+                    <dd className="text-3xl font-bold tabular-nums">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -233,7 +233,7 @@ function Running({ departments }: { departments: Department[] }) {
               <ul className="space-y-1">
                 {items.map((a) => (
                   <li key={a.id} className="break-words">
-                    {formatDateTime(a.starts_at)} · {a.doctor_name} · {a.status}
+                    {formatDateTime(a.starts_at)}, {a.doctor_name}, {a.status}
                   </li>
                 ))}
               </ul>
@@ -252,11 +252,9 @@ export function HospitalPage() {
     <Loaded query={hospital}>
       {(found) => (
         <>
-          <h1 className="mb-6 text-2xl font-semibold break-words">{found.name}</h1>
+          <h1 className="mb-6 page-title break-words">{found.name}</h1>
           <div className="space-y-5">
-            {statusNotes[found.status] && (
-              <p className="rounded-md bg-cyan-soft px-4 py-3">{statusNotes[found.status]}</p>
-            )}
+            {statusNotes[found.status] && <p className="note">{statusNotes[found.status]}</p>}
             {found.status === "approved" && <Running departments={departments.data ?? []} />}
             <Section title="Departments">
               <Loaded query={departments}>{(items) => <Departments items={items} />}</Loaded>

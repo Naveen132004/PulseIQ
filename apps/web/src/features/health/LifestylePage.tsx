@@ -74,14 +74,14 @@ function Water({ day }: { day: Day }) {
   const goal = day.water_goal_ml;
   return (
     <Section title="Water">
-      <p className="text-xl font-semibold">
+      <p className="text-3xl font-bold tabular-nums">
         {water_ml} ml <span className="text-base font-normal text-muted">of {goal} ml</span>
       </p>
       <progress
         value={Math.min(water_ml, goal)}
         max={goal}
         aria-label="Water today compared with the guide amount"
-        className="mt-2 h-3 w-full accent-teal"
+        className="mt-3"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         {[150, 250, 500].map((amount) => (
@@ -244,7 +244,7 @@ export function LifestylePage() {
   const day = useGet<Day>("/patient/lifestyle");
   return (
     <>
-      <h1 className="text-2xl font-semibold">Lifestyle</h1>
+      <h1 className="page-title">Lifestyle</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
         A simple daily log that you fill in yourself. Days are counted in Indian Standard Time.
       </p>

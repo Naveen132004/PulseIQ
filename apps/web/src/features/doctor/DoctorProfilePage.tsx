@@ -99,7 +99,7 @@ const times = Array.from(
   { length: 49 },
   (_, i) => `${String(Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`,
 ).slice(0, 48);
-const control = "rounded-md border border-slate-400 bg-surface px-2 py-2";
+const control = "control";
 
 function HoursForm({ rules }: { rules: Rule[] }) {
   const [saved, setSaved] = useState(false);
@@ -171,13 +171,13 @@ export function DoctorProfilePage() {
   const profile = useDoctorProfile();
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">Your profile</h1>
+      <h1 className="mb-6 page-title">Your profile</h1>
       <Loaded query={profile}>
         {(found) => {
           const locked = lockReason(found);
           return (
             <div className="space-y-5">
-              {locked && <p className="rounded-md bg-cyan-soft px-4 py-3">{locked}</p>}
+              {locked && <p className="note">{locked}</p>}
               <Section title="Professional details">
                 <ProfileForm profile={found} />
               </Section>

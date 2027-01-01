@@ -29,7 +29,7 @@ Ablations of P: without reliability, without context, without Isolation Forest. 
 
 | Data | Use | Caution |
 |---|---|---|
-| **LifeSnaps** (71 participants, about 4 months; heart rate, sleep, activity, SpO2, mood) | Main replay data | Confirm licence and version on Zenodo |
+| **LifeSnaps** (71 participants, about 4 months; heart rate, sleep, activity, SpO2, mood) | Main replay data; done, see [experiment-lifesnaps.md](results/experiment-lifesnaps.md) | Version 4 is open, CC BY 4.0. Many people lack some signals |
 | **PMData** (Fitbit and self-reports; 16 participants in the paper) | Second data set | Sources disagree on CC BY or CC BY-NC; confirm on the Simula page |
 | Synthetic users | Controlled scenarios, demo | Never presented as real evidence |
 | Team members' own data | Integration demonstration | Voluntary consent only; not used for accuracy claims |

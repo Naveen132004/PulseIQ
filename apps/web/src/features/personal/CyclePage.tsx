@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 import { send, type Schemas } from "../../api/client";
 import { useAction, useGet } from "../../api/hooks";
 import { ConfirmButton } from "../../components/ConfirmButton";
 import { formatDate, toDateInput } from "../../components/format";
+import { linkClass } from "../../components/styles";
 import { Button, ErrorMessage, Field, Loaded, Section } from "../../components/ui";
+import { useProfile } from "../patient/ProfilePage";
 
 type State = Schemas["CycleState"];
 type Log = Schemas["CycleLogOut"];
@@ -78,7 +81,7 @@ function Entry({ logs }: { logs: Log[] }) {
           <span className="mb-1 block font-medium">Day</span>
           <input
             type="date"
-            className="rounded-md border border-line bg-surface p-2"
+            className="control"
             max={today}
             value={day}
             onChange={(event) => setDay(event.target.value || today)}
@@ -167,11 +170,11 @@ function History({ logs }: { logs: Log[] }) {
         {logs.map((log) => (
           <li key={log.day} className="flex flex-wrap items-start justify-between gap-2 py-2">
             <div className="min-w-0 break-words">
-              <span className="font-medium">{formatDate(log.day)}</span> · {flows[log.flow]}
+              <span className="font-medium">{formatDate(log.day)}</span>, {flows[log.flow]}
               {(log.symptoms ?? []).length > 0 && (
                 <span className="text-muted">
                   {" "}
-                  · {(log.symptoms ?? []).map((code) => symptoms[code]).join(", ")}
+                  ({(log.symptoms ?? []).map((code) => symptoms[code]).join(", ")})
                 </span>
               )}
               {log.notes && <p className="text-muted">{log.notes}</p>}
@@ -190,11 +193,12 @@ function History({ logs }: { logs: Log[] }) {
 }
 
 export function CyclePage() {
+  const profile = useProfile();
   const state = useGet<State>("/patient/cycle");
   const off = useAction(() => send("DELETE", "/patient/cycle"));
   return (
     <div className="max-w-3xl">
-      <h1 className="mb-6 text-2xl font-semibold">Cycle log</h1>
+      <h1 className="mb-6 page-title">Cycle log</h1>
       <Loaded query={state}>
         {(data) =>
           data.enabled ? (
@@ -215,6 +219,14 @@ export function CyclePage() {
                 />
               </Section>
             </div>
+          ) : profile.data && !profile.data.cycle_available ? (
+            <p className="note">
+              The cycle log is offered when your gender is Female. You can change it in your{" "}
+              <Link to="/app/profile" className={linkClass}>
+                health profile
+              </Link>
+              .
+            </p>
           ) : (
             <TurnOn />
           )

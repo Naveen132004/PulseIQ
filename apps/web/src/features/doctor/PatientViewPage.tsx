@@ -28,7 +28,7 @@ function Entries({ kind, items }: { kind: string; items: unknown[] }) {
             return (
               <li key={entry.id} className="break-words">
                 {name}
-                <span className="text-muted"> {details.filter(Boolean).join(" · ")}</span>
+                <span className="text-muted"> {details.filter(Boolean).join(", ")}</span>
               </li>
             );
           })}
@@ -57,7 +57,7 @@ function view(scope: Scope, base: string): ReactNode {
                 p.blood_group && `Blood group ${p.blood_group}`,
               ]
                 .filter(Boolean)
-                .join(" · ")}
+                .join(", ")}
               {p.care_preferences && `\nCare preferences: ${p.care_preferences}`}
             </p>
           )}
@@ -96,18 +96,18 @@ function view(scope: Scope, base: string): ReactNode {
         <Shared<Schemas["MetricOverview"][]> path={`${base}/measurements`}>
           {(lines) =>
             lines.length === 0 ? (
-              <p className="text-muted">No readings have been imported.</p>
+              <p className="text-muted">No readings have been added.</p>
             ) : (
               <ul className="space-y-1">
                 {lines.map((line) => (
                   <li key={line.metric} className="break-words">
                     <span className="font-medium">{metricLabels[line.metric]}:</span>{" "}
                     {formatValue(line.metric, line.latest.value, line.unit)} on{" "}
-                    {formatDate(line.latest.day)}
+                    {formatDate(line.latest.day)}.
                     <span className="text-muted">
                       {" "}
-                      · {describePosition(line.latest).replace("your", "the patient's own")} ·{" "}
-                      {line.days} days of data
+                      {describePosition(line.latest).replace("your", "the patient's own")}, from{" "}
+                      {line.days} days of data.
                     </span>
                   </li>
                 ))}
@@ -172,7 +172,7 @@ export function PatientViewPage() {
     <Loaded query={access}>
       {(found) => (
         <>
-          <h1 className="text-2xl font-semibold break-words">{found.full_name}</h1>
+          <h1 className="page-title break-words">{found.full_name}</h1>
           <p className="mt-2 mb-6 text-muted">
             {found.expires_at
               ? `Sharing with you until ${formatDateTime(found.expires_at)}. Each time you open a section, the patient can see that you did.`

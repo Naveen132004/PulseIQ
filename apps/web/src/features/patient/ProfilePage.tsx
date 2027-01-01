@@ -2,21 +2,34 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { api, unwrap, type Schemas } from "../../api/client";
+import { retryIfUseful } from "../../api/hooks";
 import { formatDate, formValues } from "../../components/format";
 import { Button, ErrorMessage, Field, Loaded, Section, type FieldProps } from "../../components/ui";
+import { genderLabel, genders } from "../auth/genders";
 import { EntryList } from "./EntryList";
 import { lists } from "./lists";
 
-type Profile = Schemas["ProfileOut"];
+type Profile = Schemas["MyProfile"];
 const PROFILE = ["patient", "profile"];
 
-export const useProfile = () =>
-  useQuery({ queryKey: PROFILE, queryFn: () => unwrap(api.GET("/api/v1/patient/profile")) });
+export const useProfile = (enabled = true) =>
+  useQuery({
+    queryKey: PROFILE,
+    queryFn: () => unwrap(api.GET("/api/v1/patient/profile")),
+    enabled,
+    retry: retryIfUseful,
+  });
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-const fields: (FieldProps & { name: keyof Profile })[] = [
+const fields: (FieldProps & { name: Exclude<keyof Profile, "cycle_available"> })[] = [
   { label: "Full name", name: "full_name", maxLength: 120, required: true },
   { label: "Date of birth", name: "date_of_birth", type: "date", required: true },
+  {
+    label: "Gender",
+    name: "gender",
+    options: [["", "Not added"], ...genders],
+    hint: "Doctors don't see this. Female adds the optional cycle log to your menu.",
+  },
   { label: "Height (cm)", name: "height_cm", type: "number", step: "0.1", min: 50, max: 260 },
   { label: "Weight (kg)", name: "weight_kg", type: "number", step: "0.1", min: 20, max: 400 },
   {
@@ -80,6 +93,7 @@ function ProfileSection({ profile }: { profile: Profile }) {
   const rows = [
     ["Name", profile.full_name],
     ["Date of birth", `${formatDate(profile.date_of_birth)} (age ${profile.age})`],
+    ["Gender", genderLabel(profile.gender)],
     ["Height", profile.height_cm && `${profile.height_cm} cm`],
     ["Weight", profile.weight_kg && `${profile.weight_kg} kg`],
     ["Blood group", profile.blood_group],
@@ -116,7 +130,7 @@ export function ProfilePage() {
   const profile = useProfile();
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">Health profile</h1>
+      <h1 className="mb-6 page-title">Health profile</h1>
       <div className="space-y-5">
         <Loaded query={profile}>{(data) => <ProfileSection profile={data} />}</Loaded>
         {lists.map((config) => (

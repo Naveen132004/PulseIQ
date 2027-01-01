@@ -72,6 +72,7 @@ def _point(point: Any) -> dict[str, Any]:
         "usual_high": round(usual.high, 1) if usual else None,
         "position": point.position,
         "complete_day": point.quality == "ok",
+        "entered_by_hand": point.by_hand,
     }
 
 

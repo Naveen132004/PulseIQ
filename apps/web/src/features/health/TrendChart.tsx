@@ -3,7 +3,6 @@ import { useState } from "react";
 import { formatDate } from "../../components/format";
 import { describePosition, formatValue, type DayPoint, type Metric } from "./metrics";
 
-const W = 720;
 const H = 260;
 const PAD = { top: 12, right: 16, bottom: 28, left: 56 };
 const DAY = 86_400_000;
@@ -28,6 +27,8 @@ export function TrendChart({
   unit: string;
   points: DayPoint[];
 }) {
+  // On a phone the drawing is narrower, so its labels are not shrunk until they can't be read.
+  const W = window.innerWidth < 640 ? 380 : 720;
   const [hovered, setHovered] = useState<number | null>(null);
   const first = points[0];
   const last = points[points.length - 1];
@@ -144,13 +145,13 @@ export function TrendChart({
           </text>
         )}
         {bands.map((d, i) => (
-          <path key={i} d={d} fill="var(--color-cyan-soft)" />
+          <path key={i} d={d} fill="var(--color-mint)" />
         ))}
         <path
           d={line}
           fill="none"
-          stroke="var(--color-teal)"
-          strokeWidth="2"
+          stroke="var(--color-leaf)"
+          strokeWidth="2.5"
           strokeLinejoin="round"
         />
         {placed.map(({ point, x, y }) =>
@@ -160,10 +161,10 @@ export function TrendChart({
               key={point.day}
               cx={x}
               cy={y}
-              r="4"
-              fill="var(--color-navy)"
-              stroke="var(--color-surface)"
-              strokeWidth="2"
+              r="4.5"
+              fill="var(--color-marigold)"
+              stroke="var(--color-ink)"
+              strokeWidth="1.5"
             />
           ) : null,
         )}
@@ -181,7 +182,7 @@ export function TrendChart({
               cx={active.x}
               cy={active.y}
               r="5"
-              fill="var(--color-teal)"
+              fill="var(--color-leaf)"
               stroke="var(--color-surface)"
               strokeWidth="2"
             />
@@ -200,15 +201,15 @@ export function TrendChart({
       </svg>
       <figcaption className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
         <span>
-          <span className="mr-2 inline-block h-0.5 w-5 bg-teal align-middle" />
+          <span className="mr-2 inline-block h-0.5 w-5 bg-leaf align-middle" />
           Daily value
         </span>
         <span>
-          <span className="mr-2 inline-block h-3 w-5 bg-cyan-soft align-middle" />
+          <span className="mr-2 inline-block h-3 w-5 bg-mint align-middle" />
           Your usual range
         </span>
         <span>
-          <span className="mr-2 inline-block size-2 rounded-full bg-navy align-middle" />
+          <span className="mr-2 inline-block size-2.5 rounded-full border border-ink bg-marigold align-middle" />
           Outside the range
         </span>
       </figcaption>

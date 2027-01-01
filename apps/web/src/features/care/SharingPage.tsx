@@ -78,7 +78,7 @@ function ShareForm({ draft, doctors }: { draft: Draft; doctors: Map<string, stri
         ))}
       </fieldset>
       {chosen.has("reports_selected") && (
-        <fieldset className="rounded-md bg-canvas p-4">
+        <fieldset className="rounded-xl bg-canvas p-4">
           <legend className="font-medium">Reports to share</legend>
           <Loaded query={reports}>
             {({ items }) =>
@@ -194,7 +194,7 @@ export function SharingPage() {
   }
   return (
     <>
-      <h1 className="text-2xl font-semibold">Sharing</h1>
+      <h1 className="page-title">Sharing</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
         Doctors see nothing from your record unless you share it here. Each kind of information is
         shared separately and stops on the date you choose.

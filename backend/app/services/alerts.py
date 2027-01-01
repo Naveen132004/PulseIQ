@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.intelligence import engine, explain
 from app.models import Alert, DailySummary, LifestyleLog, Symptom
+from app.services import notices
 from app.services.directory import IST
 
 LOOK_BACK_DAYS = 30
@@ -42,6 +43,8 @@ def evaluate(db: Session, patient_id: uuid.UUID) -> None:
     if not days:
         db.execute(delete(Alert).where(Alert.patient_id == patient_id))
         return
+    # Deleting a reading can leave alerts for days that no longer have any data.
+    db.execute(delete(Alert).where(Alert.patient_id == patient_id, Alert.day > max(days)))
     first = max(days) - timedelta(days=LOOK_BACK_DAYS - 1)
     vigorous = set(
         db.scalars(
@@ -67,6 +70,7 @@ def evaluate(db: Session, patient_id: uuid.UUID) -> None:
             select(Alert).where(Alert.patient_id == patient_id, Alert.day >= first)
         )
     }
+    new = False
     for offset in range(LOOK_BACK_DAYS):
         day = first + timedelta(days=offset)
         result = engine.assess(series, day, vigorous_days=vigorous, symptom_days=symptoms)
@@ -81,11 +85,15 @@ def evaluate(db: Session, patient_id: uuid.UUID) -> None:
             alert = Alert(day=day)
             alert.patient_id = patient_id
             db.add(alert)
+            new = True
         alert.level = result.level
         alert.title = explain.title(result)
         alert.message = explain.message(result)
         alert.evidence = _evidence(result)
         alert.engine_version = engine.VERSION
+    if new:  # one message, however many days an import brought
+        message = "PulseIQ found something unusual in your readings. See Alerts for the details."
+        notices.tell_patient(db, patient_id, "alert", message)
 
 
 def for_patient(db: Session, patient_id: uuid.UUID) -> list[Alert]:

@@ -26,6 +26,7 @@ from app.core.database import get_engine
 from app.core.security import hash_password
 from app.models import RoleCode, User
 from app.schemas.accounts import PRIVACY_VERSION
+from app.services import records
 
 API = "http://localhost:8000/api/v1"
 DOMAIN = "sample.pulseiq.example"  # a reserved name: no real mailbox can have it
@@ -61,6 +62,9 @@ class Person:
     def register(self, kind: str, **fields: Any) -> None:
         body = {"email": self.email, "password": self.password, "accept_privacy": True} | fields
         self._signed_in(self.call("POST", f"/auth/register/{kind}", json=body))
+        with get_engine().begin() as db:  # sample addresses have no mailbox to receive the code
+            confirm = "UPDATE users SET signup_pending = false, email_verified_at = now()"
+            db.execute(text(f"{confirm} WHERE email = :mail"), {"mail": self.email})
 
     def login(self) -> bool:
         response = self.http.post(
@@ -136,6 +140,11 @@ def health_export(today: date) -> bytes:
 
 def reset() -> None:
     with get_engine().begin() as db:
+        files = text(
+            "SELECT storage_key FROM medical_reports r JOIN patient_profiles p "
+            "ON p.id = r.patient_id JOIN users u ON u.id = p.user_id WHERE u.email LIKE :mail"
+        )
+        records.delete_files(list(db.scalars(files, {"mail": f"%@{DOMAIN}"})))
         gone = db.execute(text("DELETE FROM users WHERE email LIKE :mail"), {"mail": f"%@{DOMAIN}"})
     print(f"Deleted {gone.rowcount} sample accounts and everything they owned.")
 
@@ -195,13 +204,16 @@ def seed(password: str) -> None:
     doctor.call("PUT", "/doctor/profile", json=profile)
     hospital.call("POST", f"/hospital/doctors/{doctor_id}/decision", json={"approve": True})
 
-    patient.register("patient", full_name="Sample Patient (sample)", date_of_birth="1996-04-12")
+    patient.register(
+        "patient", full_name="Sample Patient (sample)", date_of_birth="1996-04-12", gender="female"
+    )
     patient.call(
         "PUT",
         "/patient/profile",
         json={
             "full_name": "Sample Patient (sample)",
             "date_of_birth": "1996-04-12",
+            "gender": "female",
             "height_cm": 170,
             "weight_kg": 68,
             "blood_group": "O+",
@@ -259,6 +271,17 @@ def seed(password: str) -> None:
             if log["at"] < datetime.now(IST):
                 patient.call("POST", "/patient/lifestyle", json=log | {"at": log["at"].isoformat()})
 
+    # Last night's sleep, typed in, so the marking of readings entered by hand can be shown.
+    patient.call(
+        "POST",
+        "/patient/health/readings",
+        json={"metric": "sleep", "value": 430, "day": str(today)},
+    )
+    patient.call(
+        "POST",
+        "/patient/reminders",
+        json={"label": "Evening walk (sample)", "at_time": "18:30", "days": [0, 1, 2, 3, 4]},
+    )
     booked = None
     for ahead in range(1, 8):
         day = str(today + timedelta(days=ahead))
@@ -280,6 +303,9 @@ def seed(password: str) -> None:
             "days": 30,
         },
     )
+    with get_engine().begin() as db:  # shows the "Sample data" notice on every page
+        mark = text("UPDATE users SET is_sample = true WHERE email LIKE :mail")
+        db.execute(mark, {"mail": f"%@{DOMAIN}"})
     levels = [alert["level"] for alert in patient.call("GET", "/patient/alerts")]
     print(
         f"Sample data loaded: import {upload.get('status', 'done')}, {DAYS} days of readings, "

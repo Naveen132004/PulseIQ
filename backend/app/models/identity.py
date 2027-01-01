@@ -35,6 +35,13 @@ class User(UUIDPrimaryKey, Timestamps, Base):
     is_sample: Mapped[bool] = mapped_column(default=False, server_default="false")
     privacy_version: Mapped[str] = mapped_column(String(20))
     privacy_accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    # A new account can do nothing until the code sent to its address is entered.
+    signup_pending: Mapped[bool] = mapped_column(default=False, server_default="false")
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    @property
+    def email_verified(self) -> bool:
+        return self.email_verified_at is not None
 
 
 class UserSession(UUIDPrimaryKey, Base):
@@ -51,6 +58,20 @@ class UserSession(UUIDPrimaryKey, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EmailCode(Base):
+    """A one-time code sent by email: one of each kind per account, and only its hash is kept."""
+
+    __tablename__ = "email_codes"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    kind: Mapped[str] = mapped_column(String(10), primary_key=True)  # reset, verify
+    code_hash: Mapped[str] = mapped_column(String(64))
+    tries: Mapped[int]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class AuditLog(Base):

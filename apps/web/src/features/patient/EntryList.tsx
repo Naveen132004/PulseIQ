@@ -56,7 +56,7 @@ function EntryForm({
 
   return (
     <form
-      className="my-3 space-y-4 rounded-md bg-canvas p-4"
+      className="my-3 space-y-4 rounded-xl bg-canvas p-4"
       onSubmit={(event) => {
         event.preventDefault();
         save.mutate(event.currentTarget);
@@ -99,7 +99,7 @@ function EntryRow({
     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
       <div className="min-w-0 flex-1 basis-60 break-words">
         <p className="font-medium">{name}</p>
-        <p className="whitespace-pre-line text-muted">{details.filter(Boolean).join(" · ")}</p>
+        <p className="whitespace-pre-line text-muted">{details.filter(Boolean).join(", ")}</p>
       </div>
       <div className="flex items-center gap-1">
         <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} className={linkButton}>

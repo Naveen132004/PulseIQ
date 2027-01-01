@@ -13,6 +13,16 @@ export const metricLabels: Record<Metric, string> = {
   sleep: "Sleep",
 };
 
+export const metricUnits: Record<Metric, string> = {
+  heart_rate: "bpm",
+  resting_heart_rate: "bpm",
+  hrv_sdnn: "ms",
+  respiratory_rate: "breaths/min",
+  spo2: "%",
+  steps: "steps",
+  sleep: "min",
+};
+
 /** How each day's single value was worked out, shown beside the chart. */
 export const metricNotes: Record<Metric, string> = {
   heart_rate: "Average of all readings in the day.",
@@ -40,6 +50,10 @@ export function formatValue(metric: Metric, value: number, unit: string): string
 }
 
 export function describePosition(point: DayPoint): string {
+  return comparison(point) + (point.by_hand ? ", entered by hand" : "");
+}
+
+function comparison(point: DayPoint): string {
   if (point.quality === "partial") return "Partial day, not compared";
   if (!point.baseline) return "Not enough earlier days to compare";
   return (

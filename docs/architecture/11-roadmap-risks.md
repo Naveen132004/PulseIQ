@@ -28,6 +28,13 @@ A clean copy of the project was installed from nothing on the same computer: it 
 sample data and passed all backend tests. A slide deck is drafted outside this repository. Not
 done: the project report, a run on a real phone, and the spoken rehearsal.
 
+**Added on 31 December 2026, before the cut-off for new features:** account deletion, password reset
+and email confirmation, notifications and weekly reminders inside the website, and readings entered
+by hand. The website asks for new messages once a minute; there is no push, SMS or live connection.
+The same day: emailed 6-digit codes replaced the links and are now required to finish signing up,
+login and sign-up offer Patient, Doctor and Hospital, patients give a gender that decides whether the
+cycle log is offered, the website was redesigned, and a production copy can be run for visitors.
+
 **Week 5 live safety runs, 20 and 31 December 2026:** done with `gemini-3.5-flash-lite`. The first
 run showed three weak replies, which were fixed; numbers and every reply of the second run are in
 [week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
@@ -41,8 +48,9 @@ rules alone caught 2 of 14 held-out urgent messages and 0 of 11 held-out unsafe 
 why a model review was added; its effect needs the live run with an AI key. The assistant has one
 conversation, no streaming, no report explanation and no knowledge sources. Week 4: the engine works on daily values (not minute-level readings or an
 Isolation Forest), SOS sends nothing by itself, and the first experiment uses simulated people
-only; the LifeSnaps replay is still to do. Week 3 reads an Apple Health export; the Health Connect path with labelled sample
-data and manual entry of readings are not built. Lifestyle days use Indian Standard Time.
+only; a second one on real LifeSnaps readings was run on 31 December
+([results](../research/results/experiment-lifesnaps.md)). Week 3 reads an Apple Health export; the Health Connect path with labelled sample
+data is not built. Entering readings by hand was added on 31 December. Lifestyle days use Indian Standard Time.
 
 ### Scope
 
@@ -160,4 +168,4 @@ The app uses the dialer for 112, so it needs no call permission. Health Connect 
 - boAt: [ProGear app](https://www.boat-lifestyle.com/pages/the-boat-progear-app)
 - DPDP Rules: [SCC Online summary](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/), [India Briefing](https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html/) (secondary sources; read the gazette)
 - DLT: [Plivo](https://www.plivo.com/docs/sms/concepts/dlt-registration-process), [Infobip](https://www.infobip.com/docs/essentials/asia-registration/dlt-registration)
-- Data sets: [LifeSnaps](https://zenodo.org/records/6832186), [PMData](https://datasets.simula.no/pmdata)
+- Data sets: [LifeSnaps](https://zenodo.org/records/7229547), [PMData](https://datasets.simula.no/pmdata)

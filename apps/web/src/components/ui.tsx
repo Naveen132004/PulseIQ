@@ -1,4 +1,5 @@
-import { useId, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 import { ApiError, messageFor } from "../api/client";
 import { buttonClass, type ButtonVariant } from "./styles";
@@ -45,6 +46,7 @@ export function Field({
   ...inputOnly
 }: FieldProps) {
   const id = useId();
+  const [visible, setVisible] = useState(false);
   const message = error instanceof ApiError ? error.fields[name] : undefined;
   const shared = {
     id,
@@ -53,12 +55,11 @@ export function Field({
     defaultValue,
     "aria-invalid": message ? true : undefined,
     "aria-describedby": message || hint ? `${id}-note` : undefined,
-    className:
-      "mt-1 block w-full rounded-md border border-slate-400 bg-surface px-3 py-2 aria-invalid:border-critical",
+    className: "mt-1 block w-full control aria-invalid:border-critical",
   };
   return (
     <div>
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id} className="font-semibold">
         {label}
       </label>
       {!required && <span className="text-muted"> (optional)</span>}
@@ -72,6 +73,24 @@ export function Field({
         </select>
       ) : multiline ? (
         <textarea rows={3} maxLength={maxLength} {...shared} />
+      ) : inputOnly.type === "password" ? (
+        <div className="relative">
+          <input
+            maxLength={maxLength}
+            {...inputOnly}
+            {...shared}
+            type={visible ? "text" : "password"}
+            className={`${shared.className} pr-12`}
+          />
+          <button
+            type="button"
+            aria-label={visible ? "Hide what I typed" : "Show what I typed"}
+            onClick={() => setVisible(!visible)}
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-muted hover:text-ink"
+          >
+            {visible ? <EyeOff size={20} aria-hidden /> : <Eye size={20} aria-hidden />}
+          </button>
+        </div>
       ) : (
         <input maxLength={maxLength} {...inputOnly} {...shared} />
       )}
@@ -87,7 +106,10 @@ export function Field({
 export function ErrorMessage({ error }: { error: unknown }) {
   if (!error) return null;
   return (
-    <p role="alert" className="rounded-md border border-critical px-4 py-3 text-critical">
+    <p
+      role="alert"
+      className="rounded-xl border border-critical bg-surface px-4 py-3 font-medium text-critical"
+    >
       {messageFor(error)}
     </p>
   );
@@ -102,15 +124,18 @@ interface QueryLike<T> {
 /** Shows loading and failure, and the content only when data has arrived. */
 export function Loaded<T>({
   query,
+  dark = false,
   children,
 }: {
   query: QueryLike<T>;
+  /** On the dark panel. */
+  dark?: boolean;
   children: (data: T) => ReactNode;
 }) {
   if (query.data !== undefined) return children(query.data);
   if (!query.error) {
     return (
-      <p role="status" className="text-muted">
+      <p role="status" className={dark ? "text-white/85" : "text-muted"}>
         Loading…
       </p>
     );
@@ -135,9 +160,9 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-md border border-line bg-surface p-5">
+    <section className="card">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{title}</h2>
+        <h2 className="text-xl font-bold">{title}</h2>
         {action}
       </div>
       {children}
