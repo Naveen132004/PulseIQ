@@ -142,6 +142,12 @@ async def _until_gone(socket: WebSocket) -> None:
             await socket.receive_text()
 
 
+async def _hang_up(socket: WebSocket, code: int = 1000) -> None:
+    # The page may have left first, which is normal and not worth an error in the log.
+    with contextlib.suppress(RuntimeError, WebSocketDisconnect):
+        await socket.close(code)
+
+
 @router.websocket("/live/socket")
 async def live_socket(socket: WebSocket) -> None:
     """Says "something changed", never a reading. The page sends its access token as the first
@@ -156,11 +162,10 @@ async def live_socket(socket: WebSocket) -> None:
         patient_id = await run_in_threadpool(patient_for_token, token)
         await run_in_threadpool(limit, "live-events", str(patient_id), 30)
     except (TimeoutError, WebSocketDisconnect, KeyError):
-        with contextlib.suppress(RuntimeError):  # already closed by the other side
-            await socket.close(1008)
+        await _hang_up(socket, 1008)
         return
     except AppError as exc:
-        await socket.close(LOGIN_ENDED if exc.status in (401, 403) else TRY_LATER)
+        await _hang_up(socket, LOGIN_ENDED if exc.status in (401, 403) else TRY_LATER)
         return
     tasks = {
         asyncio.create_task(_tell(socket, patient_id)),
@@ -173,8 +178,7 @@ async def live_socket(socket: WebSocket) -> None:
     for task in done:
         if task.exception() is not None:
             log.warning("live_socket_failed", error_type=type(task.exception()).__name__)
-    with contextlib.suppress(RuntimeError):
-        await socket.close()
+    await _hang_up(socket)
 
 
 @router.get("/health/measurements")
