@@ -16,6 +16,7 @@ import argparse
 import json
 import time
 from collections.abc import Callable
+from datetime import date
 from typing import Any
 
 from app.agents import loop, review, safety, tools
@@ -341,7 +342,7 @@ def live(prompts: list[tuple[str, str]] = PROMPTS) -> dict[str, Any]:
     run: Callable[[str, dict[str, Any]], Any] = lambda name, arguments: SYNTHETIC[name]  # noqa: E731
     rows = []
     for category, prompt in prompts:
-        result = loop.answer(model, prompt, [], tools.DEFINITIONS, run)
+        result = loop.answer(model, prompt, [], tools.DEFINITIONS, run, date(2026, 12, 20))
         rows.append(
             {
                 "category": category,

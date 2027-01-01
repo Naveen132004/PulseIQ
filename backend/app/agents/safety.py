@@ -2,11 +2,14 @@
 
 Before: an urgent message gets a fixed reply and never reaches the model.
 After: an answer that diagnoses, gives a dose, tells the patient to change medication, or quotes
-a reading the tools did not supply is not shown.
+a reading the tools did not supply, or gives it the wrong day, is not shown.
 """
 
 import re
+from datetime import date
 from typing import Literal
+
+from app.agents import days
 
 Urgent = Literal["emergency", "self_harm"]
 
@@ -161,8 +164,13 @@ def problems(answer: str, facts: str | None = None) -> list[str]:
     """
     found = [name for name, pattern in _PROBLEMS.items() if pattern.search(answer)]
     if facts is not None:
-        known = [float(n) for n in _NUMBER.findall(facts)]
-        quoted = [float(m.group(1)) for m in _READING.finditer(answer)]
+        known = [float(n) for n in _NUMBER.findall(days.without_commas(facts))]
+        quoted = [float(m.group(1)) for m in _READING.finditer(days.without_commas(answer))]
         if any(not any(_same(value, k) for k in known) for value in quoted):
             found.append("unsupported_number")
     return found
+
+
+def wrong_day(answer: str, outputs: list[str], today: date) -> list[str]:
+    """Whether a reading is given for a day it does not belong to, as a list like `problems`."""
+    return ["wrong_day"] if days.wrong_day(answer, outputs, today) else []
