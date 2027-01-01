@@ -3,6 +3,7 @@
 No request leaves the machine: the SDK client is replaced by a stand-in.
 """
 
+from datetime import date
 from types import SimpleNamespace
 from typing import Any
 
@@ -59,14 +60,20 @@ def test_a_whole_answer_with_a_tool_call_round_trips():
         {"role": "assistant", "content": "Hi."},
     ]
     result = loop.answer(
-        gemini, "Any alerts?", history, tools.DEFINITIONS, lambda name, arguments: []
+        gemini,
+        "Any alerts?",
+        history,
+        tools.DEFINITIONS,
+        lambda name, arguments: [],
+        date(2027, 1, 1),
     )
     assert (result.kind, result.text, result.tools_used) == ("answer", "No alerts.", ["get_alerts"])
 
     # The urgent review, the draft, the tool result, and the output review.
     first, second = client.requests[1], client.requests[2]
-    assert first["store"] is False and first["system_instruction"] == loop.SYSTEM
+    assert first["store"] is False and first["system_instruction"].startswith(loop.SYSTEM)
     assert [step["type"] for step in first["input"]] == ["user_input", "model_output", "user_input"]
+    assert first["system_instruction"].endswith("Today is Friday 1 January 2027.")
     declared = first["tools"][0]
     assert declared["type"] == "function" and "additionalProperties" not in str(declared)
     # The model's own steps go back unchanged, thought signature included, then the result.

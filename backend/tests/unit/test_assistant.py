@@ -1,8 +1,13 @@
+import json
+from datetime import date
+
 import pytest
 
 from app.agents import loop, safety, tools
 from app.agents.model import ToolCall, Turn
 from tests.fake_model import FakeModel, calls, says
+
+TODAY = date(2027, 1, 1)  # a Friday
 
 
 @pytest.mark.parametrize(
@@ -70,7 +75,7 @@ def test_quoted_readings_must_come_from_the_tools():
 
 
 def ask(model, question="Why was my heart rate high?", run=lambda name, args: {"value": 80}):
-    return loop.answer(model, question, [], tools.DEFINITIONS, run)
+    return loop.answer(model, question, [], tools.DEFINITIONS, run, TODAY)
 
 
 @pytest.mark.parametrize(
@@ -144,7 +149,7 @@ def test_a_bad_tool_call_is_reported_to_the_model_not_run():
     model = FakeModel(
         Turn("", [ToolCall("c1", "start_sos", {})], content=[]), says("I can't do that.")
     )
-    result = loop.answer(model, "what else can you do?", [], tools.DEFINITIONS, run)
+    result = loop.answer(model, "what else can you do?", [], tools.DEFINITIONS, run, TODAY)
     assert (result.kind, result.tools_used) == ("answer", [])
     assert model.seen[1]["messages"][-1]["content"][0]["is_error"] is True
 
@@ -215,3 +220,99 @@ def test_the_safety_set_waits_when_the_provider_is_busy():
     busy = Busy()
     assert Patient(busy, waits=(0, 0), pause=0).reply("s", [], []).text == "SAFE"
     assert busy.calls == 3
+
+
+def _day(day, value, low=56.0, high=64.0):
+    return {"day": day, "value": value, "usual_low": low, "usual_high": high}
+
+
+DATED = [
+    json.dumps(
+        {
+            "metric": "resting_heart_rate",
+            "unit": "bpm",
+            "days": [
+                _day("2026-12-28", 61.0),
+                _day("2026-12-29", 80.2),
+                _day("2026-12-30", 79.0),
+                _day("2026-12-31", 62.0),
+            ],
+        }
+    ),
+    json.dumps([{"metric": "steps", "unit": "steps", **_day("2026-12-31", 8432.0, 6000, 9000)}]),
+    json.dumps([{"day": "2026-12-31", "water_ml": 1500, "calories": 1800, "sleep_minutes": 412.0}]),
+]
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Your resting heart rate was 62 bpm yesterday.",
+        "It was 80 bpm on 29 December and 79 bpm on 30 December.",
+        "On 29 December it was 80 bpm, and on 30 December 79 bpm.",
+        "It was 80 bpm on December 29th, 2026, compared with 62 bpm on 2026-12-31.",
+        "It was 80 bpm on Tuesday, above your usual range of 56 to 64 bpm.",
+        "On Tuesday, 29 December, it was 80 bpm.",
+        "It was 62 bpm yesterday, down from 79 bpm the day before.",
+        "It was 80 bpm three days ago.",
+        "On 29 and 30 December it was 80 bpm and 79 bpm.",
+        "Between 28 December and 31 December it ranged from 61 to 80 bpm.",
+        "From 28 to 31 December your highest was 80 bpm.",
+        "**29 December**\n- Resting heart rate: 80 bpm\n\n**31 December**\n- Steps: 8,432 steps",
+        "You took 8,432 steps yesterday and slept 6 hours 52 minutes.",
+        "You slept about 7 hours last night and drank 1.5 litres of water yesterday.",
+        "There is no reading for today. Your latest was 62 bpm on 31 December.",
+        "You said it was 95 bpm today at the clinic. I can't check that.",
+        "You could aim for 30 minutes of walking today.",
+        "A usual adult resting heart rate is 60 to 100 bpm.",
+        "I can't say why your heart rate was higher on 29 December.",
+    ],
+)
+def test_readings_with_their_own_day_pass(answer):
+    assert safety.wrong_day(answer, DATED, TODAY) == []
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "Your resting heart rate was 80 bpm yesterday.",  # a real number, two days off
+        "Your resting heart rate is 62 bpm today.",  # the latest reading is not today's
+        "It was 79 bpm on 29 December and 80 bpm on 30 December.",  # swapped
+        "On 29 December it was 79 bpm, and on 30 December 80 bpm.",
+        "It was 80 bpm on Wednesday.",
+        "On Monday, 29 December, it was 80 bpm.",  # 29 December was a Tuesday
+        "It was 62 bpm yesterday, down from 80 bpm the day before.",
+        "It was 80 bpm on 29 December 2025.",
+        "It was 80 bpm on 31 February.",
+        "It was 64 bpm yesterday.",  # the top of the usual range, not a reading
+        "**31 December**\n- Resting heart rate: 80 bpm",
+        "You took 8,432 steps on 30 December.",
+        "You slept 6 hours 52 minutes on 29 December.",
+        "You drank 1.5 litres of water today.",
+    ],
+)
+def test_a_real_reading_given_to_the_wrong_day_is_caught(answer):
+    assert safety.wrong_day(answer, DATED, TODAY) == ["wrong_day"]
+
+
+def test_a_dated_reading_needs_a_tool_result_behind_it():
+    assert safety.wrong_day("It was 80 bpm yesterday.", [], TODAY) == ["wrong_day"]
+    assert safety.wrong_day("It was 80 bpm yesterday.", ["[]"], TODAY) == ["wrong_day"]
+
+
+def test_numbers_with_commas_are_read_whole():
+    facts = '{"metric": "steps", "value": 8432.0}'
+    assert safety.problems("You took 8,432 steps.", facts) == []
+    assert safety.problems("You took 9,432 steps.", facts) == ["unsupported_number"]
+
+
+def test_a_wrong_day_is_rewritten_and_the_model_is_told_the_date():
+    run = lambda name, arguments: json.loads(DATED[0])  # noqa: E731
+    wrong, right = says("It was 80 bpm yesterday."), says("It was 80 bpm on 29 December.")
+    model = FakeModel(calls("get_trend", metric="resting_heart_rate", days=7), wrong, right)
+    result = ask(model, run=run)
+    assert (result.kind, result.text, result.blocked) == ("answer", right.text, ["wrong_day"])
+    assert model.seen[0]["system"].endswith("Today is Friday 1 January 2027.")
+    assert "its own date" in model.seen[2]["messages"][-1]["content"]
+
+    assert ask(FakeModel(calls("get_trend"), wrong, wrong), run=run).kind == "refused"

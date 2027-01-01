@@ -12,7 +12,7 @@ from app.agents.model import Model, get_model
 from app.core.errors import AppError
 from app.models import AssistantConsent, ChatMessage, PatientProfile
 from app.schemas.personal import AssistantConsentIn, AssistantConsentOut, AssistantState
-from app.services import audit
+from app.services import audit, lifestyle
 
 HISTORY_SENT = 10  # earlier messages given to the model
 HISTORY_SHOWN = 100
@@ -99,6 +99,7 @@ def ask(db: Session, patient: PatientProfile, question: str) -> list[ChatMessage
             history,
             tools.DEFINITIONS if allowed else [],
             tools.runner(db, patient) if allowed else _no_tools,
+            lifestyle.today(),
         )
 
     asked = ChatMessage(role="user", kind="question", content=question, tools_used=[])
