@@ -12,6 +12,7 @@ dependencies = [
   "psycopg[binary]>=3.3,<4",
   "celery[redis]>=5.7,<6",
   "boto3>=1.45,<2",
+  "httpx>=0.28,<1",
   "structlog>=26.1",
   "argon2-cffi>=25,<26",
   "pyjwt>=2.10,<3",

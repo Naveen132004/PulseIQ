@@ -124,7 +124,7 @@ export function RecordsPage() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="page-title">Medical records</h1>
+        <h1 className="page-title">Medical Records</h1>
         {!uploading && <Button onClick={() => setUploading(true)}>Upload report</Button>}
       </div>
       <div className="space-y-5">
@@ -147,7 +147,7 @@ export function RecordsPage() {
               );
             }
             return (
-              <ul className="divide-y divide-line rounded-2xl bg-surface px-6">
+              <ul className="divide-y divide-line rounded-2xl border border-line bg-surface px-6">
                 {items.map((report) => (
                   <li key={report.id} className="py-4">
                     <ReportRow report={report} />

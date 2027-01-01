@@ -49,8 +49,7 @@ why a model review was added; its effect needs the live run with an AI key. The 
 conversation, no streaming, no report explanation and no knowledge sources. Week 4: the engine works on daily values (not minute-level readings or an
 Isolation Forest), SOS sends nothing by itself, and the first experiment uses simulated people
 only; a second one on real LifeSnaps readings was run on 31 December
-([results](../research/results/experiment-lifesnaps.md)). Week 3 reads an Apple Health export; the Health Connect path with labelled sample
-data is not built. Entering readings by hand was added on 31 December. Lifestyle days use Indian Standard Time.
+([results](../research/results/experiment-lifesnaps.md)). Week 3 reads an Apple Health export; the Health Connect path was added on 1 January 2027. Entering readings by hand was added on 31 December. Lifestyle days use Indian Standard Time.
 
 ### Scope
 
@@ -68,7 +67,8 @@ data is not built. Entering readings by hand was added on 31 December. Lifestyle
 The test devices are an iPhone and an Apple Watch, so the plan no longer depends on an Android watch:
 
 - **Real data:** the user exports Apple Health data on the iPhone and uploads it. It is not live.
-- **Automatic sync:** Health Connect on Android, shown on an emulator with labelled sample data.
+- **Automatic sync:** Health Connect through the Android app. Built on 1 January 2027 and tested against
+  the server; not yet run on a phone or emulator ([record](13-upgrade-record.md)).
 - **Not every watch records everything.** Rules for readings a user's watch lacks, such as blood
   oxygen or temperature, are tested with public or sample data.
 - **One person's data is a demonstration, not evidence.** The experiments still use public datasets.

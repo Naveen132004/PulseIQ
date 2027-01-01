@@ -15,27 +15,20 @@ State and data: TanStack Query for server state, native HTML forms with the serv
 
 ### Patient: `/app`
 
-| Route | Page | Modules |
-|---|---|---|
-| `/app` | Dashboard overview | 1 |
-| `/app/profile` | Health profile: demographics, conditions, surgeries, allergies, medications, contacts | 1 |
-| `/app/records`, `/app/records/:id` | Medical records: upload, search, viewer, share, ask the assistant | 1, 6 |
-| `/app/timeline` | Personal health timeline | 1 |
-| `/app/vitals`, `/app/vitals/:type` | Measurements, trend against personal baseline, quality flags, manual entry | 4, 5 |
-| `/app/alerts`, `/app/alerts/:id` | Alert list and full explanation | 5 |
-| `/app/symptoms` | Symptom log | 1, 5 |
-| `/app/assistant` | AI assistant with context toggles and citations | 6 |
-| `/app/nutrition` | Food diary, goals, suggestions | 7 |
-| `/app/activity`, `/app/sleep`, `/app/water` | Lifestyle tracking | 8 |
-| `/app/cycle` | Women's health; absent from navigation until opted in | 9 |
-| `/app/emergency` | Contacts, snapshot contents, SOS history; web shows "Call 112" and SOS without background location | 10 |
-| `/app/doctors`, `/app/doctors/:id` | Search, profile, booking | 11 |
-| `/app/appointments`, `/app/appointments/:id` | Appointments, consultation notes, follow-ups | 11 |
-| `/app/notifications` | Notification centre and reminders | 12 |
-| `/app/reports` | Analytics and downloadable summaries | 13 |
-| `/app/devices` | Connection status, last sync; setup directs to the mobile app | 4 |
-| `/app/privacy` | Consents, access history, export, deletion | Governance |
-| `/app/settings` | Account, sessions, notification preferences | 12 |
+As built, in menu order.
+
+| Route | Page |
+|---|---|
+| `/app` | Overview |
+| `/app/live`, `/app/devices` | Live Health Monitor; Connected Devices |
+| `/app/health`, `/app/insights`, `/app/alerts` | Health Analytics (trends, import, by hand); AI Health Insights; Health Alerts |
+| `/app/profile`, `/app/records`, `/app/medications`, `/app/timeline` | Health Profile; Medical Records; Medications; Health Timeline |
+| `/app/food`, `/app/exercise`, `/app/sleep`, `/app/water`, `/app/cycle` | Food and Nutrition; Exercise and Activity; Sleep Tracker; Water Intake; Women's Health (only if the profile allows it) |
+| `/app/doctors`, `/app/doctors/:id` | Find Doctors; profile and booking |
+| `/app/hospitals`, `/app/hospitals/:id` | Find Hospitals; details, departments, doctors |
+| `/app/appointments` | Appointments |
+| `/app/assistant`, `/app/sos`, `/app/contacts` | AI Health Assistant; Emergency SOS; Emergency Contacts |
+| `/app/notifications`, `/app/sharing`, `/app/settings` | Notifications; Privacy and Sharing; Settings |
 
 ### Doctor: `/doctor`
 
@@ -82,11 +75,16 @@ Native concerns: tokens in the device keystore through `expo-secure-store`; opti
 
 Patient overview, top to bottom:
 
-1. Greeting, data freshness ("Last synced 14 min ago"), SOS.
-2. **What needs attention**: open alerts, or a plain statement that there are none.
-3. Latest vitals against the personal baseline range.
-4. Today: steps, sleep, water, nutrition progress.
-5. Upcoming: appointments and medication.
+1. Greeting, one sentence from the insights, and one line on the connected device.
+2. **The board.** Heart rate with its last 24 hours, then one row per reading. A single pale column is
+   the person's own usual range for every row, so a dot outside it stands out. Opening a row shows its
+   last 30 days, and the stages for sleep. Readings never received are named in one line. With none at
+   all, the board holds only the three ways to add one.
+3. **Your day:** alerts, next visit, medicines, water, food, activity, one line each.
+4. **Find care:** one search for doctors or hospitals, and the two soonest free times.
+
+The menu shows Overview and six groups. Only the group of the current page is open. Emergency SOS stays
+at the foot of the menu, and in the top bar on phones.
 
 Doctor and hospital views are denser and table-led.
 
@@ -94,14 +92,15 @@ Doctor and hospital views are denser and table-led.
 
 | Token | Value | Use |
 |---|---|---|
-| Theatre | `#0C3A38` | Menu, account pages and "your usual" panels, after operating-theatre green |
-| Leaf | `#0B6E63` | Primary actions, links (AA on white) |
-| Mint | `#DCEFE9` | Selected states, the usual-range band |
-| Canvas / Line | `#EDF4F2` / `#D3E0DC` | Background, borders |
+| Theatre | `#0B3A40` | Menu, account pages and "your usual" panels, after operating-theatre green |
+| Ink | `#12263A` | Navy: text and chosen filters |
+| Leaf | `#0A6C6A` | Primary actions, links (AA on white) |
+| Mint | `#DFF0EF` | Selected states, the usual-range band |
+| Canvas / Line | `#F4F7F8` / `#D9E3E8` | The page behind white cards, borders |
 | Marigold | `#F2A93B` | "Outside your usual range" and what needs reading; never text on white |
 | Red | `#B3192A` | High-priority alerts and SOS only |
 
-One typeface, Anek Latin (SIL Open Font License, served from our own site), wider for headings. The
+One typeface, Manrope (SIL Open Font License, served from our own site). The
 repeated idea is the usual-range band: the same drawing on the home page, overview, reading tiles,
 alerts and trend chart. The menu is a grouped column on computers and folds away on phones, where SOS
 stays in view.

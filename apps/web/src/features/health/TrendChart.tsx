@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { roundStep } from "../../components/chart";
 import { formatDate } from "../../components/format";
 import { describePosition, formatValue, type DayPoint, type Metric } from "./metrics";
 
@@ -7,13 +8,6 @@ const H = 260;
 const PAD = { top: 12, right: 16, bottom: 28, left: 56 };
 const DAY = 86_400_000;
 const GAP_DAYS = 7; // the line is broken across longer gaps instead of implying data
-
-/** A round gap between axis labels: 1, 2 or 5 times a power of ten, or parts of an hour for sleep. */
-function roundStep(rough: number, hours: boolean): number {
-  if (hours) return [15, 30, 60, 120, 240].find((minutes) => minutes >= rough) ?? 480;
-  const power = 10 ** Math.floor(Math.log10(rough));
-  return power * ([1, 2, 5, 10].find((m) => m * power >= rough) ?? 10);
-}
 
 const time = (day: string) => Date.parse(`${day}T00:00:00Z`);
 

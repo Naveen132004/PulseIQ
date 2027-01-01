@@ -1,24 +1,17 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { Link } from "react-router";
 
 import { api, unwrap, type Schemas } from "../../api/client";
-import { retryIfUseful } from "../../api/hooks";
 import { formatDate, formValues } from "../../components/format";
+import { linkClass } from "../../components/styles";
 import { Button, ErrorMessage, Field, Loaded, Section, type FieldProps } from "../../components/ui";
 import { genderLabel, genders } from "../auth/genders";
 import { EntryList } from "./EntryList";
-import { lists } from "./lists";
+import { historyLists } from "./lists";
+import { PROFILE, useProfile } from "./useProfile";
 
 type Profile = Schemas["MyProfile"];
-const PROFILE = ["patient", "profile"];
-
-export const useProfile = (enabled = true) =>
-  useQuery({
-    queryKey: PROFILE,
-    queryFn: () => unwrap(api.GET("/api/v1/patient/profile")),
-    enabled,
-    retry: retryIfUseful,
-  });
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const fields: (FieldProps & { name: Exclude<keyof Profile, "cycle_available"> })[] = [
@@ -28,7 +21,7 @@ const fields: (FieldProps & { name: Exclude<keyof Profile, "cycle_available"> })
     label: "Gender",
     name: "gender",
     options: [["", "Not added"], ...genders],
-    hint: "Doctors don't see this. Female adds the optional cycle log to your menu.",
+    hint: "Doctors don't see this. Female adds the optional Women's Health page to your menu.",
   },
   { label: "Height (cm)", name: "height_cm", type: "number", step: "0.1", min: 50, max: 260 },
   { label: "Weight (kg)", name: "weight_kg", type: "number", step: "0.1", min: 20, max: 400 },
@@ -130,10 +123,21 @@ export function ProfilePage() {
   const profile = useProfile();
   return (
     <>
-      <h1 className="mb-6 page-title">Health profile</h1>
+      <h1 className="page-title">Health Profile</h1>
+      <p className="mt-2 mb-6 text-muted">
+        Your details and medical history.{" "}
+        <Link to="/app/medications" className={linkClass}>
+          Medications
+        </Link>{" "}
+        and{" "}
+        <Link to="/app/contacts" className={linkClass}>
+          emergency contacts
+        </Link>{" "}
+        have their own pages.
+      </p>
       <div className="space-y-5">
         <Loaded query={profile}>{(data) => <ProfileSection profile={data} />}</Loaded>
-        {lists.map((config) => (
+        {historyLists.map((config) => (
           <EntryList key={config.path} config={config} />
         ))}
       </div>

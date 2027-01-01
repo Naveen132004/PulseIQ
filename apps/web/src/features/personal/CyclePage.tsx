@@ -7,7 +7,7 @@ import { ConfirmButton } from "../../components/ConfirmButton";
 import { formatDate, toDateInput } from "../../components/format";
 import { linkClass } from "../../components/styles";
 import { Button, ErrorMessage, Field, Loaded, Section } from "../../components/ui";
-import { useProfile } from "../patient/ProfilePage";
+import { useProfile } from "../patient/useProfile";
 
 type State = Schemas["CycleState"];
 type Log = Schemas["CycleLogOut"];
@@ -198,7 +198,7 @@ export function CyclePage() {
   const off = useAction(() => send("DELETE", "/patient/cycle"));
   return (
     <div className="max-w-3xl">
-      <h1 className="mb-6 page-title">Cycle log</h1>
+      <h1 className="mb-6 page-title">Women's Health</h1>
       <Loaded query={state}>
         {(data) =>
           data.enabled ? (

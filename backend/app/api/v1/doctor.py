@@ -6,10 +6,11 @@ from fastapi import APIRouter, Response
 
 from app import models
 from app.core.errors import AppError
+from app.core.rate_limit import limit
 from app.policy.access import AnyCaller, CurrentDoctor, Db, VerifiedDoctor
 from app.policy.consent import authorize
 from app.schemas import care, health, patient
-from app.services import appointments, consents, doctors, measurements, patients, records
+from app.services import appointments, claims, consents, doctors, measurements, patients, records
 
 router = APIRouter(prefix="/doctor", tags=["doctor"])
 
@@ -168,3 +169,22 @@ def shared_record_file(
         media_type=report.mime_type,
         headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(report.filename)}"},
     )
+
+
+@router.get("/claim")
+def my_claim(doctor: CurrentDoctor, db: Db) -> care.ClaimOut | None:
+    """The public map listing this account says is its own, if any."""
+    claim = claims.mine(db, doctor.user_id)
+    return care.ClaimOut.model_validate(claim) if claim else None
+
+
+@router.post("/claim", status_code=201)
+def claim_listing(data: care.ClaimIn, doctor: CurrentDoctor, db: Db) -> care.ClaimOut:
+    """Asks a reviewer to link a public map listing to this account."""
+    limit("claim", str(doctor.id), 10, 3600)
+    return care.ClaimOut.model_validate(claims.make(db, doctor.user_id, data))
+
+
+@router.delete("/claim", status_code=204)
+def withdraw_claim(doctor: CurrentDoctor, db: Db) -> None:
+    claims.withdraw(db, doctor.user_id)

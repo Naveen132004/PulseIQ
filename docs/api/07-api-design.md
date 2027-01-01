@@ -61,7 +61,7 @@ be ended first.
 
 ### Measurements and lifestyle
 
-Built in week 3. Readings come from an uploaded Apple Health export, not from a live connection.
+Readings come from an uploaded Apple Health export, a connected device (below), or by hand.
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
@@ -75,9 +75,13 @@ Built in week 3. Readings come from an uploaded Apple Health export, not from a 
 | GET | `/patient/lifestyle?day=`, `/patient/lifestyle/week` | P | A day's logs and totals; seven days of totals |
 | POST | `/patient/lifestyle` | P | Log water, a meal, activity or sleep |
 | DELETE | `/patient/lifestyle/{id}` | P | Remove a log |
+| GET, PUT | `/patient/wellness` | P | Own daily goals, diet, what a doctor limited, suggestions on or off |
+| GET | `/patient/wellness/suggestions` | P | General suggestions from fixed rules, each with its reason, and what was left out |
 | GET | `/doctor/patients/{id}/measurements` | D✓ + C | Daily summaries only, with the `measurements` consent |
 
-Metrics: `heart_rate`, `resting_heart_rate`, `hrv_sdnn`, `respiratory_rate`, `spo2`, `steps`, `sleep`.
+Metrics: `heart_rate`, `resting_heart_rate`, `hrv_sdnn`, `respiratory_rate`, `spo2`,
+`blood_pressure_systolic`, `blood_pressure_diastolic`, `steps`, `active_energy`, `total_energy`,
+`exercise_minutes`, `sleep`. Blood pressure, energy and exercise never raise an alert.
 
 **Import checks.** A reading is refused, and counted by reason, if its value is outside what a body
 can produce, its unit is unexpected, its dates are unreadable, reversed, in the future or before
@@ -97,7 +101,41 @@ heart readings, a night under 2 or over 16 hours, or it is the last day in the d
 before the day, with at least 7 such days and a minimum width of 3% of the median. The day itself
 and later days are never read. It is the person's own range, not a clinical reference range.
 
-Not built: live sync (Health Connect), per-source data-quality reports.
+### Connected devices and live readings
+
+Built on 1 January 2027. A *phone token* is given once at pairing, stored only as a hash, and works
+only for the `/device` endpoints below.
+
+| Method | Path | Access | Purpose |
+|---|---|---|---|
+| GET, POST | `/patient/devices` | P | List; add a phone (`health_connect`) or strap (`bluetooth`) |
+| POST | `/patient/devices/{id}/code` | P | New pairing code for a phone |
+| POST | `/patient/devices/{id}/connect`, `/disconnect` | P | Reconnect a strap; stop a device (its token stops at once) |
+| DELETE | `/patient/devices/{id}` | P | Remove it with its sync history and every reading it sent |
+| GET | `/patient/devices/{id}/syncs` | P | Sync history: time, trigger, added, already known, refused and why |
+| POST | `/patient/devices/{id}/samples` | P | Heart rate from a strap connected in this browser |
+| POST | `/device/pair` | Code | The phone exchanges the code for its token |
+| GET, PUT | `/device/state` | Phone token | Connection; what the owner allowed, and background sync |
+| POST | `/device/sync`, `/device/sync/failed`, `/device/disconnect` | Phone token | Send records; report a failure; disconnect |
+| GET | `/patient/live` | P | Newest reading of each kind, today's totals, last night |
+| GET | `/patient/live/history?metric=&hours=` | P | Readings of the last 1 to 168 hours |
+| WebSocket | `/patient/live/socket` | P | First message is the access token. Then `ready`, `changed` and `still_here`, each with a number that rises with every change. Ends after 10 minutes; the page reconnects |
+| GET | `/patient/live/events` | P | The same as server-sent events, for networks that block sockets: `ready`, then `changed` when readings arrive. Ends after 10 minutes; the page reconnects |
+| GET | `/patient/health/measurements?metric=&before=&count=` | P | Single readings, newest first |
+| GET | `/patient/health/sleep?nights=` | P | Nights with their stages |
+| GET | `/patient/insights?day=` | P | What changed, compared with what, reliability, context, this week |
+| GET | `/patient/intelligence` | P | Usual range and data quality of every reading, the machine learning second opinion, days marked by four methods, past events |
+| GET | `/patient/timeline?before=&kind=&count=` | P | Everything dated in the record, newest first |
+
+**Freshness.** Only a strap that is sending right now is `streaming`, which the page calls Live.
+Everything else is called synced, with its age. Server-sent events carry no health values, only
+"something changed".
+
+**Duplicates.** Each record has the phone's own record id. Sending it again adds nothing, and a
+corrected record replaces the old one. Values go through the same checks as an import.
+
+**Insights** use the alert engine's own rules plus medicines, conditions, symptoms, food, water and
+activity as background. Background is listed beside a change and never raises or lowers its level.
 
 ### Alerts
 
@@ -228,7 +266,13 @@ consent for that category.
 |---|---|---|---|
 | POST | `/auth/register/doctor`, `/auth/register/hospital` | Public | New accounts start as pending |
 | GET | `/directory/specializations` | Public | List for forms |
-| GET | `/directory/hospitals`, `/directory/doctors`, `/directory/doctors/{id}` | Any | Approved hospitals; verified, active doctors |
+| GET | `/directory/summary` | Any | How many doctors and hospitals are registered, cities, whether outside search is on |
+| GET | `/directory/hospitals?q=&city=`, `/directory/hospitals/{id}` | Any | Approved hospitals, with departments and doctors |
+| POST | `/directory/hospitals/nearby` | Any | Registered hospitals by distance. The position is in the body, not the address, and isn't stored |
+| POST | `/directory/outside` | Any | Hospitals, or clinics and doctors, from OpenStreetMap, if `PLACES_URL` is set. They can't be booked unless claimed |
+| POST | `/directory/towns` | Any | Up to five places in India with a name, if `GEOCODE_URL` is set |
+| GET | `/directory/doctors?q=&specialization=&hospital_id=&city=&max_fee=&within_days=&sort=` | Any | Verified, active doctors. `q` looks at name, specialization, hospital and city |
+| GET | `/directory/doctors/{id}` | Any | Profile, fee, next free time |
 | GET | `/directory/doctors/{id}/slots?day=` | Any | Free 30-minute times (IST), up to 60 days ahead |
 | GET, PUT | `/doctor/profile` | D | Changing name, registration or hospital returns it to review |
 | GET, PUT | `/doctor/availability` | D✓ | Weekly consulting hours |
@@ -266,6 +310,9 @@ H = hospital administrator, H✓ = approved hospital, A = platform administrator
 | PUT | `/hospital/doctors/{id}` | H✓ | Department, activate or deactivate |
 | POST | `/hospital/doctors/{id}/decision` | H✓ | Verify or reject |
 | GET | `/hospital/appointments`, `/hospital/summary` | H✓ | Time, doctor and status only; counts |
+| GET, POST, DELETE | `/hospital/claim`, `/doctor/claim` | H✓, D✓ | Say that a place on the public map is theirs; withdraw |
+| GET | `/admin/claims` | A | Claims waiting for review |
+| POST | `/admin/claims/{id}/decision` | A | Approve or reject a claim |
 | GET | `/admin/hospitals`, `/admin/doctors` | A | Waiting for review |
 | POST | `/admin/hospitals/{id}/decision`, `/admin/doctors/{id}/decision` | A | Approve or reject |
 
@@ -285,6 +332,8 @@ Not built: knowledge sources, audit-log viewer.
 | POST | `/privacy/export` | P | Data rights |
 
 ## 7.3 Key payloads
+
+These are the first plan, kept for reference. `/docs` on a running server shows the real ones.
 
 **Measurement batch**
 

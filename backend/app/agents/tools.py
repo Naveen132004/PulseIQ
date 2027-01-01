@@ -16,7 +16,20 @@ from app.schemas.health import Metric
 from app.services import alerts, lifestyle, measurements, patients
 
 MAX_TREND_DAYS = 30
-_METRICS = [metric.value for metric in Metric]
+# The readings the assistant's number checks were tested with. Blood pressure and energy are left
+# out until those checks cover their units too.
+_METRICS = [
+    metric.value
+    for metric in (
+        Metric.HEART_RATE,
+        Metric.RESTING_HEART_RATE,
+        Metric.HRV,
+        Metric.RESPIRATORY_RATE,
+        Metric.SPO2,
+        Metric.STEPS,
+        Metric.SLEEP,
+    )
+]
 
 
 def _tool(name: str, description: str, properties: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -85,10 +98,13 @@ def runner(db: Session, patient: PatientProfile) -> Callable[[str, dict[str, Any
             {"metric": item.metric, "unit": item.unit, "days_of_data": item.days}
             | _point(item.latest)
             for item in measurements.overview(db, patient_id)
+            if item.metric in _METRICS
         ]
 
     def trend(metric: str, days: int) -> Any:
         days = min(max(int(days), 7), MAX_TREND_DAYS)
+        if metric not in _METRICS:
+            raise ValueError("unknown metric")
         result = measurements.trend(db, patient_id, Metric(metric), days)
         return {"metric": metric, "unit": result.unit, "days": [_point(p) for p in result.points]}
 

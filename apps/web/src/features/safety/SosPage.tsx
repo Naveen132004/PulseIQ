@@ -228,7 +228,7 @@ export function SosPage() {
   const events = useGet<Sos[]>("/patient/sos", true, REFRESH_MS);
   return (
     <>
-      <h1 className="mb-2 page-title">SOS</h1>
+      <h1 className="mb-2 page-title">Emergency SOS</h1>
       <p className="mb-6">
         In an emergency in India, call{" "}
         <a href="tel:112" className="font-semibold text-critical underline">

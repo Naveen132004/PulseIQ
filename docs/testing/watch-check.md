@@ -34,7 +34,7 @@ This APK is signed with a public debug key. Use it for testing only and do not d
 
 ## 3. Read the result
 
-Open PulseIQ, tap **Choose what to allow**, allow everything, then **Share summary**. The summary
+Open PulseIQ, open **Check this phone**, tap **Choose what to allow**, allow everything, then **Share summary**. The summary
 has counts, dates, and app and device names. It contains no health values.
 
 | Result | Meaning | What we do |

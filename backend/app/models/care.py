@@ -6,9 +6,11 @@ from datetime import date, datetime, time
 from sqlalchemy import (
     BigInteger,
     DateTime,
+    Float,
     ForeignKey,
     Identity,
     Index,
+    Integer,
     SmallInteger,
     String,
     Text,
@@ -33,7 +35,43 @@ class Hospital(UUIDPrimaryKey, Timestamps, Base):
     address: Mapped[str] = mapped_column(String(300))
     city: Mapped[str] = mapped_column(String(80))
     phone: Mapped[str] = mapped_column(String(20))
+    website: Mapped[str | None] = mapped_column(String(200))
+    # Given by the hospital, for distances and directions.
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
     status: Mapped[str] = mapped_column(String(10), server_default="pending")
+
+
+class ListingClaim(UUIDPrimaryKey, Timestamps, Base):
+    """A registered hospital or doctor saying that a place on the public map is theirs.
+
+    Nothing is ever claimed for anyone: the account comes first, and a reviewer decides.
+    """
+
+    __tablename__ = "listing_claims"
+    __table_args__ = (
+        Index(
+            "uq_listing_claims_open",
+            "user_id",
+            unique=True,
+            postgresql_where=text("status IN ('pending', 'approved')"),
+        ),
+        Index(
+            "uq_listing_claims_approved",
+            "place_ref",
+            unique=True,
+            postgresql_where=text("status = 'approved'"),
+        ),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    place_ref: Mapped[str] = mapped_column(String(40))  # the map's own ID, such as node/123
+    place_name: Mapped[str] = mapped_column(String(150))
+    place_address: Mapped[str | None] = mapped_column(String(300))
+    latitude: Mapped[float] = mapped_column(Float)
+    longitude: Mapped[float] = mapped_column(Float)
+    proof: Mapped[str] = mapped_column(String(500))  # what the reviewer can check
+    status: Mapped[str] = mapped_column(String(10))  # pending, approved, rejected
 
 
 class Department(UUIDPrimaryKey, Base):
@@ -57,6 +95,9 @@ class DoctorProfile(UUIDPrimaryKey, Timestamps, Base):
     qualifications: Mapped[str | None] = mapped_column(String(200))
     years_experience: Mapped[int | None] = mapped_column(SmallInteger)
     bio: Mapped[str | None] = mapped_column(Text)
+    consultation_fee: Mapped[int | None] = mapped_column(Integer)  # rupees
+    # For a doctor without a hospital here. Otherwise the hospital's city is shown.
+    city: Mapped[str | None] = mapped_column(String(80))
     registration_no: Mapped[str] = mapped_column(String(40))
     council: Mapped[str] = mapped_column(String(120))
     hospital_id: Mapped[uuid.UUID | None] = mapped_column(
@@ -91,6 +132,15 @@ class Appointment(UUIDPrimaryKey, Timestamps, Base):
         Index(
             "uq_appointments_live_slot",
             "doctor_id",
+            "starts_at",
+            unique=True,
+            postgresql_where=text("status IN ('requested', 'accepted')"),
+        ),
+        # Every slot is half an hour and starts on the half hour, so two visits of one patient
+        # overlap only when they start at the same time.
+        Index(
+            "uq_appointments_patient_time",
+            "patient_id",
             "starts_at",
             unique=True,
             postgresql_where=text("status IN ('requested', 'accepted')"),

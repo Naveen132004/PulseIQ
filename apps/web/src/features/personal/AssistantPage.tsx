@@ -189,7 +189,7 @@ export function AssistantPage() {
   const off = useAction(() => send("DELETE", "/patient/assistant/consent"));
   return (
     <div className="max-w-3xl">
-      <h1 className="page-title">Assistant</h1>
+      <h1 className="page-title">AI Health Assistant</h1>
       <p className="mt-2 mb-6 text-muted">
         Ask about your readings, alerts and habits. The assistant is an AI: it does not diagnose,
         prescribe or contact anyone. In an emergency call{" "}

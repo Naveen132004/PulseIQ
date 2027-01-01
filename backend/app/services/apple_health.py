@@ -4,31 +4,35 @@ Pure: no database and no clock of its own. Every reading is checked before it is
 anything that fails is counted by reason instead of being stored.
 """
 
-import math
 import zipfile
 from collections import Counter
 from collections.abc import Iterator
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import IO, Any
 from xml.parsers import expat
 
+from app.services import reading_rules
+
 CHUNK = 1 << 20
 MAX_XML_BYTES = 2 * 1024**3
-EARLIEST_YEAR = 2000
-DAY = timedelta(days=1)
 
-# Apple's name -> (our metric, the unit Apple must give, lowest and highest believable value).
-# The limits only remove values a body can't produce. They are not medical thresholds.
+# Apple's name -> (our metric, the units Apple may give with the factor that converts each to ours).
 QUANTITY_PREFIX = "HKQuantityTypeIdentifier"
-QUANTITIES: dict[str, tuple[str, str, float, float]] = {
-    "HeartRate": ("heart_rate", "count/min", 25, 250),
-    "RestingHeartRate": ("resting_heart_rate", "count/min", 25, 150),
-    "HeartRateVariabilitySDNN": ("hrv_sdnn", "ms", 1, 400),
-    "RespiratoryRate": ("respiratory_rate", "count/min", 4, 70),
-    "OxygenSaturation": ("spo2", "%", 50, 100),
-    "StepCount": ("steps", "count", 0, 100_000),
+PER_MINUTE = {"count/min": 1.0}
+ENERGY = {"kcal": 1.0, "Cal": 1.0, "kJ": 1 / 4.184}
+QUANTITIES: dict[str, tuple[str, dict[str, float]]] = {
+    "HeartRate": ("heart_rate", PER_MINUTE),
+    "RestingHeartRate": ("resting_heart_rate", PER_MINUTE),
+    "HeartRateVariabilitySDNN": ("hrv_sdnn", {"ms": 1.0}),
+    "RespiratoryRate": ("respiratory_rate", PER_MINUTE),
+    "OxygenSaturation": ("spo2", {"%": 1.0}),
+    "BloodPressureSystolic": ("blood_pressure_systolic", {"mmHg": 1.0}),
+    "BloodPressureDiastolic": ("blood_pressure_diastolic", {"mmHg": 1.0}),
+    "StepCount": ("steps", {"count": 1.0}),
+    "ActiveEnergyBurned": ("active_energy", ENERGY),
+    "AppleExerciseTime": ("exercise_minutes", {"min": 1.0}),
+    "BodyMass": ("weight", {"kg": 1.0, "g": 0.001, "lb": 0.45359237, "st": 6.35029318}),
 }
-MAX_STEPS_PER_MINUTE = 300
 SLEEP_TYPE = "HKCategoryTypeIdentifierSleepAnalysis"
 SLEEP_PREFIX = "HKCategoryValueSleepAnalysis"
 SLEEP_STAGES = {
@@ -40,8 +44,6 @@ SLEEP_STAGES = {
     "AsleepUnspecified": "asleep",
     "Asleep": "asleep",
 }
-ASLEEP = ("core", "deep", "rem", "asleep")
-
 Reading = dict[str, Any]
 
 
@@ -140,15 +142,9 @@ class Reader:
             end = _time(attributes.get("endDate", ""))
         except ValueError:
             return self._reject("unreadable_time")
-        if end < start:
-            return self._reject("ends_before_it_starts")
-        if end > self.now + DAY:
-            return self._reject("in_the_future")
-        if start.year < EARLIEST_YEAR:
-            return self._reject("too_old")
+        if problem := reading_rules.time_problem(start, end, self.now):
+            return self._reject(problem)
         minutes = (end - start).total_seconds() / 60
-        if minutes > 24 * 60:
-            return self._reject("longer_than_a_day")
 
         detail = None
         if quantity is None:
@@ -159,21 +155,18 @@ class Reader:
             if minutes <= 0:
                 return self._reject("no_duration")
         else:
-            metric, unit, lowest, highest = quantity
-            if attributes.get("unit") != unit:
+            metric, units = quantity
+            factor = units.get(attributes.get("unit", ""))
+            if factor is None:
                 return self._reject("unexpected_unit")
             try:
-                value = float(attributes.get("value", ""))
+                value = float(attributes.get("value", "")) * factor
             except ValueError:
-                return self._reject("not_a_number")
-            if not math.isfinite(value):
                 return self._reject("not_a_number")
             if metric == "spo2" and value <= 1:  # Apple writes 97% as 0.97
                 value *= 100
-            if not lowest <= value <= highest:
-                return self._reject("out_of_range")
-            if metric == "steps" and value > MAX_STEPS_PER_MINUTE * max(minutes, 1):
-                return self._reject("too_fast")
+            if problem := reading_rules.value_problem(metric, value, minutes):
+                return self._reject(problem)
             day = start.date()
 
         self.first_at = min(self.first_at or start, start)

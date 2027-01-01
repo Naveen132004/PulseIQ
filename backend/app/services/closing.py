@@ -107,6 +107,7 @@ def _close_doctor(db: Session, user: User) -> bool:
     doctor.verification_status = "rejected"
     doctor.registration_no = doctor.council = "Deleted"
     doctor.qualifications = doctor.years_experience = doctor.bio = None
+    doctor.consultation_fee = doctor.city = None
     doctor.hospital_id = doctor.department_id = None
     user.email = f"{user.id}@deleted.invalid"
     user.password_hash = "deleted"  # noqa: S105 - not a hash, so no password can match it

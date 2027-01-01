@@ -10,7 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.database import get_db
+from app.core.database import get_db, get_engine
 from app.core.errors import AppError
 from app.core.security import read_access_token
 from app.models import DoctorProfile, Hospital, PatientProfile, RoleCode, User
@@ -34,6 +34,14 @@ def current_caller(
     if claims is None or user is None:
         raise AppError(401, "unauthenticated", "Log in to continue.")
     return Caller(user, claims.session_id)
+
+
+def patient_for_token(token: str) -> uuid.UUID:
+    """The same checks as CurrentPatient, for a WebSocket, which has no Authorization header."""
+    with Session(get_engine()) as db:
+        credentials = HTTPAuthorizationCredentials(scheme="Bearer", credentials=token)
+        caller = confirmed_caller(current_caller(db, credentials))
+        return current_patient(db, require_role(RoleCode.PATIENT)(caller)).id
 
 
 # Also lets in a new account whose email is not confirmed: only for managing the account itself.

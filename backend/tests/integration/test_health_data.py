@@ -27,7 +27,7 @@ def test_importing_the_same_file_twice_adds_nothing(patient, other):
         *resting([60, 61, 59]),
         record("RestingHeartRate", at(0), 60),  # the same reading twice in one file
         record("HeartRate", at(0), 400),
-        record("BodyMass", at(0), 70, unit="kg"),
+        record("Height", at(0), 170, unit="cm"),
     )
     first = send(patient, zipped(file), "export.zip")
     assert first.status_code == 201, first.text
@@ -202,6 +202,9 @@ def test_lifestyle_logs_add_up_for_the_day(patient, other):
         "meals": 2,
         "activity_minutes": 30,
         "sleep_minutes": 420,
+        "protein_g": 0,
+        "carbs_g": 0,
+        "fat_g": 0,
     }
     assert (today["water_goal_ml"], len(today["entries"])) == (2000, 6)
 

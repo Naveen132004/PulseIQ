@@ -8,7 +8,7 @@ PulseIQ is a **modular monolith**: one codebase run as three processes.
 
 | Process | What it runs | Why separate |
 |---|---|---|
-| `api` | FastAPI app: auth, all REST endpoints, WebSocket notifications | Single deployable unit keeps a student team productive; modules are isolated by package boundaries, not network boundaries |
+| `api` | FastAPI app: auth, all REST endpoints, server-sent events that tell the live page when readings arrive | Single deployable unit keeps a student team productive; modules are isolated by package boundaries, not network boundaries |
 | `worker` | Celery workers: measurement ingestion pipeline, baseline recomputation, anomaly detection, notifications, report generation, SOS delivery retries | Intelligence work is CPU-bound and must never block API requests |
 | `beat` | Celery beat scheduler: reminders, nightly baselines, stale-sync checks | Time-driven jobs |
 
@@ -28,7 +28,7 @@ flowchart TB
     POL["Policy engine<br/>RBAC + consent checks"]
     VAL["Pydantic validation<br/>rate limiting"]
     REST["REST routers /api/v1"]
-    WS["WebSocket: live notifications"]
+    WS["Server-sent events: new readings arrived"]
   end
 
   subgraph S["Application services"]
@@ -121,7 +121,7 @@ sequenceDiagram
   N-->>M: push / in-app
 ```
 
-Key property: **the web app never talks to a wearable.** Health Connect and HealthKit are on-device APIs, so the mobile app is the only ingestion path for wearable data. The web app additionally supports manual entry (clearly marked `source = manual`).
+Key property: **the web app never reads a phone's health store.** The one exception to "no wearable" is a standard Bluetooth heart-rate strap, which Chrome and Edge can read while the page is open. Health Connect and HealthKit are on-device APIs, so the mobile app is the only ingestion path for wearable data. The web app additionally supports manual entry (clearly marked `source = manual`).
 
 ### B. Doctor reads a patient record
 

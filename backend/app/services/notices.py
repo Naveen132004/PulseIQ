@@ -128,5 +128,7 @@ def _follow_ups(db: Session, now: datetime) -> None:
         .where(Consultation.follow_up_on == today)
     )
     for consultation_id, patient_id, doctor in rows:
-        message = f"{doctor} suggested a follow-up visit today. You can book one under Doctors."
+        message = (
+            f"{doctor} suggested a follow-up visit today. You can book one under Find Doctors."
+        )
         tell_patient(db, patient_id, "appointment", message, f"followup:{consultation_id}:{today}")

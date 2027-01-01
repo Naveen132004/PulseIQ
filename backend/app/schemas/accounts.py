@@ -31,7 +31,7 @@ class Specialization(StrEnum):
 
 
 ADULT_AGE = 18
-PRIVACY_VERSION = "2026-12-31"
+PRIVACY_VERSION = "2027-01-01"
 
 
 def _adult(value: date) -> date:

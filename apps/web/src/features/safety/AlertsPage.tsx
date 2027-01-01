@@ -3,7 +3,8 @@ import { useAction, useGet } from "../../api/hooks";
 import { formatDate, formatDateTime } from "../../components/format";
 import { RangeMeter } from "../../components/RangeMeter";
 import { Button, ErrorMessage, Loaded } from "../../components/ui";
-import { formatValue, metricLabels, type Metric } from "../health/metrics";
+import { formatValue, metricLabels, metricUnits, type Metric } from "../health/metrics";
+import { levels } from "../insights/levels";
 
 type Alert = Schemas["AlertOut"];
 interface Signal {
@@ -16,31 +17,16 @@ interface Signal {
   baseline_days: number;
 }
 
-const levels: Record<Alert["level"], { label: string; style: string }> = {
-  notice: { label: "For your awareness", style: "bg-mint text-leaf-dark" },
-  attention: { label: "Worth a look", style: "bg-marigold text-ink" },
-  important: { label: "Important", style: "bg-critical text-white" },
-};
 const contexts: Record<string, string> = {
   more_steps_than_usual: "You walked more than usual around this day.",
   logged_vigorous_activity: "You logged vigorous activity around this day.",
   logged_symptoms: "You logged symptoms around this day.",
 };
-const units: Record<Metric, string> = {
-  heart_rate: "bpm",
-  resting_heart_rate: "bpm",
-  hrv_sdnn: "ms",
-  respiratory_rate: "breaths/min",
-  spo2: "%",
-  steps: "steps",
-  sleep: "min",
-};
-
 function Evidence({ alert }: { alert: Alert }) {
   const signals = (alert.evidence.signals ?? []) as Signal[];
   const context = (alert.evidence.context ?? []) as string[];
   const steps = (alert.evidence.steps ?? []) as string[];
-  const show = (metric: Metric, value: number) => formatValue(metric, value, units[metric]);
+  const show = (metric: Metric, value: number) => formatValue(metric, value, metricUnits[metric]);
   return (
     <details className="mt-3">
       <summary className="cursor-pointer text-leaf underline underline-offset-4 hover:text-leaf-dark">
@@ -132,11 +118,11 @@ export function AlertsPage() {
   const alerts = useGet<Alert[]>("/patient/alerts");
   return (
     <>
-      <h1 className="page-title">Alerts</h1>
+      <h1 className="page-title">Health Alerts</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
         PulseIQ compares each day of readings with your own usual range. An alert is information,
-        not a diagnosis, and it never contacts anyone. Alerts are worked out when you import data or
-        enter a reading by hand.
+        not a diagnosis, and it never contacts anyone. Alerts are worked out when readings arrive,
+        from a device, an upload or by hand.
       </p>
       <Loaded query={alerts}>
         {(items) =>

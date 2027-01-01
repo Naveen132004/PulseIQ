@@ -12,8 +12,16 @@ from app.models.care import (
     Department,
     DoctorProfile,
     Hospital,
+    ListingClaim,
 )
-from app.models.health import DailySummary, HealthImport, LifestyleLog, Measurement
+from app.models.devices import DeviceConnection, SyncRun
+from app.models.health import (
+    DailySummary,
+    HealthImport,
+    LifestyleLog,
+    Measurement,
+    WellnessSettings,
+)
 from app.models.identity import AuditLog, EmailCode, Role, RoleCode, User, UserSession
 from app.models.notices import Notification, Reminder
 from app.models.patient import (
@@ -48,12 +56,14 @@ __all__ = [
     "CycleLog",
     "DailySummary",
     "Department",
+    "DeviceConnection",
     "DoctorProfile",
     "EmailCode",
     "EmergencyContact",
     "HealthImport",
     "Hospital",
     "LifestyleLog",
+    "ListingClaim",
     "Measurement",
     "MedicalCondition",
     "MedicalReport",
@@ -68,6 +78,8 @@ __all__ = [
     "SosEvent",
     "Surgery",
     "Symptom",
+    "SyncRun",
     "User",
     "UserSession",
+    "WellnessSettings",
 ]

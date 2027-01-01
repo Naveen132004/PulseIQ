@@ -1,14 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { LogOut, Menu, Siren, X, type LucideIcon } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { Link, NavLink, Outlet } from "react-router";
+import { ChevronDown, LogOut, Menu, Siren, X, type LucideIcon } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 import { buttonClass, linkClass } from "../components/styles";
 import { ErrorMessage } from "../components/ui";
 import { ConfirmSignUp } from "../features/auth/CodePages";
 import { useMe, useSessionActions } from "../features/auth/session";
+import { stopSensor } from "../features/devices/bluetooth";
+import { useLiveUpdates } from "../features/live/updates";
 import { useNotifications } from "../features/notices/useNotifications";
-import { useProfile } from "../features/patient/ProfilePage";
+import { useProfile } from "../features/patient/useProfile";
 
 const SkipLink = () => (
   <a
@@ -20,10 +22,7 @@ const SkipLink = () => (
 );
 
 const Logo = ({ to }: { to: string }) => (
-  <Link
-    to={to}
-    className="flex items-center gap-2.5 rounded-lg text-xl font-bold [font-stretch:112%]"
-  >
+  <Link to={to} className="flex items-center gap-2.5 rounded-lg text-xl font-bold">
     <img src="/favicon.svg" alt="" className="size-8" />
     PulseIQ
   </Link>
@@ -102,6 +101,9 @@ export interface MenuItem {
   group?: string;
 }
 
+/** With more pages than this, each group opens on its own. */
+const FLAT_MENU = 8;
+
 const itemClass =
   "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-1 lg:min-h-9 text-left transition-colors hover:bg-theatre-line aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-theatre";
 
@@ -111,11 +113,17 @@ export function AreaLayout({ pages }: { pages: MenuItem[] }) {
   const { end } = useSessionActions();
   const logout = useMutation({ mutationFn: () => end() });
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  /** The group opened by hand, and on which page that was. Another page opens its own group. */
+  const [chosen, setChosen] = useState<{ group?: string; on: string }>();
   const ready = !!me.data && !me.data.signup_pending;
   const unread = useNotifications(ready).data?.unread ?? 0;
   const profile = useProfile(ready && me.data?.role === "patient");
+  useLiveUpdates(ready && me.data?.role === "patient");
+  // A sensor must not go on sending after its owner has left.
+  useEffect(() => stopSensor, []);
   const home = pages[0]?.to ?? "/";
-  const sos = pages.find(({ label }) => label === "SOS");
+  const sos = pages.find(({ to }) => to.endsWith("/sos"));
 
   if (me.data?.signup_pending) {
     return (
@@ -125,12 +133,15 @@ export function AreaLayout({ pages }: { pages: MenuItem[] }) {
     );
   }
 
-  const shown = pages.filter(({ label }) => label !== "Cycle log" || profile.data?.cycle_available);
+  const shown = pages.filter(({ to }) => !to.endsWith("/cycle") || profile.data?.cycle_available);
   const groups = [...new Set(shown.map(({ group }) => group))];
+  const folds = shown.length > FLAT_MENU;
+  const here = shown.find(({ to }) => to !== home && pathname.startsWith(to))?.group;
+  const openGroup = chosen?.on === pathname ? chosen.group : here;
   return (
     <div className="lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
       <SkipLink />
-      <header className="on-dark z-10 bg-theatre text-white max-lg:sticky max-lg:top-0 lg:sticky lg:top-0 menu-scroll lg:h-dvh lg:overflow-y-auto">
+      <header className="on-dark z-10 bg-theatre text-white max-lg:sticky max-lg:top-0 lg:sticky lg:top-0 menu-scroll lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-2 px-4 py-3 lg:px-6 lg:py-5">
           <Logo to={home} />
           <div className="flex items-center gap-2 lg:hidden">
@@ -162,13 +173,38 @@ export function AreaLayout({ pages }: { pages: MenuItem[] }) {
           aria-label="Main"
           className={`${open ? "block" : "hidden"} max-h-[calc(100dvh-4.5rem)] overflow-y-auto px-3 pb-6 lg:block lg:max-h-none lg:overflow-visible`}
         >
-          {groups.map((group) => (
-            <div key={group ?? "home"} className="mb-3">
-              {group && <p className="px-3 pb-1 text-sm text-white/70">{group}</p>}
-              <ul className="grid gap-0.5 max-lg:grid-cols-2">
-                {shown
-                  .filter((page) => page.group === group)
-                  .map(({ to, label, Icon }) => (
+          {groups.map((group) => {
+            const items = shown.filter((page) => page.group === group);
+            const folded = folds && group !== undefined;
+            const isOpen = !folded || group === openGroup;
+            const GroupIcon = items[0]?.Icon;
+            const hasUnread = unread > 0 && items.some(({ to }) => to.endsWith("/notifications"));
+            return (
+              <div key={group ?? "home"} className={folded ? "mb-0.5" : "mb-3"}>
+                {folded ? (
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setChosen({ group: isOpen ? undefined : group, on: pathname })}
+                    className={`${itemClass} lg:min-h-11`}
+                  >
+                    {GroupIcon && <GroupIcon size={20} aria-hidden className="shrink-0" />}
+                    {group}
+                    {hasUnread && !isOpen && <Unread count={unread} />}
+                    <ChevronDown
+                      size={18}
+                      aria-hidden
+                      className={`shrink-0 text-white/70 transition-transform ${hasUnread && !isOpen ? "" : "ml-auto"} ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                ) : (
+                  group && <p className="px-3 pb-1 text-sm text-white/70">{group}</p>
+                )}
+                <ul
+                  hidden={!isOpen}
+                  className={`gap-0.5 ${isOpen ? "grid" : ""} ${folded ? "mb-2 ml-5 border-l border-theatre-line pl-2" : ""}`}
+                >
+                  {items.map(({ to, label, Icon }) => (
                     <li key={to}>
                       <NavLink
                         to={to}
@@ -176,15 +212,16 @@ export function AreaLayout({ pages }: { pages: MenuItem[] }) {
                         onClick={() => setOpen(false)}
                         className={itemClass}
                       >
-                        <Icon size={20} aria-hidden className="shrink-0" />
+                        {!folded && <Icon size={20} aria-hidden className="shrink-0" />}
                         {label}
-                        {label === "Notifications" && unread > 0 && <Unread count={unread} />}
+                        {to.endsWith("/notifications") && unread > 0 && <Unread count={unread} />}
                       </NavLink>
                     </li>
                   ))}
-              </ul>
-            </div>
-          ))}
+                </ul>
+              </div>
+            );
+          })}
           <button
             type="button"
             disabled={logout.isPending}
@@ -195,6 +232,17 @@ export function AreaLayout({ pages }: { pages: MenuItem[] }) {
             Log out
           </button>
         </nav>
+        {sos && (
+          <div className="sticky bottom-0 mt-auto bg-theatre px-3 py-4 max-lg:hidden">
+            <Link
+              to={sos.to}
+              className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-critical font-bold hover:opacity-90"
+            >
+              <Siren size={20} aria-hidden />
+              Emergency SOS
+            </Link>
+          </div>
+        )}
       </header>
       <div className="flex min-h-dvh min-w-0 flex-col">
         <main id="main" className="w-full max-w-6xl flex-1 px-4 py-6 sm:px-8 sm:py-10">

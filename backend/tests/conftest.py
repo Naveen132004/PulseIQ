@@ -5,8 +5,13 @@ from fastapi.testclient import TestClient
 
 # Tests never touch development data: they use their own database, bucket and rate limits.
 os.environ["ENVIRONMENT"] = "test"
-os.environ["POSTGRES_DB"] = "pulseiq_test"
-os.environ["S3_BUCKET"] = "pulseiq-test"
+# Parts of the suite can run side by side, each in its own slot: TEST_SLOT=1, 2 and so on.
+# The background worker listens to slot 0, so test_stack.py belongs there.
+SLOT = os.environ.get("TEST_SLOT", "0")
+os.environ["POSTGRES_DB"] = f"pulseiq_test_{SLOT}"
+os.environ["S3_BUCKET"] = f"pulseiq-test-{SLOT}"
+os.environ["REDIS_DB"] = SLOT
+os.environ["PLACES_URL"] = os.environ["GEOCODE_URL"] = ""
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["SMTP_HOST"] = ""  # nor send real email
 os.environ["ANTHROPIC_API_KEY"] = ""  # tests never call the real AI service

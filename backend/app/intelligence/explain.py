@@ -1,6 +1,7 @@
 """Turns an assessment into words. Fixed templates only: no model writes or changes this text."""
 
 from app.intelligence.engine import Assessment, Signal
+from app.intelligence.forest import Opinion
 
 LABELS = {
     "resting_heart_rate": "resting heart rate",
@@ -8,6 +9,7 @@ LABELS = {
     "respiratory_rate": "breathing rate",
     "spo2": "blood oxygen",
     "sleep": "sleep",
+    "steps": "steps",
 }
 UNITS = {"resting_heart_rate": " bpm", "hrv_sdnn": " ms", "respiratory_rate": " breaths/min"}
 CONTEXT = {
@@ -68,3 +70,17 @@ def message(result: Assessment) -> str:
     ):
         parts.append("Activity often explains a change like this, so it was given a lower level.")
     return " ".join([*parts, CLOSING[result.level]])
+
+
+def model_only(opinion: Opinion) -> str:
+    """For a day on which only the machine learning model found something."""
+    parts = [
+        f"{LABELS.get(part.metric, part.metric)} "
+        f"({'above' if part.distance > 0 else 'below'} your usual)"
+        for part in opinion.parts[:3]
+    ]
+    return (
+        f"Taken together, the readings that day stood out from the {opinion.learned_from} earlier "
+        f"days the model learned from, mostly because of {', '.join(parts)}. The fixed rules did "
+        f"not raise an alert. {CLOSING['notice']}"
+    )
