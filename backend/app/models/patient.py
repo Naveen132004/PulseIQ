@@ -19,6 +19,8 @@ class PatientProfile(UUIDPrimaryKey, Timestamps, Base):
     )
     full_name: Mapped[str] = mapped_column(String(120))
     date_of_birth: Mapped[date]
+    # Seen only by the patient. It decides whether the cycle log is offered.
+    gender: Mapped[str | None] = mapped_column(String(20))
     height_cm: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
     weight_kg: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
     blood_group: Mapped[str | None] = mapped_column(String(3))

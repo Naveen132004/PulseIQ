@@ -43,7 +43,21 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.5-flash-lite"
 
-    @field_validator("anthropic_api_key", "gemini_api_key", mode="before")
+    # Any mail server that accepts a login. Without one, development keeps emails to read locally.
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_username: str | None = None
+    smtp_password: SecretStr | None = None
+    mail_from: str = "PulseIQ <no-reply@pulseiq.example>"
+
+    @field_validator(
+        "anthropic_api_key",
+        "gemini_api_key",
+        "smtp_host",
+        "smtp_username",
+        "smtp_password",
+        mode="before",
+    )
     @classmethod
     def _blank_means_unset(cls, value: object) -> object:
         return value or None

@@ -1,7 +1,7 @@
 """Importing readings, summarising them by day, and comparing each day with the person's usual."""
 
 import uuid
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from typing import IO
 
 from sqlalchemy import delete, func, select, text
@@ -10,11 +10,22 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.models import Alert, DailySummary, HealthImport, Measurement, PatientProfile
-from app.schemas.health import UNITS, BaselineOut, DayPoint, Metric, MetricOverview, Trend
+from app.schemas.health import (
+    UNITS,
+    BaselineOut,
+    DayPoint,
+    DayReadingIn,
+    Metric,
+    MetricOverview,
+    MomentReadingIn,
+    Trend,
+)
 from app.services import alerts, apple_health, audit, baselines
+from app.services.directory import IST
 
 MAX_UPLOAD_BYTES = 300 * 1024 * 1024
 MIN_HEART_RATE_SAMPLES = 24
+BY_HAND = "manual"
 SLEEP_MINUTES = (120, 960)  # a night outside this is treated as partly recorded
 
 # Readings are grouped by device first. The phone and the watch both count steps, and adding them
@@ -22,13 +33,17 @@ SLEEP_MINUTES = (120, 960)  # a night outside this is treated as partly recorded
 # for sleep. Other metrics are averaged over every reading.
 _SUMMARISE = text(
     """
-    INSERT INTO daily_summaries (patient_id, metric, day, value, low, high, samples, quality)
+    INSERT INTO daily_summaries (patient_id, metric, day, value, low, high, samples, quality,
+                                 by_hand)
     SELECT :patient, metric, local_day,
            CASE WHEN metric IN ('steps', 'sleep') THEN max(total) ELSE sum(total) / sum(n) END,
            min(lowest), max(highest),
            CASE WHEN metric IN ('steps', 'sleep')
                 THEN (array_agg(n ORDER BY total DESC))[1] ELSE sum(n) END,
-           'ok'
+           'ok',
+           CASE WHEN metric IN ('steps', 'sleep')
+                THEN (array_agg(source ORDER BY total DESC))[1] = 'manual'
+                ELSE bool_or(source = 'manual') END
     FROM (
         SELECT metric, local_day, source, sum(value) AS total, count(*) AS n,
                min(value) AS lowest, max(value) AS highest
@@ -40,7 +55,7 @@ _SUMMARISE = text(
     """
 )
 # Days that can't be compared fairly: too few heart readings, an implausible night, or the day
-# the export was made, which stops part-way through.
+# the export was made, which stops part-way through. A total entered by hand is for a whole day.
 _MARK_PARTIAL = text(
     """
     UPDATE daily_summaries SET quality = 'partial'
@@ -48,7 +63,8 @@ _MARK_PARTIAL = text(
         (metric = 'heart_rate' AND samples < :min_heart)
         OR (metric = 'sleep' AND (value < :sleep_low OR value > :sleep_high))
         OR (metric IN ('steps', 'heart_rate') AND day = (
-            SELECT max(local_day) FROM measurements WHERE patient_id = :patient))
+            SELECT max(local_day) FROM measurements
+            WHERE patient_id = :patient AND source <> 'manual'))
     )
     """
 )
@@ -60,6 +76,8 @@ def _count(db: Session, patient_id: uuid.UUID) -> int:
 
 
 def rebuild_summaries(db: Session, patient_id: uuid.UUID) -> None:
+    # Two rebuilds at once would each try to add the same days.
+    db.execute(select(func.pg_advisory_xact_lock(func.hashtext(str(patient_id)))))
     db.execute(delete(DailySummary).where(DailySummary.patient_id == patient_id))
     db.execute(_SUMMARISE, {"patient": patient_id, "asleep": list(apple_health.ASLEEP)})
     db.execute(
@@ -111,13 +129,92 @@ def import_apple_health(db: Session, patient: PatientProfile, file: IO[bytes]) -
     return record
 
 
+RANGES = {metric: (low, high) for metric, _, low, high in apple_health.QUANTITIES.values()} | {
+    "sleep": (30, 960)
+}
+
+
+def add_reading(
+    db: Session, patient: PatientProfile, data: MomentReadingIn | DayReadingIn
+) -> Measurement:
+    """One reading typed in by the patient. It goes through the same checks as an imported one."""
+    low, high = RANGES[data.metric]
+    if not low <= data.value <= high:
+        message = f"Enter a value from {low:,} to {high:,}."
+        raise AppError(422, "out_of_range", message)
+    if isinstance(data, MomentReadingIn):
+        at = data.at
+    else:
+        at = datetime.combine(data.day, time(), IST)
+        today = datetime.now(IST).date()
+        if data.day > today or (data.metric == "steps" and data.day == today):
+            message = "Steps are for a whole day, so choose a day that has ended."
+            if data.metric == "sleep":
+                message = "The day can't be in the future."
+            raise AppError(422, "day_not_over", message)
+    day = at.astimezone(IST).date()
+    if day.year < apple_health.EARLIEST_YEAR:
+        raise AppError(422, "too_old", "Choose a date from 2000 onwards.")
+    reading: Measurement | None = db.scalar(
+        insert(Measurement)
+        .values(
+            patient_id=patient.id,
+            metric=data.metric,
+            start_at=at,
+            end_at=at,
+            local_day=day,
+            value=data.value,
+            source=BY_HAND,
+            detail="asleep" if data.metric == "sleep" else None,
+        )
+        .on_conflict_do_nothing()
+        .returning(Measurement)
+    )
+    if reading is None:
+        message = "You already entered this. Delete the earlier entry to change it."
+        raise AppError(409, "duplicate", message)
+    audit.record(db, "health.reading_added", patient.user_id, reading.id)
+    _refresh(db, patient.id)
+    return reading
+
+
+def readings_by_hand(db: Session, patient_id: uuid.UUID) -> list[Measurement]:
+    query = select(Measurement).where(
+        Measurement.patient_id == patient_id, Measurement.source == BY_HAND
+    )
+    return list(db.scalars(query.order_by(Measurement.start_at.desc()).limit(100)))
+
+
+def delete_reading(db: Session, patient: PatientProfile, reading_id: uuid.UUID) -> None:
+    """Only readings entered by hand can be deleted one by one."""
+    reading = db.scalar(
+        select(Measurement).where(
+            Measurement.id == reading_id,
+            Measurement.patient_id == patient.id,
+            Measurement.source == BY_HAND,
+        )
+    )
+    if reading is None:
+        raise AppError(404, "not_found", "This reading doesn't exist.")
+    db.delete(reading)
+    audit.record(db, "health.reading_deleted", patient.user_id, reading_id)
+    db.flush()
+    _refresh(db, patient.id)
+
+
+def _refresh(db: Session, patient_id: uuid.UUID) -> None:
+    rebuild_summaries(db, patient_id)
+    alerts.evaluate(db, patient_id)
+    db.commit()
+
+
 def imports(db: Session, patient_id: uuid.UUID) -> list[HealthImport]:
     query = select(HealthImport).where(HealthImport.patient_id == patient_id)
     return list(db.scalars(query.order_by(HealthImport.created_at.desc()).limit(50)))
 
 
 def delete_all(db: Session, patient: PatientProfile) -> None:
-    """Removes every imported reading and summary. The import history goes too."""
+    """Removes every reading, imported or entered by hand, with the summaries and import history."""
     for model in (Measurement, DailySummary, HealthImport, Alert):
         db.execute(delete(model).where(model.patient_id == patient.id))
     audit.record(db, "health.deleted", patient.user_id)
@@ -150,6 +247,7 @@ def _points(rows: list[DailySummary], shown: int) -> list[DayPoint]:
                 high=row.high,
                 samples=row.samples,
                 quality=row.quality,
+                by_hand=row.by_hand,
                 baseline=BaselineOut.model_validate(usual) if usual else None,
                 position=baselines.position(row.value, usual) if row.quality == "ok" else None,
             )

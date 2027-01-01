@@ -44,6 +44,11 @@ export function connectSession(client: QueryClient) {
 
 export function useSessionActions() {
   const client = useQueryClient();
+  /** For when the server has already ended the session. */
+  const closed = () => {
+    setAccessToken(null);
+    forget(client);
+  };
   return {
     async start(accessToken: string) {
       forget(client);
@@ -54,9 +59,9 @@ export function useSessionActions() {
       await unwrap(
         everywhere ? api.POST("/api/v1/auth/logout-all") : api.POST("/api/v1/auth/logout"),
       );
-      setAccessToken(null);
-      forget(client);
+      closed();
     },
+    closed,
   };
 }
 

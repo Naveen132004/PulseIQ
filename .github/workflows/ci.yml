@@ -26,6 +26,7 @@ jobs:
       - if: failure()
         run: docker compose logs --tail 200
       - run: docker build --target production backend
+      - run: docker build apps/web
 
   web:
     runs-on: ubuntu-latest

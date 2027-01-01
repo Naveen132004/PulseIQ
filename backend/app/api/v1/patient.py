@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app import models
 from app.policy.access import CurrentPatient, Db
+from app.schemas import notices
 from app.schemas import patient as schemas
 from app.services import patients
 
@@ -14,12 +15,12 @@ router = APIRouter(prefix="/patient", tags=["patient"])
 
 
 @router.get("/profile")
-def read_profile(patient: CurrentPatient) -> schemas.ProfileOut:
-    return patients.profile_out(patient)
+def read_profile(patient: CurrentPatient, db: Db) -> schemas.MyProfile:
+    return patients.my_profile(db, patient)
 
 
 @router.put("/profile")
-def update_profile(data: schemas.ProfileIn, patient: CurrentPatient, db: Db) -> schemas.ProfileOut:
+def update_profile(data: schemas.ProfileIn, patient: CurrentPatient, db: Db) -> schemas.MyProfile:
     return patients.update_profile(db, patient, data)
 
 
@@ -59,3 +60,4 @@ _add_list("/allergies", models.Allergy, schemas.AllergyIn, schemas.AllergyOut)
 _add_list("/medications", models.Medication, schemas.MedicationIn, schemas.MedicationOut)
 _add_list("/symptoms", models.Symptom, schemas.SymptomIn, schemas.SymptomOut)
 _add_list("/emergency-contacts", models.EmergencyContact, schemas.ContactIn, schemas.ContactOut)
+_add_list("/reminders", models.Reminder, notices.ReminderIn, notices.ReminderOut)

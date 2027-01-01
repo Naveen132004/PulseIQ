@@ -1,0 +1,38 @@
+# The website for real visitors. Start it with: python scripts/dev.py public
+# It runs beside development with its own database, so neither sees the other's accounts.
+name: pulseiq-public
+
+x-public: &public
+  build: { context: backend, target: production }
+  image: pulseiq-backend:public
+  restart: unless-stopped
+  volumes: !reset []
+
+x-settings: &settings
+  ENVIRONMENT: production
+  CORS_ORIGINS: "[]"
+  DEMO_PASSWORD: ""
+  # Google's free tier may keep and use what it is sent, so it must not get real people's data.
+  GEMINI_API_KEY: ""
+
+services:
+  postgres: { restart: unless-stopped, ports: !reset [] }
+  redis: { restart: unless-stopped }
+  storage: { restart: unless-stopped }
+
+  migrate: { <<: *public, restart: "no", environment: *settings }
+  worker: { <<: *public, environment: *settings }
+  beat: { <<: *public, environment: *settings }
+  api:
+    <<: *public
+    environment: *settings
+    # Only the web server can reach the API here, so its word on the visitor's address is trusted.
+    command: uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --no-access-log --proxy-headers --forwarded-allow-ips "*"
+    ports: !reset []
+
+  web:
+    build: apps/web
+    image: pulseiq-web:public
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: { api: { condition: service_healthy } }

@@ -38,7 +38,7 @@ export function AdminPage() {
   const doctors = useGet<Schemas["PendingDoctorOut"][]>("/admin/doctors");
   return (
     <>
-      <h1 className="text-2xl font-semibold">Reviews</h1>
+      <h1 className="page-title">Reviews</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
         Approving records your decision. PulseIQ does not check details with a medical council or
         any registry, so check them yourself first.
@@ -55,7 +55,7 @@ export function AdminPage() {
                     <Review key={h.id} path={`/admin/hospitals/${h.id}`} name={h.name}>
                       <p className="font-medium">{h.name}</p>
                       <p className="text-muted">
-                        {h.address}, {h.city} · {h.phone}
+                        {h.address}, {h.city}, {h.phone}
                       </p>
                     </Review>
                   ))}
@@ -75,12 +75,12 @@ export function AdminPage() {
                     <Review key={d.id} path={`/admin/doctors/${d.id}`} name={d.full_name}>
                       <p className="font-medium">
                         {d.full_name}{" "}
-                        <span className="font-normal text-muted">· {d.specialization}</span>
+                        <span className="font-normal text-muted">({d.specialization})</span>
                       </p>
                       <p className="text-muted">
                         Registration {d.registration_no}, {d.council}
                         {d.hospital_name &&
-                          ` · ${d.hospital_name} (its administrator can also review)`}
+                          `, ${d.hospital_name} (its administrator can also review)`}
                       </p>
                     </Review>
                   ))}

@@ -1,7 +1,8 @@
 """The optional cycle log.
 
-Off until the patient turns it on. Never shared: there is no consent scope for it, the assistant
-has no tool that reads it, and the SOS page does not show it. Turning it off deletes every entry.
+Offered to patients whose gender is Female, and off until they turn it on. Never shared: there is
+no consent scope for it, the assistant has no tool that reads it, and the SOS page does not show
+it. Turning it off deletes every entry.
 """
 
 import itertools
@@ -22,6 +23,9 @@ GAP_DAYS = 5  # bleeding after this many clear days starts a new period
 PLAUSIBLE = range(15, 91)  # longer or shorter gaps usually mean days were not logged
 MAX_CYCLES = 6
 OLDEST = timedelta(days=366 * 2)
+NOT_OFFERED = AppError(
+    403, "not_offered", "The cycle log is offered when your gender is Female in Health profile."
+)
 NOT_ENABLED = AppError(403, "not_enabled", "Turn the cycle log on first.")
 
 
@@ -61,6 +65,8 @@ def state(db: Session, patient_id: uuid.UUID) -> CycleState:
 
 def enable(db: Session, patient: PatientProfile) -> CycleState:
     if db.get(CycleConsent, patient.id) is None:
+        if patient.gender != "female":
+            raise NOT_OFFERED
         db.add(CycleConsent(patient_id=patient.id))
         audit.record(db, "cycle.enabled", patient.user_id)
         db.commit()

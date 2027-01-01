@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from app.schemas.accounts import AdultBirthDate
+from app.schemas.accounts import AdultBirthDate, Gender
 from app.schemas.common import (
     Name,
     OptionalText120,
@@ -24,6 +24,7 @@ BloodGroup = Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
 class ProfileIn(BaseModel):
     full_name: Name
     date_of_birth: AdultBirthDate
+    gender: Gender | None = None
     height_cm: Annotated[Decimal, Field(ge=50, le=260, decimal_places=1)] | None = None
     weight_kg: Annotated[Decimal, Field(ge=20, le=400, decimal_places=1)] | None = None
     blood_group: BloodGroup | None = None
@@ -41,6 +42,13 @@ class ProfileOut(BaseModel):
     weight_kg: float | None
     blood_group: BloodGroup | None
     care_preferences: str | None
+
+
+class MyProfile(ProfileOut):
+    """What the patient sees. Doctors get `ProfileOut`, which leaves gender out."""
+
+    gender: Gender | None
+    cycle_available: bool
 
 
 class ItemOut(BaseModel):

@@ -23,4 +23,12 @@ celery_app.conf.update(
     task_default_queue="analysis",
     task_queues=[Queue(name) for name in ("critical", "analysis", "notifications", "documents")],
     broker_connection_retry_on_startup=True,
+    beat_schedule={
+        "due-notices": {
+            "task": "notices.due",
+            "schedule": 60.0,
+            # One that waited longer is dropped: the next run covers the same reminders.
+            "options": {"queue": "notifications", "expires": 55},
+        }
+    },
 )

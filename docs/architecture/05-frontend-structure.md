@@ -10,7 +10,7 @@ State and data: TanStack Query for server state, native HTML forms with the serv
 |---|---|
 | `/` | Product introduction |
 | `/login`, `/register`, `/register/doctor`, `/register/hospital` | Authentication |
-| `/forgot-password`, `/reset-password` | Recovery |
+| `/forgot-password` | Recovery with an emailed code |
 | `/sos/view/:token` | Emergency recipient view: snapshot, location, "I'm responding" |
 
 ### Patient: `/app`
@@ -94,11 +94,16 @@ Doctor and hospital views are denser and table-led.
 
 | Token | Value | Use |
 |---|---|---|
-| Navy 900 | `#0F2740` | Text, primary navigation |
-| Teal 700 | `#0F766E` | Primary actions, links (AA on white) |
-| Cyan 100 | `#DDF1F4` | Selected states, baseline bands |
-| Slate 50 / 200 | `#F8FAFC` / `#E2E8F0` | Background, borders |
-| Amber 700 | `#B45309` | Attention |
-| Red 700 | `#B91C1C` | High-priority and SOS only |
+| Theatre | `#0C3A38` | Menu, account pages and "your usual" panels, after operating-theatre green |
+| Leaf | `#0B6E63` | Primary actions, links (AA on white) |
+| Mint | `#DCEFE9` | Selected states, the usual-range band |
+| Canvas / Line | `#EDF4F2` / `#D3E0DC` | Background, borders |
+| Marigold | `#F2A93B` | "Outside your usual range" and what needs reading; never text on white |
+| Red | `#B3192A` | High-priority alerts and SOS only |
+
+One typeface, Anek Latin (SIL Open Font License, served from our own site), wider for headings. The
+repeated idea is the usual-range band: the same drawing on the home page, overview, reading tiles,
+alerts and trend chart. The menu is a grouped column on computers and folds away on phones, where SOS
+stays in view.
 
 Rules: status is never shown by colour alone; every chart shows its unit, source and gaps (missing data is not interpolated); every value has a provenance label; every view has loading, empty, error and no-permission states; sample data carries a persistent badge.

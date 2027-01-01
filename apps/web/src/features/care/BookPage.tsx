@@ -32,7 +32,7 @@ export function BookPage() {
     <Loaded query={doctor}>
       {(found) => (
         <>
-          <h1 className="text-2xl font-semibold break-words">
+          <h1 className="page-title break-words">
             {move ? "Reschedule with" : "Book"} {found.full_name}
           </h1>
           <p className="mt-2 text-muted">{describeDoctor(found)}</p>
@@ -54,7 +54,7 @@ export function BookPage() {
                   min={toDateInput(today)}
                   max={toDateInput(new Date(today.getTime() + DAYS_AHEAD * 86_400_000))}
                   onChange={(event) => setDay(event.target.value)}
-                  className="mt-1 block rounded-md border border-slate-400 bg-surface px-3 py-2 font-normal"
+                  className="mt-1 block control font-normal"
                 />
               </label>
               <div className="mt-4">
@@ -73,7 +73,7 @@ export function BookPage() {
                           {times.map((time) => (
                             <label
                               key={time}
-                              className="cursor-pointer rounded-md border border-slate-400 bg-surface px-3 py-2 has-checked:border-teal has-checked:bg-cyan-soft"
+                              className="cursor-pointer control has-checked:border-leaf has-checked:bg-mint"
                             >
                               <input
                                 type="radio"

@@ -125,6 +125,17 @@ def delete(db: Session, patient: PatientProfile, report_id: uuid.UUID) -> None:
     _delete_file(key)
 
 
+def delete_files(keys: list[str]) -> None:
+    """Stops at the first failure. Deleting a file that is already gone counts as success."""
+    try:
+        for key in keys:
+            get_storage().delete_object(Bucket=get_settings().s3_bucket, Key=key)
+    except Exception as exc:
+        log.error("file_deletion_failed", error_type=type(exc).__name__)
+        message = "Your files can't be deleted right now, so nothing was changed. Try again later."
+        raise AppError(503, "unavailable", message) from exc
+
+
 def _delete_file(key: str) -> None:
     try:
         get_storage().delete_object(Bucket=get_settings().s3_bucket, Key=key)

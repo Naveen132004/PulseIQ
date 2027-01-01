@@ -4,9 +4,14 @@
   python scripts/dev.py test     run backend tests inside the running stack
   python scripts/dev.py lint     ruff, mypy and architecture rules
   python scripts/dev.py logs     follow logs
+  python scripts/dev.py mail     show emails kept locally because no mail server is set;
+                                 with an address, send a test email to it
+  python scripts/dev.py public   start the website for real visitors, beside development;
+                                 more words go to Docker, such as: public down
   python scripts/dev.py down     stop (data is kept)
 """
 
+import re
 import secrets
 import subprocess
 import sys
@@ -47,6 +52,20 @@ def up() -> int:
     return code
 
 
+def public() -> int:
+    stack = ["-f", "docker-compose.yml", "-f", "docker-compose.public.yml"]
+    if len(sys.argv) > 2:
+        return compose(*stack, *sys.argv[2:])
+    if not re.search(r"^SMTP_HOST=\S", (ROOT / ".env").read_text(encoding="utf-8"), re.M):
+        print("Nobody could sign up yet: codes need a mail server. Run scripts\\set-email.ps1 first.")
+        return 1
+    code = compose(*stack, "up", "--build", "--detach", "--wait", "web", "worker", "beat")
+    if code == 0:
+        print("Website ready on this computer: http://localhost:8080")
+        print("To give it a public address, see 'Put it on the internet' in README.md.")
+    return code
+
+
 COMMANDS = {
     "up": up,
     "test": lambda: compose(
@@ -54,6 +73,10 @@ COMMANDS = {
     ),
     "demo": lambda: compose("exec", "-T", "api", "python", "-m", "demo.seed", *sys.argv[2:]),
     "lint": lambda: compose("exec", "-T", "api", "sh", "-c", LINT),
+    "mail": lambda: compose(
+        "exec", "-T", "api", "python", "-m", "app.integrations.mail", *sys.argv[2:]
+    ),
+    "public": public,
     "logs": lambda: compose("logs", "--follow"),
     "down": lambda: compose("down"),
 }

@@ -56,12 +56,21 @@ class Person:
 _numbers = count(1)
 
 
-def register(kind: str, **fields) -> Person:
+def register(kind: str, confirmed: bool = True, **fields) -> Person:
     person = Person(f"{kind}{next(_numbers)}@example.com", TestClient(create_app()))
     body = {"email": person.email, "password": PASSWORD, "accept_privacy": True} | fields
     response = person.call("POST", f"/auth/register/{kind}", json=body)
     assert response.status_code == 201, response.text
     person.headers["Authorization"] = f"Bearer {response.json()['access_token']}"
+    if confirmed:
+        with get_engine().begin() as db:
+            db.execute(
+                text(
+                    "UPDATE users SET signup_pending = false, email_verified_at = now() "
+                    "WHERE email = :e"
+                ),
+                {"e": person.email},
+            )
     return person
 
 
@@ -73,8 +82,9 @@ def set_role(person: Person, role: str) -> None:
 
 
 @pytest.fixture
-def new_patient() -> Callable[[], Person]:
-    return lambda: register("patient", full_name="Test Patient", date_of_birth="1999-05-04")
+def new_patient() -> Callable[..., Person]:
+    about = {"full_name": "Test Patient", "date_of_birth": "1999-05-04", "gender": "female"}
+    return lambda **change: register("patient", **about | change)
 
 
 @pytest.fixture

@@ -81,13 +81,13 @@ function Bubble({ message }: { message: Message }) {
   const mine = message.role === "user";
   const read = message.tools_used.map((tool) => toolLabels[tool] ?? tool);
   const style = mine
-    ? "bg-teal text-white"
+    ? "bg-leaf text-white"
     : message.kind === "urgent"
       ? "border-2 border-critical bg-surface"
       : "border border-line bg-surface";
   return (
     <li className={mine ? "ml-auto max-w-[85%]" : "mr-auto max-w-[85%]"}>
-      <div className={`rounded-md p-3 break-words whitespace-pre-wrap ${style}`}>
+      <div className={`rounded-xl p-3 break-words whitespace-pre-wrap ${style}`}>
         {message.content}
         {message.kind === "urgent" && (
           <div className="mt-3 flex flex-wrap gap-4">
@@ -126,7 +126,7 @@ function Chat({ state }: { state: State }) {
   return (
     <>
       {!state.configured && (
-        <p role="status" className="mb-4 rounded-md bg-cyan-soft px-4 py-3">
+        <p role="status" className="mb-4 note">
           The assistant is not set up on this server yet, so it can't answer questions. Messages
           that sound urgent still get the emergency information.
         </p>
@@ -158,7 +158,7 @@ function Chat({ state }: { state: State }) {
         <label className="min-w-0 flex-1 basis-64">
           <span className="mb-1 block font-medium">Your question</span>
           <textarea
-            className="w-full rounded-md border border-line bg-surface p-2"
+            className="w-full control"
             rows={2}
             maxLength={2000}
             value={text}
@@ -189,7 +189,7 @@ export function AssistantPage() {
   const off = useAction(() => send("DELETE", "/patient/assistant/consent"));
   return (
     <div className="max-w-3xl">
-      <h1 className="text-2xl font-semibold">Assistant</h1>
+      <h1 className="page-title">Assistant</h1>
       <p className="mt-2 mb-6 text-muted">
         Ask about your readings, alerts and habits. The assistant is an AI: it does not diagnose,
         prescribe or contact anyone. In an emergency call{" "}

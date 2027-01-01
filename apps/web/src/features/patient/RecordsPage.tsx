@@ -31,8 +31,8 @@ function ReportRow({ report }: { report: Report }) {
       <div className="min-w-0 flex-1 basis-60 break-words">
         <p className="font-medium">{report.title}</p>
         <p className="text-muted">
-          {categories.find(([value]) => value === report.category)?.[1]} ·{" "}
-          {formatDate(report.report_date)} · {report.filename}, {formatSize(report.size_bytes)}
+          {categories.find(([value]) => value === report.category)?.[1]},{" "}
+          {formatDate(report.report_date)}, {report.filename}, {formatSize(report.size_bytes)}
         </p>
         {report.description && <p className="whitespace-pre-line">{report.description}</p>}
         <ErrorMessage error={open.error} />
@@ -70,7 +70,7 @@ function ReportRow({ report }: { report: Report }) {
 }
 
 function SearchForm({ onSearch }: { onSearch: (filter: Filter) => void }) {
-  const control = "mt-1 block rounded-md border border-slate-400 bg-surface px-3 py-2";
+  const control = "mt-1 block control";
   return (
     <form
       role="search"
@@ -124,7 +124,7 @@ export function RecordsPage() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Medical records</h1>
+        <h1 className="page-title">Medical records</h1>
         {!uploading && <Button onClick={() => setUploading(true)}>Upload report</Button>}
       </div>
       <div className="space-y-5">
@@ -147,7 +147,7 @@ export function RecordsPage() {
               );
             }
             return (
-              <ul className="divide-y divide-line rounded-md border border-line bg-surface px-5">
+              <ul className="divide-y divide-line rounded-2xl bg-surface px-6">
                 {items.map((report) => (
                   <li key={report.id} className="py-4">
                     <ReportRow report={report} />

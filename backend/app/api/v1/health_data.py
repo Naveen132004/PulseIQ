@@ -37,9 +37,28 @@ def list_imports(patient: CurrentPatient, db: Db) -> list[health.ImportOut]:
     return [health.ImportOut.model_validate(row) for row in measurements.imports(db, patient.id)]
 
 
+@router.post("/health/readings", status_code=201)
+def add_reading(data: health.ReadingIn, patient: CurrentPatient, db: Db) -> health.ReadingOut:
+    """One reading entered by hand. It is marked as such wherever it is shown."""
+    limit("reading", str(patient.id), 30)
+    return health.ReadingOut.model_validate(measurements.add_reading(db, patient, data))
+
+
+@router.get("/health/readings")
+def list_readings(patient: CurrentPatient, db: Db) -> list[health.ReadingOut]:
+    """The newest 100 readings entered by hand."""
+    rows = measurements.readings_by_hand(db, patient.id)
+    return [health.ReadingOut.model_validate(row) for row in rows]
+
+
+@router.delete("/health/readings/{reading_id}", status_code=204)
+def delete_reading(reading_id: uuid.UUID, patient: CurrentPatient, db: Db) -> None:
+    measurements.delete_reading(db, patient, reading_id)
+
+
 @router.delete("/health/data", status_code=204)
 def delete_health_data(patient: CurrentPatient, db: Db) -> None:
-    """Deletes every imported reading, summary and import record."""
+    """Deletes every reading, imported or entered by hand, with summaries and import records."""
     measurements.delete_all(db, patient)
 
 

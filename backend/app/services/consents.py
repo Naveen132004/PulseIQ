@@ -26,7 +26,7 @@ from app.schemas.care import (
     PatientAccess,
     Scope,
 )
-from app.services import audit, directory
+from app.services import audit, directory, notices
 
 NOT_SHARED = AppError(403, "not_shared", "The patient has not shared this with you.")
 
@@ -92,12 +92,14 @@ def grant(db: Session, patient: PatientProfile, data: ConsentIn) -> uuid.UUID:
         .values(status="answered")
     )
     audit.record(db, "consent.granted", patient.user_id, consent.id)
+    message = "A patient shared part of their record with you."
+    notices.tell_doctor(db, data.doctor_id, "sharing", message)
     db.commit()
     return consent.id
 
 
 def revoke(db: Session, patient: PatientProfile, consent_id: uuid.UUID) -> None:
-    """Takes effect on the doctor's very next request."""
+    """Takes effect on the doctor's very next request, so the doctor is not told separately."""
     if not _end_active(db, patient.id, Consent.id == consent_id):
         raise AppError(404, "not_found", "This sharing has already ended.")
     audit.record(db, "consent.revoked", patient.user_id, consent_id)
@@ -186,6 +188,9 @@ def request_access(
             message=data.message,
         )
     )
+    doctor = db.get_one(DoctorProfile, doctor_id).full_name
+    message = f"{doctor} asks to see part of your record. You decide under Sharing."
+    notices.tell_patient(db, patient_id, "sharing", message)
     db.commit()
 
 

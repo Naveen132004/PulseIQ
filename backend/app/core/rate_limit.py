@@ -33,4 +33,5 @@ def limit(action: str, subject: str, maximum: int, seconds: int = 60) -> None:
         log.error("rate_limit_unavailable", error_type=type(exc).__name__)
         raise AppError(503, "unavailable", "Please try again in a moment.") from exc
     if count > maximum:
-        raise AppError(429, "rate_limited", "Too many attempts. Wait a minute and try again.")
+        wait = "a minute" if seconds <= 60 else f"{seconds // 60} minutes"
+        raise AppError(429, "rate_limited", f"Too many attempts. Wait {wait} and try again.")

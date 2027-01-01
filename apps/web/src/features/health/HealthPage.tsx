@@ -4,8 +4,10 @@ import { send, type Schemas } from "../../api/client";
 import { useAction, useGet } from "../../api/hooks";
 import { ConfirmButton } from "../../components/ConfirmButton";
 import { formatDate, formatDateTime, formatDay } from "../../components/format";
+import { RangeMeter } from "../../components/RangeMeter";
 import { Button, ErrorMessage, Loaded, Section } from "../../components/ui";
 import { describePosition, formatValue, metricLabels, metricNotes, type Metric } from "./metrics";
+import { ManualReadings } from "./ManualReadings";
 import { TrendChart } from "./TrendChart";
 
 type Import = Schemas["ImportOut"];
@@ -28,7 +30,7 @@ const reasons: Record<string, string> = {
 function ImportResult({ result }: { result: Import }) {
   const rejected = Object.entries(result.rejected);
   return (
-    <div role="status" className="rounded-md bg-cyan-soft px-4 py-3">
+    <div role="status" className="note">
       <p className="font-medium">{result.added.toLocaleString("en-IN")} new readings added.</p>
       <ul className="mt-1 list-inside list-disc">
         <li>Already stored, so skipped: {result.duplicates.toLocaleString("en-IN")}.</li>
@@ -74,7 +76,7 @@ function ImportForm() {
           name="file"
           required
           accept=".zip,.xml,application/zip,text/xml"
-          className="mt-1 block w-full rounded-md border border-slate-400 bg-surface px-3 py-2 font-normal"
+          className="mt-1 block w-full control font-normal"
         />
       </label>
       <p className="text-sm text-muted">
@@ -126,7 +128,9 @@ function Trend({ line }: { line: Overview }) {
                 ` ${line.missing_days} days between ${formatDate(line.first_day)} and ${formatDate(line.last_day)} have no data.`}
             </p>
             <details className="mt-3">
-              <summary className="cursor-pointer text-teal underline">Show as a table</summary>
+              <summary className="cursor-pointer text-leaf underline underline-offset-4 hover:text-leaf-dark">
+                Show as a table
+              </summary>
               <div className="mt-2 max-h-80 overflow-auto">
                 <table className="w-full text-left">
                   <thead>
@@ -161,22 +165,28 @@ function Readings({ lines }: { lines: Overview[] }) {
   if (!line) return null;
   return (
     <>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {lines.map((item) => (
           <li key={item.metric}>
             <button
               type="button"
               aria-pressed={item.metric === line.metric}
               onClick={() => setChosen(item.metric)}
-              className="w-full rounded-md border border-line bg-surface p-4 text-left aria-pressed:border-teal aria-pressed:ring-1 aria-pressed:ring-teal"
+              className="h-full w-full rounded-2xl border-2 border-transparent bg-surface p-4 text-left transition-colors hover:border-line aria-pressed:border-leaf"
             >
-              <span className="block text-sm text-muted">{metricLabels[item.metric]}</span>
-              <span className="block text-xl font-semibold">
+              <span className="block text-muted">{metricLabels[item.metric]}</span>
+              <span className="mb-3 block text-2xl font-bold tabular-nums">
                 {formatValue(item.metric, item.latest.value, item.unit)}
               </span>
-              <span className="block text-sm text-muted">
-                {formatDate(item.latest.day)} · {describePosition(item.latest)}
-              </span>
+              {item.latest.position && item.latest.baseline && (
+                <RangeMeter
+                  value={item.latest.value}
+                  low={item.latest.baseline.low}
+                  high={item.latest.baseline.high}
+                />
+              )}
+              <span className="mt-2 block font-medium">{describePosition(item.latest)}</span>
+              <span className="block text-sm text-muted">{formatDate(item.latest.day)}</span>
             </button>
           </li>
         ))}
@@ -192,17 +202,18 @@ export function HealthPage() {
   const remove = useAction(() => send("DELETE", "/patient/health/data"));
   return (
     <>
-      <h1 className="text-2xl font-semibold">Health data</h1>
+      <h1 className="page-title">Health data</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
-        Readings from your watch and phone, one value per day, beside your own usual range. PulseIQ
-        is for awareness and does not diagnose.
+        Readings from your watch and phone or entered by hand, one value per day, beside your own
+        usual range. PulseIQ is for awareness and does not diagnose.
       </p>
       <div className="space-y-5">
         <Loaded query={overview}>
           {(lines) =>
             lines.length === 0 ? (
-              <p className="rounded-md bg-cyan-soft px-4 py-3">
-                No readings yet. Import an Apple Health export below to see your trends.
+              <p className="note">
+                No readings yet. Import an Apple Health export below, or enter a reading by hand, to
+                see your trends.
               </p>
             ) : (
               <Readings lines={lines} />
@@ -212,35 +223,36 @@ export function HealthPage() {
         <Section title="Import from Apple Health">
           <ImportForm />
         </Section>
+        <ManualReadings />
         <Section title="Imports">
           <Loaded query={imports}>
             {(items) =>
               items.length === 0 ? (
                 <p className="text-muted">Nothing imported yet.</p>
               ) : (
-                <>
-                  <ul className="space-y-1">
-                    {items.map((item) => (
-                      <li key={item.id} className="break-words">
-                        {formatDateTime(item.created_at)}: {item.added.toLocaleString("en-IN")}{" "}
-                        added, {item.duplicates.toLocaleString("en-IN")} already stored
-                        {item.first_at &&
-                          item.last_at &&
-                          ` · covers ${formatDay(item.first_at)} to ${formatDay(item.last_at)}`}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4">
-                    <ConfirmButton
-                      label="Delete all imported data"
-                      question="Delete every imported reading? This can't be undone."
-                      onConfirm={() => remove.mutateAsync()}
-                    />
-                  </div>
-                </>
+                <ul className="space-y-1">
+                  {items.map((item) => (
+                    <li key={item.id} className="break-words">
+                      {formatDateTime(item.created_at)}: {item.added.toLocaleString("en-IN")} added,{" "}
+                      {item.duplicates.toLocaleString("en-IN")} already stored
+                      {item.first_at &&
+                        item.last_at &&
+                        `, covers ${formatDay(item.first_at)} to ${formatDay(item.last_at)}`}
+                    </li>
+                  ))}
+                </ul>
               )
             }
           </Loaded>
+          {overview.data?.length || imports.data?.length ? (
+            <div className="mt-4">
+              <ConfirmButton
+                label="Delete all health data"
+                question="Delete every reading, imported or entered by hand? This can't be undone."
+                onConfirm={() => remove.mutateAsync()}
+              />
+            </div>
+          ) : null}
         </Section>
       </div>
     </>

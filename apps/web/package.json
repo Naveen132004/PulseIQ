@@ -11,7 +11,9 @@
     "api:types": "openapi-typescript http://localhost:8000/openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.2",
     "@tanstack/react-query": "^5.108.9",
+    "lucide-react": "^1.98.0",
     "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

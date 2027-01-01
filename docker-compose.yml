@@ -23,6 +23,12 @@ x-backend: &backend
     ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    # Optional. Without a mail server, read emails with: python scripts/dev.py mail
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USERNAME: ${SMTP_USERNAME:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    MAIL_FROM: ${MAIL_FROM:-PulseIQ <no-reply@pulseiq.example>}
     GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
   volumes: ["./backend:/srv"]
 

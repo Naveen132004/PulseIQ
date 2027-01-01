@@ -14,7 +14,7 @@ const COUNTDOWN_SECONDS = 5;
 const REFRESH_MS = 10_000;
 const LOCATION_WAIT_MS = 4000;
 const callClass =
-  "inline-block rounded-md bg-critical px-5 py-3 text-lg font-semibold text-white hover:opacity-90";
+  "inline-flex min-h-14 items-center rounded-xl bg-critical px-8 py-3 text-xl font-bold text-white hover:opacity-90";
 const statusText = { active: "Active", cancelled: "Cancelled", resolved: "Ended safely" };
 
 const dialable = (phone: string) => phone.replace(/[^+\d]/g, "");
@@ -62,7 +62,7 @@ function Active({ event }: { event: Sos }) {
   const text = `I need help. Open this to see my SOS${event.has_location ? " and location" : ""}: ${link}`;
   return (
     <div className="space-y-5">
-      <div role="alert" className="rounded-md border-2 border-critical bg-surface p-5">
+      <div role="alert" className="rounded-xl border-2 border-critical bg-surface p-5">
         <h2 className="text-xl font-semibold text-critical">SOS is active</h2>
         <p className="mt-1">
           Started {formatDateTime(event.started_at)}.{" "}
@@ -120,7 +120,7 @@ function Active({ event }: { event: Sos }) {
           attached. They see no health information. The link stops working 24 hours after the SOS
           ends.
         </p>
-        <p className="mb-3 rounded-md bg-canvas p-3 break-all">{link}</p>
+        <p className="mb-3 rounded-xl bg-canvas p-3 break-all">{link}</p>
         <div className="flex flex-wrap gap-2">
           {"share" in navigator && (
             <Button onClick={() => void navigator.share({ text }).catch(() => undefined)}>
@@ -175,7 +175,7 @@ function Start() {
 
   if (left !== null && left > 0) {
     return (
-      <div role="alert" className="rounded-md border-2 border-critical bg-surface p-5">
+      <div role="alert" className="rounded-xl border-2 border-critical bg-surface p-5">
         <p className="text-xl font-semibold">Starting SOS in {left}…</p>
         <Button variant="secondary" className="mt-3" onClick={() => setLeft(null)}>
           Cancel
@@ -184,7 +184,7 @@ function Start() {
     );
   }
   return (
-    <div className="space-y-4">
+    <div className="card space-y-5">
       <button
         type="button"
         disabled={start.isPending}
@@ -228,7 +228,7 @@ export function SosPage() {
   const events = useGet<Sos[]>("/patient/sos", true, REFRESH_MS);
   return (
     <>
-      <h1 className="mb-2 text-2xl font-semibold">SOS</h1>
+      <h1 className="mb-2 page-title">SOS</h1>
       <p className="mb-6">
         In an emergency in India, call{" "}
         <a href="tel:112" className="font-semibold text-critical underline">
@@ -248,9 +248,9 @@ export function SosPage() {
                   <ul className="space-y-1">
                     {past.map((event) => (
                       <li key={event.id}>
-                        {formatDateTime(event.started_at)} · {statusText[event.status]}
+                        {formatDateTime(event.started_at)}, {statusText[event.status]}
                         {event.acknowledged_by.length > 0 &&
-                          ` · answered by ${event.acknowledged_by.map((h) => h.name).join(", ")}`}
+                          `, answered by ${event.acknowledged_by.map((h) => h.name).join(", ")}`}
                       </li>
                     ))}
                   </ul>
@@ -278,9 +278,9 @@ export function HelperPage() {
         {(sos) => (
           <div className="space-y-5">
             <div
-              className={`rounded-md border-2 bg-surface p-5 ${sos.status === "active" ? "border-critical" : "border-line"}`}
+              className={`rounded-xl border-2 bg-surface p-5 ${sos.status === "active" ? "border-critical" : "border-line"}`}
             >
-              <h1 className="text-2xl font-semibold break-words">
+              <h1 className="page-title break-words">
                 {sos.status === "active"
                   ? `${sos.patient_name} needs help`
                   : `${sos.patient_name}'s SOS has ended`}
@@ -295,7 +295,7 @@ export function HelperPage() {
                   href={`https://www.google.com/maps?q=${sos.latitude},${sos.longitude}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-block font-medium text-teal underline"
+                  className="mt-3 inline-block font-medium text-leaf underline underline-offset-4 hover:text-leaf-dark"
                 >
                   Open their location in Google Maps
                 </a>

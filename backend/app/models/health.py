@@ -4,7 +4,17 @@ import uuid
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import Date, DateTime, Float, ForeignKey, Index, Integer, String, UniqueConstraint
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -45,7 +55,8 @@ class Measurement(UUIDPrimaryKey, Base):
     # The calendar day where the reading was taken, from the reading's own UTC offset.
     local_day: Mapped[date] = mapped_column(Date)
     value: Mapped[float] = mapped_column(Float)
-    # "watch", "phone" or "other". The device's name is not kept: it usually holds a person's name.
+    # "watch", "phone", "other", or "manual" for one entered by hand.
+    # The device's name is not kept: it usually holds a person's name.
     source: Mapped[str] = mapped_column(String(10))
     detail: Mapped[str | None] = mapped_column(String(20))  # sleep stage
 
@@ -65,6 +76,7 @@ class DailySummary(Base):
     high: Mapped[float] = mapped_column(Float)
     samples: Mapped[int] = mapped_column(Integer)
     quality: Mapped[str] = mapped_column(String(10))  # "ok" or "partial"
+    by_hand: Mapped[bool] = mapped_column(Boolean, server_default="false")
 
 
 class LifestyleLog(PatientOwned, Base):

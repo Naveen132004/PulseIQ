@@ -1,7 +1,28 @@
-import { Link, type RouteObject } from "react-router";
+import {
+  BadgeCheck,
+  Bell,
+  Building2,
+  CalendarDays,
+  CalendarHeart,
+  CircleUserRound,
+  ClipboardList,
+  FileText,
+  GlassWater,
+  HeartPulse,
+  House,
+  MessageCircleQuestion,
+  Settings,
+  Siren,
+  Stethoscope,
+  TriangleAlert,
+  UserRoundCheck,
+  type LucideIcon,
+} from "lucide-react";
+import { Link, Navigate, type RouteObject } from "react-router";
 
 import { AdminPage } from "../features/admin/AdminPage";
 import { LoginPage, RegisterPage } from "../features/auth/AuthPages";
+import { ForgotPasswordPage } from "../features/auth/CodePages";
 import { PrivacyPage } from "../features/auth/PrivacyPage";
 import { RequireRole } from "../features/auth/session";
 import { SettingsPage } from "../features/auth/SettingsPage";
@@ -20,18 +41,28 @@ import { AlertsPage } from "../features/safety/AlertsPage";
 import { HelperPage, SosPage } from "../features/safety/SosPage";
 import { HomePage } from "../features/home/HomePage";
 import { HospitalPage } from "../features/hospital/HospitalPage";
+import { NotificationsPage } from "../features/notices/NotificationsPage";
 import { OverviewPage } from "../features/patient/OverviewPage";
 import { ProfilePage } from "../features/patient/ProfilePage";
 import { RecordsPage } from "../features/patient/RecordsPage";
 import { StatusPage } from "../features/status/StatusPage";
+import { linkClass } from "../components/styles";
 import { AreaLayout, PublicLayout } from "./Layouts";
+
+type Page = [
+  path: string,
+  label: string,
+  element: RouteObject["element"],
+  Icon: LucideIcon,
+  group?: string,
+];
 
 function MessagePage({ title, text }: { title: string; text: string }) {
   return (
     <>
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="page-title">{title}</h1>
       <p className="mt-2 text-muted">{text}</p>
-      <Link to="/" className="mt-4 inline-block text-teal underline">
+      <Link to="/" className={`mt-4 inline-block ${linkClass}`}>
         Go to the home page
       </Link>
     </>
@@ -45,18 +76,22 @@ const errorElement = (
 );
 
 /** One kind of account: its pages in the menu, plus pages reached from them. */
-function area(
-  path: string,
-  role: string,
-  menu: [path: string, label: string, page: RouteObject["element"]][],
-  inner: RouteObject[] = [],
-): RouteObject {
-  const settings = [...menu, ["settings", "Settings", <SettingsPage />] as (typeof menu)[number]];
+function area(path: string, role: string, menu: Page[], inner: RouteObject[] = []): RouteObject {
+  const everyone: Page[] = [
+    ["notifications", "Notifications", <NotificationsPage />, Bell, "Account"],
+    ["settings", "Settings", <SettingsPage />, Settings, "Account"],
+  ];
+  const settings = [...menu, ...everyone];
   return {
     path,
     element: (
       <AreaLayout
-        pages={settings.map(([p, label]) => [`${path}/${p}`.replace(/\/$/, ""), label])}
+        pages={settings.map(([p, label, , Icon, group]) => ({
+          to: `${path}/${p}`.replace(/\/$/, ""),
+          label,
+          Icon,
+          group,
+        }))}
       />
     ),
     errorElement,
@@ -79,18 +114,18 @@ export const routes: RouteObject[] = [
     "/app",
     "patient",
     [
-      ["", "Overview", <OverviewPage />],
-      ["profile", "Health profile", <ProfilePage />],
-      ["alerts", "Alerts", <AlertsPage />],
-      ["assistant", "Assistant", <AssistantPage />],
-      ["health", "Health data", <HealthPage />],
-      ["lifestyle", "Lifestyle", <LifestylePage />],
-      ["cycle", "Cycle log", <CyclePage />],
-      ["records", "Records", <RecordsPage />],
-      ["doctors", "Doctors", <FindDoctorsPage />],
-      ["appointments", "Appointments", <AppointmentsPage />],
-      ["sharing", "Sharing", <SharingPage />],
-      ["sos", "SOS", <SosPage />],
+      ["", "Overview", <OverviewPage />, House],
+      ["health", "Health data", <HealthPage />, HeartPulse, "My health"],
+      ["alerts", "Alerts", <AlertsPage />, TriangleAlert, "My health"],
+      ["lifestyle", "Lifestyle", <LifestylePage />, GlassWater, "My health"],
+      ["cycle", "Cycle log", <CyclePage />, CalendarHeart, "My health"],
+      ["profile", "Health profile", <ProfilePage />, ClipboardList, "My health"],
+      ["records", "Records", <RecordsPage />, FileText, "My health"],
+      ["doctors", "Doctors", <FindDoctorsPage />, Stethoscope, "Care"],
+      ["appointments", "Appointments", <AppointmentsPage />, CalendarDays, "Care"],
+      ["sharing", "Sharing", <SharingPage />, UserRoundCheck, "Care"],
+      ["assistant", "Assistant", <AssistantPage />, MessageCircleQuestion, "Help"],
+      ["sos", "SOS", <SosPage />, Siren, "Help"],
     ],
     [{ path: "doctors/:doctorId", element: <BookPage /> }],
   ),
@@ -98,13 +133,13 @@ export const routes: RouteObject[] = [
     "/doctor",
     "doctor",
     [
-      ["", "Appointments", <DoctorHome />],
-      ["profile", "Profile", <DoctorProfilePage />],
+      ["", "Appointments", <DoctorHome />, CalendarDays],
+      ["profile", "Profile", <DoctorProfilePage />, CircleUserRound],
     ],
     [{ path: "patients/:patientId", element: <PatientViewPage /> }],
   ),
-  area("/hospital", "hospital_admin", [["", "Hospital", <HospitalPage />]]),
-  area("/admin", "platform_admin", [["", "Reviews", <AdminPage />]]),
+  area("/hospital", "hospital_admin", [["", "Hospital", <HospitalPage />, Building2]]),
+  area("/admin", "platform_admin", [["", "Reviews", <AdminPage />, BadgeCheck]]),
   {
     element: <PublicLayout />,
     errorElement,
@@ -115,6 +150,18 @@ export const routes: RouteObject[] = [
       { path: "register", element: <RegisterPage /> },
       { path: "register/doctor", element: <RegisterPage kind="doctor" /> },
       { path: "register/hospital", element: <RegisterPage kind="hospital" /> },
+      { path: "forgot-password", element: <ForgotPasswordPage /> },
+      // Where emailed links led before codes replaced them.
+      { path: "reset-password", element: <Navigate to="/forgot-password" replace /> },
+      {
+        path: "account-deleted",
+        element: (
+          <MessagePage
+            title="Your account was deleted"
+            text="What it held was deleted from PulseIQ. Thank you for trying it."
+          />
+        ),
+      },
       { path: "privacy", element: <PrivacyPage /> },
       { path: "status", element: <StatusPage /> },
       {

@@ -17,6 +17,8 @@ PUBLIC = {
     ("POST", f"{PREFIX}/auth/register/hospital"),
     ("POST", f"{PREFIX}/auth/login"),
     ("POST", f"{PREFIX}/auth/refresh"),
+    ("POST", f"{PREFIX}/auth/password/forgot"),
+    ("POST", f"{PREFIX}/auth/password/reset"),
     ("GET", f"{PREFIX}/directory/specializations"),
     ("GET", f"{PREFIX}/public/sos/{{token}}"),
     ("POST", f"{PREFIX}/public/sos/{{token}}/acknowledge"),

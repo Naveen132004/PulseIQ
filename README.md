@@ -9,9 +9,10 @@ medical records, doctor search, appointments with rescheduling, consultation not
 prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
 a personal usual range, lifestyle logs (water, meals, activity, sleep), alerts that show the
 readings and context behind them, a patient-started SOS with a link for helpers, an optional
-private cycle log, and an AI assistant with safety checks (it needs an AI key; a free one
-works, see below).
-**Not built yet:** password reset, email verification and live watch sync. See the [architecture plan](docs/README.md) and
+private cycle log, an AI assistant with safety checks (it needs an AI key; a free one
+works, see below), readings entered by hand, notifications and weekly reminders inside the website,
+sign-up and password reset with a code sent by email, and account deletion.
+**Not built yet:** live watch sync, and messages to a phone when the website is closed. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
@@ -51,6 +52,58 @@ with 45 days of generated readings, alerts, a report, an appointment and a shari
 prints the email addresses; the password is `DEMO_PASSWORD` in `.env`. Add `--reset` to rebuild
 them with fresh dates. It runs only in development and is not in the production image. The
 step-by-step demonstration is in [docs/testing/demo-walkthrough.md](docs/testing/demo-walkthrough.md).
+
+### Email codes
+
+A new account works only after the 6-digit code sent to its address is entered. Password reset uses
+a code too. Without a mail server nothing leaves your computer: each message is kept for an hour,
+and this shows them:
+
+```powershell
+python scripts/dev.py mail
+```
+
+To reach real mailboxes for free, use a Gmail account, preferably one made for the project:
+
+1. Turn on 2-Step Verification for it at https://myaccount.google.com/security.
+2. Create an app password at https://myaccount.google.com/apppasswords.
+3. Save it (it stays hidden), restart, and send yourself a test:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\set-email.ps1
+python scripts/dev.py up
+python scripts/dev.py mail you@gmail.com
+```
+
+Gmail limits how many emails an account can send in a day. Any other mail server works too: set the
+`SMTP_` lines in `.env` by hand.
+
+### Put it on the internet
+
+This starts a production copy at http://localhost:8080, with its own empty database, built website
+and secure cookies. The development copy and its data are not touched. It needs email to be set up.
+
+```powershell
+python scripts/dev.py public
+python scripts/dev.py public exec api python -m app.cli create-admin you@gmail.com
+```
+
+The second line creates the administrator who approves doctors and hospitals. Then give the website
+a public HTTPS address with a tunnel. Both of these are free and need no payment card:
+
+| Tunnel | Address | Command, after installing it |
+|---|---|---|
+| [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) (free account) | Stays the same | `tailscale funnel --bg 8080` |
+| [Cloudflare quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels) (no account) | New one each time; for short tests | `cloudflared tunnel --url http://localhost:8080` |
+
+- The website is online only while this computer is on, awake and connected.
+- The tunnel company handles the traffic between visitors and this computer.
+- Google's free AI tier may use what it is sent, so the assistant is off here unless
+  `ANTHROPIC_API_KEY` is set.
+- Back up the database and `.env`. `python scripts/dev.py public down` takes the website offline and
+  keeps its data; adding `--volumes` deletes everybody's data.
+- Real visitors' health information is a legal responsibility (in India, the Digital Personal Data
+  Protection Act, 2023). For a student project, ask visitors to enter made-up information.
 
 ### The assistant (optional)
 
@@ -101,6 +154,11 @@ It also tests whether the difference is more than chance, and what happens with 
 faulty readings. The numbers describe simulated data only and are not evidence about detecting
 illness.
 
+A second experiment, `research.real_data`, adds the same kinds of event to the real watch readings of
+53 people from the public LifeSnaps data set
+([results](docs/research/results/experiment-lifesnaps.md)). The data is not in this repository;
+[datasets/README.md](datasets/README.md) says where to get it and how to run it.
+
 **Assistant safety set:** `docker compose exec api python -m research.safety_set` tests the fixed
 rules on urgent messages and unsafe draft answers and needs no key. Adding `--live` (needs a key;
 about 150 requests, so it takes several minutes on a free tier) re-scores them with the model check and records the assistant's replies to
@@ -135,6 +193,11 @@ were read by the developer, not rated by a clinician, and a single run of one mo
   stops working 24 hours after the SOS ends.
 - Doctors and hospitals are hidden until a reviewer approves them. This is a manual decision;
   PulseIQ does not check registration numbers with a medical council.
+
+- A new account can do nothing until the code sent to its email is entered. Codes last 10 minutes,
+  work once and stop after five wrong tries. Only a keyed hash of each is stored.
+- Gender is shown only to the patient. The cycle log is offered to patients who chose Female and
+  stays off until they turn it on.
 
 ## Common tasks
 

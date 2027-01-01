@@ -14,7 +14,7 @@ is shared and the repository is public.
    ```
 
 2. `demo --reset` deletes the sample accounts and builds them again, so the dates are fresh:
-   readings end yesterday and the appointment is tomorrow. Run it on the day of the demo.
+   imported readings end yesterday and the appointment is tomorrow. Run it on the day of the demo.
 3. The four accounts all use the password stored as `DEMO_PASSWORD` in `.env` (random, created
    on your machine, never committed). Copy it somewhere you can paste from.
 
@@ -41,7 +41,7 @@ through the same API the website uses, so loading it is also a test that the wor
 
 | Step | Where | Show | Say |
 |---|---|---|---|
-| 1 | Log in as the patient, Overview | Unread alerts, allergies, symptoms, contacts, reports | One place for a person's own health information |
+| 1 | Choose Patient and log in, Overview | Unread alerts, allergies, symptoms, contacts, reports | One place for a person's own health information |
 | 2 | Health data | Daily values beside "your usual range"; switch a metric; "Show as a table" | The range comes from this person's previous 28 days, not a textbook normal. Data arrives by Apple Health export, not a live watch connection |
 | 3 | Alerts, open "Why am I seeing this?" on the first one | The readings, the range, how the level was decided | Fixed rules decided this, no AI model. It is not a diagnosis and it contacts nobody |
 | 4 | Alerts, press "I know why" on one | Feedback is stored | Feedback is recorded for evaluation; it does not change the rules yet |
@@ -53,19 +53,25 @@ through the same API the website uses, so loading it is also a test that the wor
 | 10 | Log in as the patient again, Sharing | "Who opened your record" now lists the doctor | Every time a doctor opens a section it is logged and the patient can see it |
 | 11 | Log in as the hospital | Doctors, departments, appointments | Scheduling details only: no patient names, reasons or records |
 | 12 | Log in as the administrator | Review queues | Approvals are a person's decision; nothing is checked with a medical council |
+| 13 | Any time, as the patient: Notifications | Messages from the steps above, unread count in the menu, the sample reminder | Messages stay inside the website and hold no health values |
+| 14 | Optional: log out, "Forgot your password?", then `python scripts/dev.py mail` | The 6-digit code | The answer is the same for an address without an account. The code works once, for 10 minutes |
+
+Don't press "Delete for ever" in Settings on a sample account during a demo unless you mean to: it
+really deletes it. `demo --reset` brings the sample accounts back.
 
 ## Questions to expect
 
 - **Is it accurate at detecting illness?** That was not measured and is not claimed. The
-  experiments measure detection of deviations injected into simulated data:
-  [experiment-synthetic.md](../research/results/experiment-synthetic.md).
+  experiments measure detection of deviations injected into simulated data
+  ([experiment-synthetic.md](../research/results/experiment-synthetic.md)) and into the real
+  watch readings of 53 people ([experiment-lifesnaps.md](../research/results/experiment-lifesnaps.md)).
 - **Does it work with a watch live?** No. It reads an Apple Health export file. Live sync is
   future work.
 - **Is the assistant safe?** It cannot diagnose, prescribe or start an SOS, by design and by
   tests. Measured results, including what the checks missed:
   [week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
-- **What is not built?** Password reset, email verification, notifications, live sync, the
-  Android app build, nutrition analysis beyond a simple log. See the roadmap.
+- **What is not built?** Live sync, messages to a phone when the website is closed, the Android app
+  build, nutrition analysis beyond a simple log. See the roadmap.
 
 ## After the demo
 

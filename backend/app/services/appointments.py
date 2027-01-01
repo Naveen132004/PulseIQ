@@ -16,7 +16,7 @@ from app.schemas.care import (
     DoctorAppointment,
     PatientAppointment,
 )
-from app.services import directory
+from app.services import directory, notices
 
 NOT_FOUND = AppError(404, "not_found", "This appointment doesn't exist.")
 SLOT_TAKEN = AppError(409, "slot_unavailable", "This time is no longer free. Choose another.")
@@ -30,6 +30,13 @@ TRANSITIONS: dict[tuple[str, str], tuple[tuple[str, ...], str]] = {
     ("doctor", "reject"): (("requested",), "rejected"),
     ("doctor", "cancel"): (("accepted",), "cancelled"),
     ("doctor", "complete"): (("accepted",), "completed"),
+}
+
+TOLD = {
+    "accept": "accepted",
+    "reject": "can't take",
+    "cancel": "cancelled",
+    "complete": "completed",
 }
 
 
@@ -50,7 +57,9 @@ def book(db: Session, patient: PatientProfile, data: AppointmentIn) -> Appointme
         reason=data.reason,
     )
     db.add(appointment)
+    message = f"A patient asked for an appointment on {notices.when(data.starts_at)}."
     try:
+        notices.tell_doctor(db, data.doctor_id, "appointment", message)
         db.commit()
     except IntegrityError as exc:  # someone else booked it a moment ago
         db.rollback()
@@ -138,6 +147,14 @@ def transition(
     if action == "complete" and appointment.starts_at > datetime.now(UTC):
         raise AppError(409, "too_early", "An appointment can't be completed before it starts.")
     appointment.status = new_status
+    at = notices.when(appointment.starts_at)
+    if patient_id:
+        message = f"A patient cancelled their appointment on {at}."
+        notices.tell_doctor(db, appointment.doctor_id, "appointment", message)
+    else:
+        doctor = db.get_one(DoctorProfile, appointment.doctor_id).full_name
+        message = f"{doctor} {TOLD[action]} your appointment on {at}."
+        notices.tell_patient(db, appointment.patient_id, "appointment", message)
     db.commit()
 
 
@@ -151,9 +168,14 @@ def reschedule(
     day = starts_at.astimezone(directory.IST).date()
     if starts_at not in directory.free_slots(db, appointment.doctor_id, day):
         raise SLOT_TAKEN
+    message = (
+        f"A patient asked to move their appointment on {notices.when(appointment.starts_at)} "
+        f"to {notices.when(starts_at)}."
+    )
     appointment.starts_at = starts_at
     appointment.status = "requested"
     try:
+        notices.tell_doctor(db, appointment.doctor_id, "appointment", message)
         db.commit()
     except IntegrityError as exc:
         db.rollback()
@@ -185,6 +207,12 @@ def write_consultation(
         db.add(found)
     for name, value in data.model_dump().items():
         setattr(found, name, value)
+    doctor = db.get_one(DoctorProfile, doctor_id).full_name
+    message = f"{doctor} wrote notes for your visit on {notices.when(appointment.starts_at)}."
+    # Later corrections to the notes are not announced again.
+    notices.tell_patient(
+        db, appointment.patient_id, "appointment", message, f"notes:{appointment_id}"
+    )
     db.commit()
     db.refresh(found)
     return found
