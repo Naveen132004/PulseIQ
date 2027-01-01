@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     redis_host: str = "localhost"
     redis_port: int = 6379
     redis_password: SecretStr
+    redis_db: int = 0
 
     jwt_secret: SecretStr = Field(min_length=32)
     field_encryption_secret: SecretStr = Field(min_length=32)
@@ -50,12 +51,19 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     mail_from: str = "PulseIQ <no-reply@pulseiq.example>"
 
+    # Optional: an Overpass server for hospitals outside PulseIQ. Off when empty.
+    places_url: str | None = None
+    # Optional: a Nominatim server that turns a town's name into a position. Off when empty.
+    geocode_url: str | None = None
+
     @field_validator(
         "anthropic_api_key",
         "gemini_api_key",
         "smtp_host",
         "smtp_username",
         "smtp_password",
+        "places_url",
+        "geocode_url",
         mode="before",
     )
     @classmethod
@@ -76,7 +84,7 @@ class Settings(BaseSettings):
     @property
     def redis_url(self) -> str:
         password = self.redis_password.get_secret_value()
-        return f"redis://:{password}@{self.redis_host}:{self.redis_port}/0"
+        return f"redis://:{password}@{self.redis_host}:{self.redis_port}/{self.redis_db}"
 
 
 @lru_cache

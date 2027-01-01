@@ -1,4 +1,4 @@
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Info } from "lucide-react";
 import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 import { ApiError, messageFor } from "../api/client";
@@ -121,25 +121,33 @@ interface QueryLike<T> {
   refetch: () => unknown;
 }
 
+const widths = ["w-1/3", "w-5/6", "w-2/3", "w-3/4", "w-1/2"];
+
+/** Grey lines in the place of what is coming. */
+export function Skeleton({ lines = 3, className = "" }: { lines?: number; className?: string }) {
+  return (
+    <div role="status" className={`skeleton space-y-3 py-1 ${className}`}>
+      <p className="sr-only">Loading…</p>
+      {Array.from({ length: lines }, (_, i) => (
+        <span key={i} aria-hidden="true" className={widths[i % widths.length]} />
+      ))}
+    </div>
+  );
+}
+
 /** Shows loading and failure, and the content only when data has arrived. */
 export function Loaded<T>({
   query,
-  dark = false,
+  lines,
   children,
 }: {
   query: QueryLike<T>;
-  /** On the dark panel. */
-  dark?: boolean;
+  /** How many grey lines stand in while loading: about as many as will come. */
+  lines?: number;
   children: (data: T) => ReactNode;
 }) {
   if (query.data !== undefined) return children(query.data);
-  if (!query.error) {
-    return (
-      <p role="status" className={dark ? "text-white/85" : "text-muted"}>
-        Loading…
-      </p>
-    );
-  }
+  if (!query.error) return <Skeleton lines={lines} />;
   return (
     <div className="space-y-3">
       <ErrorMessage error={query.error} />
@@ -167,5 +175,29 @@ export function Section({
       </div>
       {children}
     </section>
+  );
+}
+
+/** A short explanation that opens on a tap, a click or keyboard focus. */
+export function Tip({ about, children }: { about: string; children: string }) {
+  const id = useId();
+  return (
+    <span className="group relative inline-flex align-middle">
+      <button
+        type="button"
+        aria-label={`About ${about}`}
+        aria-describedby={id}
+        className="grid size-6 place-items-center rounded-full text-muted hover:text-ink"
+      >
+        <Info size={16} aria-hidden />
+      </button>
+      <span
+        id={id}
+        role="tooltip"
+        className="absolute top-full right-0 z-10 mt-1 hidden w-64 rounded-lg bg-ink px-3 py-2 text-left text-sm font-normal text-white group-focus-within:block group-hover:block max-sm:fixed max-sm:inset-x-4 max-sm:top-auto max-sm:bottom-4 max-sm:w-auto"
+      >
+        {children}
+      </span>
+    </span>
   );
 }

@@ -2,9 +2,10 @@ import uuid
 
 from fastapi import APIRouter
 
+from app.core.rate_limit import limit
 from app.policy.access import AnyCaller, ApprovedHospital, CurrentHospital, Db
 from app.schemas import care
-from app.services import doctors, hospitals
+from app.services import claims, doctors, hospitals
 
 router = APIRouter(prefix="/hospital", tags=["hospital"])
 
@@ -75,3 +76,22 @@ def list_appointments(hospital: ApprovedHospital, db: Db) -> list[care.HospitalA
 @router.get("/summary")
 def summary(hospital: ApprovedHospital, db: Db) -> care.HospitalSummary:
     return hospitals.summary(db, hospital.id)
+
+
+@router.get("/claim")
+def my_claim(hospital: CurrentHospital, db: Db) -> care.ClaimOut | None:
+    """The public map listing this account says is its own, if any."""
+    claim = claims.mine(db, hospital.admin_user_id)
+    return care.ClaimOut.model_validate(claim) if claim else None
+
+
+@router.post("/claim", status_code=201)
+def claim_listing(data: care.ClaimIn, hospital: CurrentHospital, db: Db) -> care.ClaimOut:
+    """Asks a reviewer to link a public map listing to this account."""
+    limit("claim", str(hospital.id), 10, 3600)
+    return care.ClaimOut.model_validate(claims.make(db, hospital.admin_user_id, data))
+
+
+@router.delete("/claim", status_code=204)
+def withdraw_claim(hospital: CurrentHospital, db: Db) -> None:
+    claims.withdraw(db, hospital.admin_user_id)

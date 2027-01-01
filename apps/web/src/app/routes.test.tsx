@@ -1,27 +1,10 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { QueryClient } from "@tanstack/react-query";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
-import { setAccessToken } from "../api/session";
-import { connectSession } from "../features/auth/session";
-import { routes } from "./routes";
+import { loggedIn, loggedOut, open, problem, serve, tidy, user } from "./testing";
 
-function open(path: string, client = new QueryClient()) {
-  connectSession(client);
-  render(
-    <QueryClientProvider client={client}>
-      <RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />
-    </QueryClientProvider>,
-  );
-}
-
-afterEach(() => {
-  cleanup();
-  setAccessToken(null);
-  vi.unstubAllGlobals();
-  vi.useRealTimers();
-});
+afterEach(tidy);
 
 test("every page offers the 112 call link", async () => {
   open("/");
@@ -48,35 +31,6 @@ test("status explains what to do when the server is off", async () => {
   open("/status");
   expect(await screen.findByRole("alert")).toHaveTextContent("can't be reached");
 });
-
-const user = {
-  id: "1",
-  email: "a@example.com",
-  role: "patient",
-  is_sample: false,
-  email_verified: true,
-  signup_pending: false,
-};
-
-/** A small fake server: "METHOD /path" to a response. */
-function serve(handlers: Record<string, () => Response>) {
-  const calls: string[] = [];
-  vi.stubGlobal("fetch", (request: Request) => {
-    const key = `${request.method} ${new URL(request.url).pathname.replace("/api/v1", "")}`;
-    calls.push(key);
-    return Promise.resolve(handlers[key]?.() ?? Response.json({}, { status: 404 }));
-  });
-  return calls;
-}
-
-const problem = (status: number, message: string, details: object[] = []) =>
-  Response.json({ error: { code: "x", message, details } }, { status });
-
-const loggedOut = { "POST /auth/refresh": () => problem(401, "ended") };
-const loggedIn = {
-  "POST /auth/refresh": () => Response.json({ access_token: "t" }),
-  "GET /me": () => Response.json(user),
-};
 
 test("private pages send a logged-out visitor to the login page", async () => {
   serve(loggedOut);
@@ -183,7 +137,7 @@ test("each kind of account is kept in its own area", async () => {
   });
   open("/app/records");
   expect(await screen.findByText(/waiting for review/)).toBeVisible();
-  expect(screen.queryByRole("heading", { name: "Medical records" })).toBeNull();
+  expect(screen.queryByRole("heading", { name: "Medical Records" })).toBeNull();
 });
 
 test("a doctor sees only shared sections and can ask for the rest", async () => {
@@ -277,10 +231,13 @@ const point = (day: string, value: number, position: string | null) => ({
   position,
 });
 
+const nothingLive = { now: "2026-11-12T12:00:00Z", readings: [], totals: [], night: null };
+
 test("health data shows each day beside the usual range, with a table", async () => {
   const latest = point("2026-11-12", 90, "above");
   serve({
     ...loggedIn,
+    "GET /patient/live": () => Response.json(nothingLive),
     "GET /patient/health/overview": () =>
       Response.json([
         {
@@ -315,12 +272,19 @@ test("health data shows each day beside the usual range, with a table", async ()
         },
       ]),
   });
-  open("/app/health");
+  const { unmount } = open("/app/health");
   expect(await screen.findByText(/covers 5 Nov 2026 to 12 Nov 2026/)).toBeVisible();
+  expect(await screen.findByRole("link", { name: /^Heart rate/ })).toHaveAttribute(
+    "href",
+    "/app/health/heart-rate",
+  );
+  unmount();
+  open("/app/health/heart-rate");
+  fireEvent.click(await screen.findByRole("button", { name: "Resting heart rate" }));
   const readout = await screen.findByTestId("readout");
   expect(readout).toHaveTextContent("12 Nov 2026: 90 bpm");
   expect(readout).toHaveTextContent("Above your usual range (56 bpm to 64 bpm)");
-  expect(screen.getByText(/1 days between/)).toBeVisible();
+  expect(screen.getByText("Days with data").parentElement).toHaveTextContent("3");
   expect(screen.getByText(/not a medical normal range/)).toBeVisible();
   expect(screen.getAllByRole("row")).toHaveLength(4);
   expect(screen.getByText("Not enough earlier days to compare")).toBeInTheDocument();
@@ -329,11 +293,12 @@ test("health data shows each day beside the usual range, with a table", async ()
 test("a patient with no readings is pointed to the import", async () => {
   serve({
     ...loggedIn,
+    "GET /patient/live": () => Response.json(nothingLive),
     "GET /patient/health/overview": () => Response.json([]),
     "GET /patient/health/imports": () => Response.json([]),
   });
   open("/app/health");
-  expect(await screen.findByText(/No readings yet/)).toBeVisible();
+  expect(await screen.findAllByText("No reading yet")).toHaveLength(9);
   expect(screen.getByLabelText("Apple Health export")).toBeRequired();
   expect(screen.getByText(/not a live connection/)).toBeVisible();
 });
@@ -353,6 +318,8 @@ test("water can be logged in one tap and counts towards the day", async () => {
           sleep_minutes: 0,
         },
         water_goal_ml: 2000,
+        goals: {},
+        allergy_notes: [],
         entries: [],
       }),
     "GET /patient/lifestyle/week": () => Response.json([]),
@@ -361,7 +328,7 @@ test("water can be logged in one tap and counts towards the day", async () => {
       return Response.json({}, { status: 201 });
     },
   });
-  open("/app/lifestyle");
+  open("/app/water");
   expect(await screen.findByText("250 ml")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Add 500 ml" }));
   expect(await screen.findByText("750 ml")).toBeVisible();
@@ -601,6 +568,11 @@ test("on small screens the menu folds away and SOS stays in view", async () => {
   expect(screen.getByRole("link", { name: "Go to SOS" })).toHaveAttribute("href", "/app/sos");
   fireEvent.click(menu);
   expect(menu).toHaveAttribute("aria-expanded", "true");
+  // Only the group of the page being looked at is open.
+  expect(screen.getByRole("link", { name: "Emergency Contacts" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Settings" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /^Account/ }));
+  expect(screen.queryByRole("link", { name: "Emergency Contacts" })).toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Settings" }));
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
@@ -670,7 +642,9 @@ test("a forgotten password is changed with the emailed code", async () => {
   });
   open("/login");
   fireEvent.click(await screen.findByRole("link", { name: "Forgot your password?" }));
-  const email = await screen.findByLabelText("Email");
+  // The login page stays until the next one has loaded.
+  await screen.findByRole("heading", { name: "Forgot your password?" });
+  const email = screen.getByLabelText("Email");
   fireEvent.change(email, { target: { value: "a@example.com" } });
   fireEvent.submit(email);
   // The same words whether or not the address has an account.
@@ -699,12 +673,12 @@ test("a new account sees only the code page until its email is confirmed", async
   });
   open("/app/sos");
   expect(await screen.findByRole("heading", { name: "Check your email" })).toBeVisible();
-  expect(screen.queryByRole("link", { name: "Records" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Medical Records" })).toBeNull();
   expect(screen.getByRole("button", { name: /Send a new code in/ })).toBeDisabled();
   expect(calls).not.toContain("GET /patient/sos");
   // The sixth digit sends it, without pressing the button.
   fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "123456" } });
-  expect(await screen.findByRole("heading", { name: "SOS" })).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "Emergency SOS" })).toBeVisible();
 });
 
 test("the chosen kind of account and gender are sent", async () => {
@@ -738,11 +712,11 @@ test.each([true, false])("the cycle log is in the menu only when offered: %s", a
   });
   open("/app/cycle");
   if (offered) {
-    expect(await screen.findByRole("link", { name: "Cycle log" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Women's Health" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Turn the cycle log on" })).toBeVisible();
   } else {
     expect(await screen.findByText(/offered when your gender is Female/)).toBeVisible();
-    expect(screen.queryByRole("link", { name: "Cycle log" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Women's Health" })).toBeNull();
   }
 });
 

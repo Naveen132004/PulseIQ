@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 from app.policy.access import Db, PlatformAdmin
 from app.schemas import care
-from app.services import doctors, hospitals
+from app.services import claims, doctors, hospitals
 
 router = APIRouter(prefix="/admin", tags=["platform administration"])
 
@@ -35,3 +35,13 @@ def review_doctor(
 ) -> care.HospitalDoctorOut:
     decided = doctors.decide(db, doctors.get(db, doctor_id), data.approve, admin.user.id)
     return care.HospitalDoctorOut.model_validate(decided)
+
+
+@router.get("/claims")
+def claims_waiting(admin: PlatformAdmin, db: Db) -> list[care.ClaimReview]:
+    return claims.waiting(db)
+
+
+@router.post("/claims/{claim_id}/decision", status_code=204)
+def review_claim(claim_id: uuid.UUID, data: care.Decision, admin: PlatformAdmin, db: Db) -> None:
+    claims.decide(db, claim_id, data.approve, admin.user.id)

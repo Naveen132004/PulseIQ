@@ -1,6 +1,9 @@
 import {
+  FeatureStatus,
+  getFeatureStatus,
   getGrantedPermissions,
   getSdkStatus,
+  HealthConnectFeature,
   initialize,
   readRecords,
   requestPermission,
@@ -18,9 +21,9 @@ export const DATA_TYPES = {
   SleepSession: "Sleep",
   OxygenSaturation: "Blood oxygen (SpO2)",
   BloodPressure: "Blood pressure",
-  TotalCaloriesBurned: "Calories burned",
+  ActiveCaloriesBurned: "Calories burned by activity",
+  TotalCaloriesBurned: "All calories burned",
   ExerciseSession: "Workouts",
-  BodyTemperature: "Body temperature",
   RespiratoryRate: "Respiratory rate",
   Weight: "Weight",
 } as const satisfies Partial<Record<RecordType, string>>;
@@ -51,10 +54,32 @@ export async function connect(): Promise<Availability> {
   return (await initialize()) ? "ready" : "unavailable";
 }
 
+export async function canReadInBackground(): Promise<boolean> {
+  const status = await getFeatureStatus(HealthConnectFeature.READ_HEALTH_DATA_IN_BACKGROUND);
+  return status === FeatureStatus.AVAILABLE;
+}
+
 export async function askForAccess(): Promise<void> {
-  await requestPermission(
-    dataTypes.map((recordType) => ({ accessType: "read" as const, recordType })),
+  const background = (await canReadInBackground())
+    ? [{ accessType: "read" as const, recordType: "BackgroundAccessPermission" as const }]
+    : [];
+  await requestPermission([
+    ...dataTypes.map((recordType) => ({ accessType: "read" as const, recordType })),
+    ...background,
+  ]);
+}
+
+/** What the owner allows right now. They can change it in Health Connect at any time. */
+export async function allowed(): Promise<{ types: DataType[]; background: boolean }> {
+  const granted = new Set(
+    (await getGrantedPermissions())
+      .filter((permission) => permission.accessType === "read")
+      .map((permission) => permission.recordType as string),
   );
+  return {
+    types: dataTypes.filter((type) => granted.has(type)),
+    background: granted.has("BackgroundAccessPermission"),
+  };
 }
 
 async function readType(type: DataType): Promise<Result> {
@@ -91,11 +116,7 @@ async function readType(type: DataType): Promise<Result> {
 }
 
 export async function readEverything(): Promise<Record<DataType, Result>> {
-  const granted = new Set(
-    (await getGrantedPermissions())
-      .filter((permission) => permission.accessType === "read")
-      .map((permission) => permission.recordType as string),
-  );
+  const granted = new Set((await allowed()).types);
   const results = {} as Record<DataType, Result>;
   for (const type of dataTypes) {
     if (!granted.has(type)) {

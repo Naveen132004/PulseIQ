@@ -167,6 +167,16 @@ erDiagram
 
 ## 3.3 Health data and intelligence
 
+**As built for devices** (migrations `0013` and `0014`): `device_connections` (kind, label, status,
+hashed pairing code and token, permissions, last sync and error), `sync_runs` (one row per sync:
+counts, refusals by reason, apps), and on `measurements` the columns `connection_id`, `origin` (the
+app that recorded it), `external_id` (the phone's record id, for duplicates) and `received_at`.
+Deleting a connection deletes its runs and readings. `hospitals` gained `website`, `latitude` and
+`longitude`; `doctor_profiles` gained `consultation_fee` and `city`; a unique index stops one patient
+holding two open visits at one time. Migration `0015` adds `wellness_settings` (goals, diet, limits from a
+doctor), `listing_claims` (an account's claim on a map entry) and protein, carbohydrate and fat on
+`lifestyle_logs`. The diagram below is the first plan.
+
 ```mermaid
 erDiagram
   PATIENT_PROFILES ||--o{ WEARABLE_CONNECTIONS : connects

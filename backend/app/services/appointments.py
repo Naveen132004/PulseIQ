@@ -20,6 +20,9 @@ from app.services import directory, notices
 
 NOT_FOUND = AppError(404, "not_found", "This appointment doesn't exist.")
 SLOT_TAKEN = AppError(409, "slot_unavailable", "This time is no longer free. Choose another.")
+SAME_TIME = AppError(
+    409, "overlapping", "You already have an appointment at this time. Choose another time."
+)
 MAX_LIVE = 10
 
 Action = Literal["accept", "reject", "cancel", "complete"]
@@ -49,6 +52,7 @@ def book(db: Session, patient: PatientProfile, data: AppointmentIn) -> Appointme
     )
     if len(db.scalars(live).all()) >= MAX_LIVE:
         raise AppError(409, "limit_reached", "You have too many open appointments.")
+    _keep_apart(db, patient.id, data.starts_at)
     appointment = Appointment(
         patient_id=patient.id,
         doctor_id=data.doctor_id,
@@ -61,10 +65,27 @@ def book(db: Session, patient: PatientProfile, data: AppointmentIn) -> Appointme
     try:
         notices.tell_doctor(db, data.doctor_id, "appointment", message)
         db.commit()
-    except IntegrityError as exc:  # someone else booked it a moment ago
+    except IntegrityError as exc:  # booked a moment ago, by someone else or in another tab
         db.rollback()
-        raise SLOT_TAKEN from exc
+        raise _conflict(exc) from exc
     return appointment
+
+
+def _keep_apart(
+    db: Session, patient_id: uuid.UUID, starts_at: datetime, moving: uuid.UUID | None = None
+) -> None:
+    """A patient can't be with two doctors at once."""
+    query = select(Appointment.id).where(
+        Appointment.patient_id == patient_id,
+        Appointment.status.in_(directory.LIVE),
+        Appointment.starts_at == starts_at,
+    )
+    if any(found != moving for found in db.scalars(query)):
+        raise SAME_TIME
+
+
+def _conflict(exc: IntegrityError) -> AppError:
+    return SAME_TIME if "uq_appointments_patient_time" in str(exc.orig) else SLOT_TAKEN
 
 
 def for_patient(db: Session, patient_id: uuid.UUID) -> list[PatientAppointment]:
@@ -168,6 +189,7 @@ def reschedule(
     day = starts_at.astimezone(directory.IST).date()
     if starts_at not in directory.free_slots(db, appointment.doctor_id, day):
         raise SLOT_TAKEN
+    _keep_apart(db, patient_id, starts_at, moving=appointment.id)
     message = (
         f"A patient asked to move their appointment on {notices.when(appointment.starts_at)} "
         f"to {notices.when(starts_at)}."
@@ -179,7 +201,7 @@ def reschedule(
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        raise SLOT_TAKEN from exc
+        raise _conflict(exc) from exc
 
 
 def consultation(

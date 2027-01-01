@@ -10,7 +10,7 @@ from app.core.errors import AppError
 from app.core.rate_limit import limit
 from app.policy.access import CurrentPatient, Db
 from app.schemas import health
-from app.services import lifestyle, measurements
+from app.services import lifestyle, measurements, wellness
 
 router = APIRouter(prefix="/patient", tags=["health data and lifestyle"])
 Days = Annotated[int, Query(ge=7, le=365)]
@@ -83,6 +83,23 @@ def lifestyle_day(patient: CurrentPatient, db: Db, day: date | None = None) -> h
 @router.get("/lifestyle/week")
 def lifestyle_week(patient: CurrentPatient, db: Db) -> list[health.DayTotals]:
     return lifestyle.week(db, patient.id, lifestyle.today())
+
+
+@router.get("/wellness")
+def wellness_settings(patient: CurrentPatient, db: Db) -> health.WellnessOut:
+    return wellness.settings(db, patient.id)
+
+
+@router.put("/wellness")
+def set_wellness(data: health.WellnessIn, patient: CurrentPatient, db: Db) -> health.WellnessOut:
+    """Daily goals, diet, and what a doctor told the patient to limit."""
+    return wellness.save(db, patient.id, data)
+
+
+@router.get("/wellness/suggestions")
+def wellness_suggestions(patient: CurrentPatient, db: Db) -> health.Suggestions:
+    """General suggestions from fixed rules, each with the numbers that led to it."""
+    return wellness.suggestions(db, patient.id, lifestyle.today())
 
 
 @router.post("/lifestyle", status_code=201)

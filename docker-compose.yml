@@ -30,6 +30,9 @@ x-backend: &backend
     SMTP_PASSWORD: ${SMTP_PASSWORD:-}
     MAIL_FROM: ${MAIL_FROM:-PulseIQ <no-reply@pulseiq.example>}
     GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    # Optional. Places outside PulseIQ, and towns by name, are looked up only when these are set.
+    PLACES_URL: ${PLACES_URL:-}
+    GEOCODE_URL: ${GEOCODE_URL:-}
   volumes: ["./backend:/srv"]
 
 services:

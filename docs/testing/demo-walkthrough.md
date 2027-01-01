@@ -15,7 +15,7 @@ is shared and the repository is public.
 
 2. `demo --reset` deletes the sample accounts and builds them again, so the dates are fresh:
    imported readings end yesterday and the appointment is tomorrow. Run it on the day of the demo.
-3. The four accounts all use the password stored as `DEMO_PASSWORD` in `.env` (random, created
+3. These four accounts all use the password stored as `DEMO_PASSWORD` in `.env` (random, created
    on your machine, never committed). Copy it somewhere you can paste from.
 
    | Role | Email |
@@ -41,16 +41,19 @@ through the same API the website uses, so loading it is also a test that the wor
 
 | Step | Where | Show | Say |
 |---|---|---|---|
-| 1 | Choose Patient and log in, Overview | Unread alerts, allergies, symptoms, contacts, reports | One place for a person's own health information |
-| 2 | Health data | Daily values beside "your usual range"; switch a metric; "Show as a table" | The range comes from this person's previous 28 days, not a textbook normal. Data arrives by Apple Health export, not a live watch connection |
-| 3 | Alerts, open "Why am I seeing this?" on the first one | The readings, the range, how the level was decided | Fixed rules decided this, no AI model. It is not a diagnosis and it contacts nobody |
-| 4 | Alerts, press "I know why" on one | Feedback is stored | Feedback is recorded for evaluation; it does not change the rules yet |
-| 5 | Assistant | Ask "Why did I get an alert?" then "What disease do I have?" | It explains using the patient's own data and refuses to diagnose. Answers are checked by rules and a second model review before they are shown, and a reading given for the wrong day is stopped |
-| 6 | Lifestyle, Records | Water, meals, activity, sleep; the sample report | Reports are stored encrypted in private storage. There is no public link: a download goes through the API and needs the owner's login, or a doctor the owner shared that report with |
-| 7 | Sharing | What the doctor can see, the end date, "Who opened your record" | Nothing is shared by booking an appointment. Sharing is a separate choice, per kind of data, with an end date |
-| 8 | SOS, press Start then Cancel | Countdown, 112 call button, link for helpers | Only the person can start it. PulseIQ does not call emergency services or send messages |
+| 1 | Choose Patient and log in, Overview | Device status, latest heart rate with its age, usual range, alerts, quick search and booking | One place for a person's own health information |
+| 1a | Live Health Monitor, Connected Devices | "Synced, not live" on each reading; the sample phone, its permissions and sync history; Disconnect | The sample phone's readings are made up. Nothing is called live unless a sensor is sending at that moment |
+| 1b | PulseIQ Intelligence, Health Timeline | What changed, the comparison, how reliable it is | Fixed rules decide. Machine learning is only a second opinion, and neither is a diagnosis |
+| 1c | Find Doctors, Find Hospitals | Search "Dermatology" or "Hyderabad"; open a doctor; free times | Every doctor here is made up and says so |
+| 2 | Health Analytics | Daily values beside "your usual range"; switch a metric; "Show as a table" | The range comes from this person's previous 28 days, not a textbook normal. This history came from an Apple Health style export |
+| 3 | Health Alerts, open "Why am I seeing this?" on the first one | The readings, the range, how the level was decided | Fixed rules decided this, no AI model. It is not a diagnosis and it contacts nobody |
+| 4 | Health Alerts, press "I know why" on one | Feedback is stored | Feedback is recorded for evaluation; it does not change the rules yet |
+| 5 | AI Health Assistant | Ask "Why did I get an alert?" then "What disease do I have?" | It explains using the patient's own data and refuses to diagnose. Answers are checked by rules and a second model review before they are shown, and a reading given for the wrong day is stopped |
+| 6 | Food and Nutrition, Water Intake, Medical Records | Water, meals, activity, sleep; the sample report | Reports are stored encrypted in private storage. There is no public link: a download goes through the API and needs the owner's login, or a doctor the owner shared that report with |
+| 7 | Privacy and Sharing | What the doctor can see, the end date, "Who opened your record" | Nothing is shared by booking an appointment. Sharing is a separate choice, per kind of data, with an end date |
+| 8 | Emergency SOS, press Start then Cancel | Countdown, 112 call button, link for helpers | Only the person can start it. PulseIQ does not call emergency services or send messages |
 | 9 | Log in as the doctor | Appointment; open the patient | Shared sections show; "Allergies and medications" and "Symptoms" say "Not shared" |
-| 10 | Log in as the patient again, Sharing | "Who opened your record" now lists the doctor | Every time a doctor opens a section it is logged and the patient can see it |
+| 10 | Log in as the patient again, Privacy and Sharing | "Who opened your record" now lists the doctor | Every time a doctor opens a section it is logged and the patient can see it |
 | 11 | Log in as the hospital | Doctors, departments, appointments | Scheduling details only: no patient names, reasons or records |
 | 12 | Log in as the administrator | Review queues | Approvals are a person's decision; nothing is checked with a medical council |
 | 13 | Any time, as the patient: Notifications | Messages from the steps above, unread count in the menu, the sample reminder | Messages stay inside the website and hold no health values |
@@ -65,13 +68,14 @@ really deletes it. `demo --reset` brings the sample accounts back.
   experiments measure detection of deviations injected into simulated data
   ([experiment-synthetic.md](../research/results/experiment-synthetic.md)) and into the real
   watch readings of 53 people ([experiment-lifesnaps.md](../research/results/experiment-lifesnaps.md)).
-- **Does it work with a watch live?** No. It reads an Apple Health export file. Live sync is
-  future work.
+- **Does it work with a watch live?** A watch's readings come through the phone by sync, so they are
+  minutes or hours old and are labelled "Synced, not live". A Bluetooth heart-rate strap can stream
+  live in Chrome or Edge. Say honestly whether you have tried each on real hardware: see
+  [13-upgrade-record.md](../architecture/13-upgrade-record.md).
 - **Is the assistant safe?** It cannot diagnose, prescribe or start an SOS, by design and by
   tests. Measured results, including what the checks missed:
   [week5-assistant-safety.md](../research/results/week5-assistant-safety.md).
-- **What is not built?** Live sync, messages to a phone when the website is closed, the Android app
-  build, nutrition analysis beyond a simple log. See the roadmap.
+- **What is not built?** An iPhone app, messages to a phone when the website is closed, nutrition analysis beyond a simple log. See the roadmap.
 
 ## After the demo
 

@@ -6,7 +6,7 @@ import { useAction, useGet } from "../../api/hooks";
 import { ConfirmButton } from "../../components/ConfirmButton";
 import { formatDate, formatDateTime } from "../../components/format";
 import { buttonClass, linkButton } from "../../components/styles";
-import { Loaded } from "../../components/ui";
+import { Loaded, Section } from "../../components/ui";
 import { statusLabels } from "./labels";
 
 type Appointment = Schemas["PatientAppointment"];
@@ -93,6 +93,41 @@ function Row({ appointment }: { appointment: Appointment }) {
   );
 }
 
+function Lists({ items }: { items: Appointment[] }) {
+  const [now] = useState(() => Date.now());
+  const isAhead = (visit: Appointment) =>
+    ["requested", "accepted"].includes(visit.status) && Date.parse(visit.starts_at) > now;
+  const byTime = (a: Appointment, b: Appointment) => a.starts_at.localeCompare(b.starts_at);
+  const groups = [
+    { title: "Coming up", empty: "Nothing coming up.", visits: items.filter(isAhead).sort(byTime) },
+    {
+      title: "Earlier",
+      empty: "No earlier appointments.",
+      visits: items
+        .filter((visit) => !isAhead(visit))
+        .sort(byTime)
+        .reverse(),
+    },
+  ];
+  return (
+    <div className="space-y-5">
+      {groups.map(({ title, empty, visits }) => (
+        <Section key={title} title={title}>
+          {visits.length === 0 ? (
+            <p className="text-muted">{empty}</p>
+          ) : (
+            <ul className="divide-y divide-line">
+              {visits.map((visit) => (
+                <Row key={visit.id} appointment={visit} />
+              ))}
+            </ul>
+          )}
+        </Section>
+      ))}
+    </div>
+  );
+}
+
 export function AppointmentsPage() {
   const appointments = useGet<Appointment[]>("/patient/appointments");
   return (
@@ -106,13 +141,11 @@ export function AppointmentsPage() {
       <Loaded query={appointments}>
         {(items) =>
           items.length === 0 ? (
-            <p className="text-muted">No appointments yet.</p>
+            <p className="note">
+              No appointments yet. Choose a doctor and a free time to ask for one.
+            </p>
           ) : (
-            <ul className="divide-y divide-line rounded-2xl bg-surface px-6">
-              {items.map((appointment) => (
-                <Row key={appointment.id} appointment={appointment} />
-              ))}
-            </ul>
+            <Lists items={items} />
           )
         }
       </Loaded>

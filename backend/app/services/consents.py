@@ -189,7 +189,7 @@ def request_access(
         )
     )
     doctor = db.get_one(DoctorProfile, doctor_id).full_name
-    message = f"{doctor} asks to see part of your record. You decide under Sharing."
+    message = f"{doctor} asks to see part of your record. You decide under Privacy and Sharing."
     notices.tell_patient(db, patient_id, "sharing", message)
     db.commit()
 

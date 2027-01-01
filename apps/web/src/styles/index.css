@@ -1,22 +1,23 @@
 @import "tailwindcss";
-@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/manrope/index.css";
 
 /* Design tokens: docs/architecture/05-frontend-structure.md, section 5.4 */
 @theme {
-  --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, sans-serif;
-  --color-ink: #10262b;
-  --color-muted: #48605f;
-  /* Operating-theatre green: the menu, the account pages and the "your usual" panels */
-  --color-theatre: #0c3a38;
-  --color-theatre-line: #1f5450;
-  --color-theatre-grid: #144744;
-  --color-leaf: #0b6e63;
-  --color-leaf-dark: #075048;
-  --color-mint: #dcefe9;
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  /* Navy: text, page titles and the chosen card */
+  --color-ink: #12263a;
+  --color-muted: #4c6072;
+  /* Operating-theatre teal: the menu, the account pages and the "your usual" panels */
+  --color-theatre: #0b3a40;
+  --color-theatre-line: #1e555b;
+  --color-theatre-grid: #13464c;
+  --color-leaf: #0a6c6a;
+  --color-leaf-dark: #064f4f;
+  --color-mint: #dff0ef;
   --color-surface: #ffffff;
-  --color-canvas: #edf4f2;
-  --color-line: #d3e0dc;
-  --color-control: #6b8781;
+  --color-canvas: #f4f7f8;
+  --color-line: #d9e3e8;
+  --color-control: #6b8191;
   /* Only for "outside your usual range". Too light to be used as text on white. */
   --color-marigold: #f2a93b;
   --color-attention: #9a4a06;
@@ -27,13 +28,12 @@
 @layer base {
   body {
     @apply bg-canvas text-ink antialiased;
-    font-size: 1.0625rem;
     line-height: 1.55;
   }
   h1,
   h2,
   h3 {
-    font-stretch: 112%;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   button,
@@ -61,10 +61,10 @@
 
 @layer components {
   .page-title {
-    @apply text-3xl leading-tight font-bold;
+    @apply text-2xl leading-tight font-bold sm:text-[1.75rem];
   }
   .card {
-    @apply rounded-2xl bg-surface p-5 sm:p-6;
+    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
   }
   .note {
     @apply rounded-xl bg-mint px-4 py-3;
@@ -72,8 +72,16 @@
   .control {
     @apply min-h-11 rounded-lg border border-control bg-surface px-3 py-2 transition-colors hover:border-ink;
   }
+  /* Only shown when an answer takes longer than a moment, so quick pages don't flicker. */
+  .skeleton span {
+    @apply block h-4 rounded bg-line;
+    animation: appear 0.2s 0.25s ease-out backwards;
+  }
+  .on-dark .skeleton span {
+    @apply bg-white/20;
+  }
   progress {
-    @apply h-4 w-full appearance-none overflow-hidden rounded-full border-0 bg-mint;
+    @apply h-3 w-full appearance-none overflow-hidden rounded-full border-0 bg-mint;
   }
   progress::-webkit-progress-bar {
     @apply bg-mint;

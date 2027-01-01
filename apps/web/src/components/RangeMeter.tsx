@@ -17,7 +17,7 @@ export function RangeMeter({
   return (
     <span
       aria-hidden="true"
-      className={`relative block h-3 w-full rounded-full ${dark ? "bg-white/10" : "bg-canvas"}`}
+      className={`relative block h-2 w-full rounded-full ${dark ? "bg-white/10" : "bg-canvas"}`}
     >
       <span
         className={`absolute inset-y-0 left-1/4 w-1/2 rounded-full ${dark ? "bg-white/25" : "bg-mint"}`}

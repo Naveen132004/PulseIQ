@@ -194,7 +194,7 @@ export function SharingPage() {
   }
   return (
     <>
-      <h1 className="page-title">Sharing</h1>
+      <h1 className="page-title">Privacy and Sharing</h1>
       <p className="mt-2 mb-6 max-w-2xl text-muted">
         Doctors see nothing from your record unless you share it here. Each kind of information is
         shared separately and stops on the date you choose.

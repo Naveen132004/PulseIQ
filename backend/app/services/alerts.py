@@ -7,25 +7,41 @@ import uuid
 from dataclasses import asdict
 from datetime import UTC, date, datetime, timedelta
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
 from app.intelligence import engine, explain
 from app.models import Alert, DailySummary, LifestyleLog, Symptom
-from app.services import notices
+from app.services import baselines, notices
 from app.services.directory import IST
 
 LOOK_BACK_DAYS = 30
+# A day is judged with the range before it, and so is each earlier day of a streak.
+DAYS_BEFORE = baselines.WINDOW_DAYS + engine.MAX_STREAK
 MIN_VIGOROUS_MINUTES = 20
 MIN_SYMPTOM_SEVERITY = 3
 
 
-def _series(db: Session, patient_id: uuid.UUID) -> dict[str, dict[date, engine.Day]]:
-    series: dict[str, dict[date, engine.Day]] = {}
-    for row in db.scalars(select(DailySummary).where(DailySummary.patient_id == patient_id)):
-        series.setdefault(row.metric, {})[row.day] = engine.Day(row.value, row.quality == "ok")
+Series = dict[str, dict[date, engine.Day]]
+
+
+def series_since(db: Session, patient_id: uuid.UUID, first: date) -> Series:
+    series: Series = {}
+    query = select(
+        DailySummary.metric, DailySummary.day, DailySummary.value, DailySummary.quality
+    ).where(DailySummary.patient_id == patient_id, DailySummary.day >= first)
+    for metric, day, value, quality in db.execute(query):
+        series.setdefault(metric, {})[day] = engine.Day(value, quality == "ok")
     return series
+
+
+def newest_day(db: Session, patient_id: uuid.UUID) -> date | None:
+    """The newest day with a reading that the engine can judge."""
+    query = select(func.max(DailySummary.day)).where(
+        DailySummary.patient_id == patient_id, DailySummary.metric.in_(engine.CONCERN)
+    )
+    return db.scalar(query)
 
 
 def _evidence(result: engine.Assessment) -> dict[str, object]:
@@ -33,19 +49,8 @@ def _evidence(result: engine.Assessment) -> dict[str, object]:
     return {"signals": signals, "context": list(result.context), "steps": list(result.steps)}
 
 
-def evaluate(db: Session, patient_id: uuid.UUID) -> None:
-    """Brings the alerts for the newest 30 days of data up to date. Does not commit.
-
-    Running it again changes nothing. An alert the patient has acknowledged is left as it is.
-    """
-    series = _series(db, patient_id)
-    days = [day for metric in engine.CONCERN for day in series.get(metric, {})]
-    if not days:
-        db.execute(delete(Alert).where(Alert.patient_id == patient_id))
-        return
-    # Deleting a reading can leave alerts for days that no longer have any data.
-    db.execute(delete(Alert).where(Alert.patient_id == patient_id, Alert.day > max(days)))
-    first = max(days) - timedelta(days=LOOK_BACK_DAYS - 1)
+def everyday(db: Session, patient_id: uuid.UUID) -> tuple[set[date], set[date]]:
+    """Days with vigorous activity, and days on which marked symptoms began."""
     vigorous = set(
         db.scalars(
             select(LifestyleLog.local_day).where(
@@ -64,6 +69,29 @@ def evaluate(db: Session, patient_id: uuid.UUID) -> None:
             )
         )
     }
+    return vigorous, symptoms
+
+
+def assess_day(db: Session, patient_id: uuid.UUID, series: Series, day: date) -> engine.Assessment:
+    """The same check an alert is made from, for any one day. Stores nothing."""
+    vigorous, symptoms = everyday(db, patient_id)
+    return engine.assess(series, day, vigorous_days=vigorous, symptom_days=symptoms)
+
+
+def evaluate(db: Session, patient_id: uuid.UUID) -> None:
+    """Brings the alerts for the newest 30 days of data up to date. Does not commit.
+
+    Running it again changes nothing. An alert the patient has acknowledged is left as it is.
+    """
+    newest = newest_day(db, patient_id)
+    if newest is None:
+        db.execute(delete(Alert).where(Alert.patient_id == patient_id))
+        return
+    # Deleting a reading can leave alerts for days that no longer have any data.
+    db.execute(delete(Alert).where(Alert.patient_id == patient_id, Alert.day > newest))
+    first = newest - timedelta(days=LOOK_BACK_DAYS - 1)
+    series = series_since(db, patient_id, first - timedelta(days=DAYS_BEFORE))
+    vigorous, symptoms = everyday(db, patient_id)
     existing = {
         alert.day: alert
         for alert in db.scalars(
@@ -92,7 +120,9 @@ def evaluate(db: Session, patient_id: uuid.UUID) -> None:
         alert.evidence = _evidence(result)
         alert.engine_version = engine.VERSION
     if new:  # one message, however many days an import brought
-        message = "PulseIQ found something unusual in your readings. See Alerts for the details."
+        message = (
+            "PulseIQ found something unusual in your readings. See Health Alerts for the details."
+        )
         notices.tell_patient(db, patient_id, "alert", message)
 
 

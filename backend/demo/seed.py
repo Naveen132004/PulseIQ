@@ -34,6 +34,7 @@ PATIENT, DOCTOR, HOSPITAL, ADMIN = (
     f"{who}@{DOMAIN}" for who in ("patient", "doctor", "hospital", "admin")
 )
 SOURCE = "PulseIQ sample data"
+SAMPLE_APP = "sample.pulseiq.example"
 IST = timezone(timedelta(hours=5, minutes=30))
 DAYS = 45
 PDF = (
@@ -63,7 +64,11 @@ class Person:
         body = {"email": self.email, "password": self.password, "accept_privacy": True} | fields
         self._signed_in(self.call("POST", f"/auth/register/{kind}", json=body))
         with get_engine().begin() as db:  # sample addresses have no mailbox to receive the code
-            confirm = "UPDATE users SET signup_pending = false, email_verified_at = now()"
+            # Labelled at once, so that a run that stops halfway leaves no unlabelled doctor.
+            confirm = (
+                "UPDATE users SET signup_pending = false, email_verified_at = now(), "
+                "is_sample = true"
+            )
             db.execute(text(f"{confirm} WHERE email = :mail"), {"mail": self.email})
 
     def login(self) -> bool:
@@ -97,6 +102,143 @@ def _record(
     )
 
 
+def _night(rng: random.Random) -> list[tuple[str, int]]:
+    """Made-up sleep stages in about the order a night has them: roughly seven hours."""
+    stages: list[tuple[str, int]] = []
+    for cycle in range(5):
+        deep = max(30 - 7 * cycle, 4)
+        stages += [
+            ("light", round(rng.uniform(30, 45))),
+            ("deep", deep),
+            ("light", round(rng.uniform(8, 14))),
+            ("rem", 8 + 6 * cycle),
+            ("awake", round(rng.uniform(2, 5))),
+        ]
+    return stages
+
+
+def phone_records(now: datetime) -> list[dict[str, Any]]:
+    """Today so far, as the phone app would send it from Health Connect."""
+    rng = random.Random(20270101)  # noqa: S311 - reproducible sample data, not security
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    ids = iter(range(10_000))
+
+    def record(kind: str, **fields: Any) -> dict[str, Any]:
+        times = {k: v.isoformat() if isinstance(v, datetime) else v for k, v in fields.items()}
+        made = {"type": kind, "id": f"sample-{midnight:%Y%m%d}-{next(ids)}", "app": SAMPLE_APP}
+        return made | {"hardware": "watch"} | times
+
+    samples = []
+    at = midnight
+    while at < now:
+        beat = 72 + rng.uniform(0, 30) if 8 <= at.hour <= 21 else 58 + rng.uniform(0, 6)
+        samples.append({"at": at.isoformat(), "value": round(beat)})
+        at += timedelta(minutes=10)
+    records = [record("heart_rate", samples=samples)] if samples else []
+    asleep, stages = midnight + timedelta(minutes=15), []
+    start = asleep
+    for stage, minutes in _night(rng):
+        end = start + timedelta(minutes=minutes)
+        stages.append({"stage": stage, "start": start.isoformat(), "end": end.isoformat()})
+        start = end
+    if start < now:
+        records.append(record("sleep", start=asleep, end=start, stages=stages))
+        records.append(record("spo2", at=midnight + timedelta(hours=4, minutes=30), value=97))
+        records.append(record("respiratory_rate", at=midnight + timedelta(hours=4), value=15.2))
+        records.append(record("resting_heart_rate", at=start, value=61))
+    for hour in range(8, now.hour):
+        begins = midnight + timedelta(hours=hour)
+        ends = begins + timedelta(minutes=50)
+        steps = round(rng.uniform(400, 800))
+        records.append(record("steps", start=begins, end=ends, value=steps))
+        burned = round(steps * 0.04, 1)
+        records.append(record("active_energy", start=begins, end=ends, value=burned))
+        records.append(record("total_energy", start=begins, end=ends, value=burned + 60))
+    if now.hour >= 9:
+        morning = midnight + timedelta(hours=8, minutes=5)
+        records.append(record("blood_pressure", at=morning, systolic=119, diastolic=77))
+    return records
+
+
+# name, address, city, latitude, longitude, departments. The positions are city centres.
+HOSPITALS = (
+    ("Sample Lake Hospital (sample)", "2 Example Road", "Bengaluru", 12.9716, 77.5946,
+     ("Dermatology", "General medicine")),
+    ("Sample River Hospital (sample)", "3 Example Road", "Hyderabad", 17.3850, 78.4867,
+     ("Paediatrics", "Orthopaedics")),
+)  # fmt: skip
+# name, specialization, years, fee, index in HOSPITALS, weekdays, from, to
+DOCTORS = (
+    ("Dr Sample Iyer (sample)", "Dermatology", 8, 600, 0, range(5), "10:00", "13:00"),
+    ("Dr Sample Khan (sample)", "General medicine", 20, 300, 0, range(6), "09:00", "12:00"),
+    ("Dr Sample Das (sample)", "Paediatrics", 5, 450, 1, (0, 2, 4), "15:00", "18:00"),
+    ("Dr Sample Nair (sample)", "Orthopaedics", 15, 800, 1, (1, 3, 5), "09:30", "12:30"),
+)
+
+
+def fill_directory(admin: Person, password: str) -> None:
+    """More made-up hospitals and doctors, so that searching and sorting have something to show."""
+    places = []
+    for number, (name, address, city, latitude, longitude, departments) in enumerate(HOSPITALS, 2):
+        hospital = Person(f"hospital{number}@{DOMAIN}", password)
+        about = {"address": address, "city": city, "phone": f"+91 44 5550 200{number}"}
+        hospital.register("hospital", hospital_name=name, **about)
+        hospital_id = hospital.call("GET", "/hospital/profile")["id"]
+        position = {"latitude": latitude, "longitude": longitude}
+        hospital.call("PUT", "/hospital/profile", json={"name": name} | about | position)
+        admin.call("POST", f"/admin/hospitals/{hospital_id}/decision", json={"approve": True})
+        ids = {
+            department: hospital.call("POST", "/hospital/departments", json={"name": department})
+            for department in departments
+        }
+        places.append((hospital, hospital_id, ids))
+    for number, (name, field, years, fee, where, weekdays, start, end) in enumerate(DOCTORS, 2):
+        hospital, hospital_id, ids = places[where]
+        doctor = Person(f"doctor{number}@{DOMAIN}", password)
+        about = {
+            "full_name": name,
+            "specialization": field,
+            "registration_no": f"SAMPLE/0000{number}",
+            "council": "Sample Medical Council",
+        }
+        doctor.register("doctor", **about)
+        doctor_id = doctor.call("GET", "/doctor/profile")["id"]
+        admin.call("POST", f"/admin/doctors/{doctor_id}/decision", json={"approve": True})
+        hours = [{"weekday": day, "start_time": start, "end_time": end} for day in weekdays]
+        doctor.call("PUT", "/doctor/availability", json={"rules": hours})
+        more = {
+            "qualifications": "MBBS, MD (sample)",
+            "years_experience": years,
+            "consultation_fee": fee,
+            "bio": "A made-up doctor for demonstrations.",
+            "hospital_id": hospital_id,
+        }
+        doctor.call("PUT", "/doctor/profile", json=about | more)
+        hospital.call("POST", f"/hospital/doctors/{doctor_id}/decision", json={"approve": True})
+        placed = {"department_id": ids[field]["id"], "is_active": True}
+        hospital.call("PUT", f"/hospital/doctors/{doctor_id}", json=placed)
+
+
+def connect_phone(patient: Person, now: datetime) -> None:
+    """Goes through the same pairing and sync as the phone app."""
+    added = patient.call(
+        "POST", "/patient/devices", json={"kind": "health_connect", "label": "Sample phone"}
+    )
+    phone = httpx.Client(base_url=API, timeout=120)
+    paired = phone.post("/device/pair", json={"code": added["code"]}).raise_for_status().json()
+    phone.headers["Authorization"] = f"Bearer {paired['token']}"
+    records = phone_records(now)
+    kinds = ["heart_rate", "resting_heart_rate", "respiratory_rate", "spo2", "blood_pressure",
+             "steps", "active_energy", "total_energy", "sleep"]  # fmt: skip
+    for method, path, body in (
+        ("PUT", "/device/state", {"permissions": kinds, "background": False}),
+        ("POST", "/device/sync", {"trigger": "manual", "records": records}),
+    ):
+        answer = phone.request(method, path, json=body)
+        if answer.status_code >= 300:
+            sys.exit(f"{method} {path} gave {answer.status_code}: {answer.text[:300]}")
+
+
 def health_export(today: date) -> bytes:
     """45 made-up days ending yesterday, in Apple Health export format."""
     rng = random.Random(20261220)  # noqa: S311 - reproducible sample data, not security
@@ -125,10 +267,20 @@ def health_export(today: date) -> bytes:
             rows.append(_record("HeartRate", at(hour, 20), round(beat)))
         for hour in range(8, 20):
             rows.append(_record("StepCount", at(hour), round(steps / 12), minutes=50, unit="count"))
-        asleep = round(rng.gauss(420, 25))
-        rows.append(
-            _record("Sleep", at(0, 15), "HKCategoryValueSleepAnalysisAsleepCore", asleep, "")
-        )
+            burned = round(steps * 0.04 / 12, 1)
+            rows.append(_record("ActiveEnergyBurned", at(hour), burned, minutes=50, unit="kcal"))
+        if back % 2 == 0:
+            rows.append(_record("AppleExerciseTime", at(18), 30, minutes=30, unit="min"))
+        if back % 3 == 0:
+            upper, lower = round(rng.gauss(118, 3)), round(rng.gauss(76, 2))
+            rows.append(_record("BloodPressureSystolic", at(8), upper, unit="mmHg"))
+            rows.append(_record("BloodPressureDiastolic", at(8), lower, unit="mmHg"))
+        start = at(0, 15)
+        for stage, minutes in _night(rng):
+            name = {"light": "AsleepCore", "deep": "AsleepDeep", "rem": "AsleepREM"}.get(stage)
+            value = f"HKCategoryValueSleepAnalysis{name or 'Awake'}"
+            rows.append(_record("Sleep", start, value, minutes, ""))
+            start += timedelta(minutes=minutes)
     header = (
         '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE HealthData [\n'
         "<!ELEMENT HealthData (Record*)>\n"
@@ -181,6 +333,18 @@ def seed(password: str) -> None:
     )
     hospital_id = hospital.call("GET", "/hospital/profile")["id"]
     admin.call("POST", f"/admin/hospitals/{hospital_id}/decision", json={"approve": True})
+    hospital.call(
+        "PUT",
+        "/hospital/profile",
+        json={
+            "name": "Sample City Hospital (sample)",
+            "address": "1 Example Road",
+            "city": "Chennai",
+            "phone": "+91 44 5550 1000",
+            "latitude": 13.0827,
+            "longitude": 80.2707,
+        },
+    )
     hospital.call("POST", "/hospital/departments", json={"name": "Cardiology"})
 
     doctor = Person(DOCTOR, password)
@@ -198,11 +362,13 @@ def seed(password: str) -> None:
     profile = about | {
         "qualifications": "MBBS, MD (sample)",
         "years_experience": 12,
+        "consultation_fee": 500,
         "bio": "A made-up doctor for demonstrations.",
         "hospital_id": hospital_id,
     }
     doctor.call("PUT", "/doctor/profile", json=profile)
     hospital.call("POST", f"/hospital/doctors/{doctor_id}/decision", json={"approve": True})
+    fill_directory(admin, password)
 
     patient.register(
         "patient", full_name="Sample Patient (sample)", date_of_birth="1996-04-12", gender="female"
@@ -271,11 +437,27 @@ def seed(password: str) -> None:
             if log["at"] < datetime.now(IST):
                 patient.call("POST", "/patient/lifestyle", json=log | {"at": log["at"].isoformat()})
 
-    # Last night's sleep, typed in, so the marking of readings entered by hand can be shown.
+    connect_phone(patient, datetime.now(IST))
+    patient.call(
+        "POST",
+        "/patient/medications",
+        json={"name": "Sample tablet (made up)", "dosage": "one in the morning"},
+    )
+    patient.call(
+        "POST",
+        "/patient/reminders",
+        json={"label": "Take the sample tablet", "at_time": "08:00", "days": list(range(7))},
+    )
+    # A reading typed in, so the marking of readings entered by hand can be shown.
     patient.call(
         "POST",
         "/patient/health/readings",
-        json={"metric": "sleep", "value": 430, "day": str(today)},
+        json={
+            "metric": "blood_pressure",
+            "systolic": 121,
+            "diastolic": 78,
+            "at": (datetime.now(IST) - timedelta(days=1)).isoformat(),
+        },
     )
     patient.call(
         "POST",
@@ -311,7 +493,10 @@ def seed(password: str) -> None:
         f"Sample data loaded: import {upload.get('status', 'done')}, {DAYS} days of readings, "
         f"alerts {levels or 'none'}, appointment {'booked' if booked else 'not booked'}."
     )
-    print("Log in with these made-up accounts. The password is DEMO_PASSWORD in your .env file.")
+    print(
+        "Log in with these made-up accounts (the other sample doctors and hospitals are "
+        "only there to be found). The password is DEMO_PASSWORD in your .env file."
+    )
     for label, email in (
         ("Patient", PATIENT),
         ("Doctor", DOCTOR),

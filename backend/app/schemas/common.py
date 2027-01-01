@@ -38,6 +38,7 @@ Name = Annotated[str, _text(120)]
 Title = Annotated[str, _text(150)]
 # Optional text: trimmed, length-checked, and stored as NULL when blank.
 _BlankToNone = AfterValidator(lambda value: value or None)
+OptionalText80 = Annotated[Annotated[str, _optional(80)] | None, _BlankToNone]
 OptionalText120 = Annotated[Annotated[str, _optional(120)] | None, _BlankToNone]
 OptionalText200 = Annotated[Annotated[str, _optional(200)] | None, _BlankToNone]
 OptionalText1000 = Annotated[Annotated[str, _optional(1000)] | None, _BlankToNone]
@@ -49,6 +50,8 @@ Address = Annotated[str, _text(300)]
 ShortName = Annotated[str, _text(80)]
 LongText = Annotated[str, _text(4000)]
 Phone = Annotated[str, StringConstraints(pattern=r"^\+?[0-9][0-9 -]{6,17}$")]
+# Only web addresses: anything else, such as javascript:, would run when clicked.
+Website = Annotated[str, StringConstraints(max_length=200, pattern=r"^https?://[^\s<>\"]{3,190}$")]
 RegistrationNo = Annotated[
     str, StringConstraints(strip_whitespace=True, pattern=r"^[A-Za-z0-9/ -]{3,40}$")
 ]

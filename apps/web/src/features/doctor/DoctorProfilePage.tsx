@@ -4,6 +4,7 @@ import { send, type Schemas } from "../../api/client";
 import { useAction, useGet } from "../../api/hooks";
 import { formValues } from "../../components/format";
 import { Button, ErrorMessage, Field, Loaded, Section, type FieldProps } from "../../components/ui";
+import { ClaimSection } from "../care/ClaimSection";
 import { lockReason, useDoctorProfile } from "./DoctorHome";
 
 type Profile = Schemas["DoctorProfileOut"];
@@ -56,6 +57,20 @@ function ProfileForm({ profile }: { profile: Profile }) {
         ["", "Independent practice"],
         ...(hospitals.data ?? []).map((h) => [h.id, `${h.name}, ${h.city}`] as const),
       ],
+    },
+    {
+      label: "Consultation fee in rupees",
+      name: "consultation_fee",
+      type: "number",
+      min: 0,
+      max: 100000,
+      hint: "Patients see it. They pay you, not PulseIQ.",
+    },
+    {
+      label: "City",
+      name: "city",
+      maxLength: 80,
+      hint: "Where you see patients, if you have no hospital here.",
     },
     { label: "About you", name: "bio", multiline: true, maxLength: 1000 },
   ];
@@ -186,6 +201,7 @@ export function DoctorProfilePage() {
                   <Hours />
                 </Section>
               )}
+              <ClaimSection kind="doctor" />
             </div>
           );
         }}

@@ -145,3 +145,12 @@ export const lists: ListConfig[] = [
     describe: (e) => [String(e.name), e.relationship_label, e.phone],
   },
 ];
+
+const list = (path: string) => lists.filter((config) => config.path === `/patient/${path}`);
+
+export const medicationLists = list("medications");
+export const contactLists = list("emergency-contacts");
+/** Everything without a page of its own. */
+export const historyLists = lists.filter(
+  (config) => !medicationLists.includes(config) && !contactLists.includes(config),
+);

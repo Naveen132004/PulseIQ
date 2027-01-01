@@ -35,6 +35,12 @@ function refresh(): Promise<boolean> {
   return refreshing;
 }
 
+/** The token for something that isn't a request, such as a socket. Null when logged out. */
+export async function tokenForSocket(renew: boolean): Promise<string | null> {
+  if ((renew || !accessToken) && !(await refresh())) return null;
+  return accessToken;
+}
+
 function sendWithToken(request: Request): Promise<Response> {
   if (accessToken) request.headers.set("Authorization", `Bearer ${accessToken}`);
   return globalThis.fetch(request);

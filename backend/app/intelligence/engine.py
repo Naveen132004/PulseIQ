@@ -7,6 +7,8 @@ side by side so that they can be compared on the same data:
   T  fixed limits        the same numbers for everyone
   B  personal baseline   any reading outside the person's own usual range
   P  proposed            B, plus how many signals agree, how long they last, and everyday context
+
+A fourth, M, is machine learning and lives in forest.py. It never raises an alert.
 """
 
 from collections.abc import Collection, Mapping

@@ -1,6 +1,6 @@
 # PulseIQ: Architecture Plan
 
-Status: **architecture approved on 20 December 2026. Accounts, health profile and medical records are built. Submission is about 31 January 2027.**
+Status: **architecture approved on 20 December 2026. All six weeks and the dashboard upgrade of 1 January 2027 are built; the two newest documents below say what was tested. Submission is about 31 January 2027.**
 
 | Requested item | Document |
 |---|---|
@@ -16,6 +16,9 @@ Status: **architecture approved on 20 December 2026. Accounts, health profile an
 | 9. Research novelty strategy | [10-research-strategy.md](research/10-research-strategy.md) |
 | Literature review (in progress) | [literature-review.md](research/literature-review.md) |
 | 10. Roadmap, dependencies, risks, accounts, permissions | [11-roadmap-risks.md](architecture/11-roadmap-risks.md) |
+| Dashboard upgrade: what was missing | [12-gap-analysis.md](architecture/12-gap-analysis.md) |
+| Dashboard upgrade: what was built and tested | [13-upgrade-record.md](architecture/13-upgrade-record.md) |
+| Phase 2: audit, what was built, speed and security | [14-phase-two-record.md](architecture/14-phase-two-record.md) |
 
 Short on time? Read 11 (sections 11.5 and 11.7), then 10, then 01.
 

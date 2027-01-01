@@ -10,11 +10,9 @@ from sqlalchemy.orm import Session
 from app.core.errors import AppError
 from app.models import LifestyleLog
 from app.schemas.health import DayTotals, LifestyleDay, LogOut
+from app.services import wellness
 from app.services.directory import IST
 
-# A common general guide for adults, shown as a guide only. It is not medical advice and a
-# doctor's instruction always comes first.
-WATER_GOAL_ML = 2000
 MAX_PER_DAY = 60
 MAX_AGE = timedelta(days=30)
 
@@ -71,14 +69,20 @@ def _totals(day: date, entries: list[LifestyleLog]) -> DayTotals:
         meals=sum(1 for e in entries if e.kind == "meal" and e.local_day == day),
         activity_minutes=total("activity"),
         sleep_minutes=total("sleep"),
+        protein_g=sum(e.protein_g or 0 for e in entries if e.local_day == day),
+        carbs_g=sum(e.carbs_g or 0 for e in entries if e.local_day == day),
+        fat_g=sum(e.fat_g or 0 for e in entries if e.local_day == day),
     )
 
 
 def day(db: Session, patient_id: uuid.UUID, when: date) -> LifestyleDay:
     entries = _entries(db, patient_id, when)
+    chosen, known = wellness.settings(db, patient_id), wellness.limits(db, patient_id)
     return LifestyleDay(
         totals=_totals(when, entries),
-        water_goal_ml=WATER_GOAL_ML,
+        water_goal_ml=wellness.water_goal(chosen, known),
+        goals=chosen,
+        allergy_notes=wellness.allergy_notes([e for e in entries if e.kind == "meal"], known),
         entries=[LogOut.model_validate(entry) for entry in entries],
     )
 

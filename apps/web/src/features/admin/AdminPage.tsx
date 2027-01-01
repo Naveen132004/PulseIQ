@@ -35,6 +35,7 @@ function Review({ path, name, children }: { path: string; name: string; children
 
 export function AdminPage() {
   const hospitals = useGet<Schemas["HospitalOut"][]>("/admin/hospitals?status=pending");
+  const claims = useGet<Schemas["ClaimReview"][]>("/admin/claims");
   const doctors = useGet<Schemas["PendingDoctorOut"][]>("/admin/doctors");
   return (
     <>
@@ -82,6 +83,43 @@ export function AdminPage() {
                         {d.hospital_name &&
                           `, ${d.hospital_name} (its administrator can also review)`}
                       </p>
+                    </Review>
+                  ))}
+                </ul>
+              )
+            }
+          </Loaded>
+        </Section>
+        <Section title="Claims on map listings">
+          <p className="mb-2 max-w-2xl text-muted">
+            An account says that a place on the public map is theirs. Use a phone number or address
+            you found yourself, not only what the claim says.
+          </p>
+          <Loaded query={claims}>
+            {(items) =>
+              items.length === 0 ? (
+                <p className="text-muted">None waiting.</p>
+              ) : (
+                <ul className="divide-y divide-line">
+                  {items.map((claim) => (
+                    <Review
+                      key={claim.id}
+                      path={`/admin/claims/${claim.id}`}
+                      name={`${claim.account_name}'s claim on ${claim.place_name}`}
+                    >
+                      <p className="font-medium">
+                        {claim.account_name}{" "}
+                        <span className="font-normal text-muted">
+                          ({claim.account_kind}) claims {claim.place_name}
+                          {claim.place_address && `, ${claim.place_address}`}
+                        </span>
+                      </p>
+                      <p className="whitespace-pre-line text-muted">Proof given: {claim.proof}</p>
+                      {!claim.account_ready && (
+                        <p className="font-medium text-attention">
+                          Review the account itself first. The claim can't be approved before that.
+                        </p>
+                      )}
                     </Review>
                   ))}
                 </ul>

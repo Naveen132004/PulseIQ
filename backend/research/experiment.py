@@ -1,4 +1,4 @@
-"""Compares the three monitoring methods on synthetic people with injected events.
+"""Compares the four monitoring methods on synthetic people with injected events.
 
     python -m research.experiment            # prints the report as Markdown
     python -m research.experiment --json     # the same numbers as JSON
@@ -15,8 +15,9 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import cached_property
 
-from app.intelligence import engine
+from app.intelligence import engine, forest
 from app.intelligence.engine import Day
 
 SEED = 20261220
@@ -63,6 +64,10 @@ class Person:
     series: dict[str, dict[date, Day]]
     events: list[Event]
 
+    @cached_property
+    def watcher(self) -> forest.Watcher:
+        return forest.Watcher(self.series)
+
 
 def make_person(rng: random.Random, missing: float = MISSING, faults: float = 0.0) -> Person:
     """`faults` is the share of readings replaced by a far-out value from a day the device
@@ -102,6 +107,12 @@ Method = Callable[[Person, date], bool]
 RANK = {None: 0, "notice": 1, "attention": 2, "important": 3}
 
 
+def learned(person: Person, day: date) -> bool:
+    """Method M: an isolation forest trained on the person's own earlier days."""
+    opinion = person.watcher.judge(day)
+    return opinion is not None and opinion.unusual
+
+
 def methods(z: float) -> dict[str, Method]:
     def proposed(minimum: int, context: bool = True) -> Method:
         return lambda p, day: (
@@ -114,6 +125,9 @@ def methods(z: float) -> dict[str, Method]:
         "P proposed, without context": proposed(2, context=False),
         "P proposed (attention or higher)": proposed(2),
         "P proposed (notice or higher)": proposed(1),
+        "M isolation forest (machine learning)": learned,
+        "P (attention or higher) or M": lambda p, day: proposed(2)(p, day) or learned(p, day),
+        "P (notice or higher) and M": lambda p, day: proposed(1)(p, day) and learned(p, day),
     }
 
 
@@ -243,6 +257,7 @@ def extras(people: list[Person]) -> dict[str, object]:
     both = methods(2.0)
     baseline, proposed = both["B personal baseline"], both["P proposed (attention or higher)"]
     by_baseline, by_proposed = _judge(people, baseline), _judge(people, proposed)
+    by_forest = _judge(people, learned)
     false_alerts = lambda rows: [row["alerts"] - row["true_alerts"] for row in rows]  # noqa: E731
     paired = {
         "false_alerts_per_person": wilcoxon(false_alerts(by_proposed), false_alerts(by_baseline)),
@@ -253,6 +268,14 @@ def extras(people: list[Person]) -> dict[str, object]:
         "f1_per_person": wilcoxon(
             [_f1(row) for row in by_proposed], [_f1(row) for row in by_baseline]
         ),
+    }
+    against_forest = {
+        "false_alerts_per_person": wilcoxon(false_alerts(by_proposed), false_alerts(by_forest)),
+        "recall_per_person": wilcoxon(
+            [row["detected"] / row["events"] for row in by_proposed],
+            [row["detected"] / row["events"] for row in by_forest],
+        ),
+        "f1_per_person": wilcoxon([_f1(row) for row in by_proposed], [_f1(r) for r in by_forest]),
     }
     missing: dict[str, object] = {}
     for share in (0.0, 0.1, 0.25, 0.5):
@@ -271,7 +294,12 @@ def extras(people: list[Person]) -> dict[str, object]:
         "B personal baseline, using data quality": summarise(_judge(faulty, baseline)),
         "B personal baseline, ignoring data quality": summarise(_judge(trusting, baseline)),
     }
-    return {"paired_tests": paired, "missing_data": missing, "faulty_readings": reliability}
+    return {
+        "paired_tests": paired,
+        "paired_tests_forest": against_forest,
+        "missing_data": missing,
+        "faulty_readings": reliability,
+    }
 
 
 def run() -> dict[str, object]:
@@ -281,8 +309,8 @@ def run() -> dict[str, object]:
     results: dict[str, object] = {}
     for z in (1.5, 2.0, 2.5, 3.0):
         for name, method in methods(z).items():
-            if name.startswith("T") and z != 2.0:
-                continue  # fixed limits have no z
+            if (name.startswith("T") or " M" in f" {name}") and z != 2.0:
+                continue  # fixed limits and the forest have no z
             per_person = [
                 score(person, [day for day in judged if method(person, day)]) for person in people
             ]
@@ -389,6 +417,22 @@ def markdown(report: dict[str, object]) -> str:
         )
     lines += [
         "",
+        "The same test, proposed (attention or higher) against the isolation forest. A W+ above "
+        "half of the largest possible value favours the proposed method for recall and F1, and "
+        "the forest for false alerts.",
+        "",
+        "| Measure per person | People who differ | W+ | p |",
+        "|---|---|---|---|",
+    ]
+    for name, test in extra["paired_tests_forest"].items():
+        p = test["p"]
+        shown = "n/a" if p is None else ("< 0.001" if p < 0.001 else f"{p:.3f}")  # type: ignore[operator]
+        lines.append(
+            f"| {name.replace('_', ' ')} | {test['pairs_that_differ']} | {_cell(test['w_plus'])} "
+            f"| {shown} |"
+        )
+    lines += [
+        "",
         "## With days missing",
         "",
         "The same simulated people with a share of all readings removed at random.",
@@ -432,6 +476,9 @@ def markdown(report: dict[str, object]) -> str:
         "- The faulty readings are marked as partial by construction, so the data-quality "
         "comparison shows what the check is worth when it works, not how often it works on "
         "real data.",
+        "- The isolation forest knows nothing about exercise or symptoms, and it was not tuned on "
+        "these people: its two cut-offs are the usual value from the literature and the person's "
+        "own 95th percentile.",
         "- Fixed limits are generic numbers used only for comparison. They are not clinical "
         "guidance.",
         '- Permitted wording: "detected injected deviations in simulated data with precision '

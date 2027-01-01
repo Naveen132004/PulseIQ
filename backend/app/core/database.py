@@ -18,6 +18,11 @@ def get_engine() -> Engine:
     return create_engine(
         get_settings().database_url,
         pool_pre_ping=True,
+        # Up to 30 of PostgreSQL's 100 connections for one process. The default of 15 is fewer
+        # than the 40 requests that FastAPI's thread pool runs at once.
+        pool_size=10,
+        max_overflow=20,
+        pool_timeout=10,
         connect_args={"connect_timeout": 3},
     )
 

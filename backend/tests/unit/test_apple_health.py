@@ -23,6 +23,7 @@ def test_supported_readings_are_converted():
             record("StepCount", at(0), 500, minutes=10, source="Sample iPhone"),
             record("Sleep", at(0, 23), "AsleepCore", minutes=90),
             record("BodyMass", at(0), 70, unit="kg"),
+            record("Height", at(0), 170, unit="cm"),
         )
     )
     assert [(r["metric"], r["value"], r["source"]) for r in readings] == [
@@ -30,10 +31,11 @@ def test_supported_readings_are_converted():
         ("spo2", 97, "watch"),
         ("steps", 500, "phone"),
         ("sleep", 90, "watch"),
+        ("weight", 70, "watch"),
     ]
     assert readings[3]["detail"] == "core"
     assert readings[3]["local_day"] == date(2026, 10, 2)  # sleep belongs to the day it ends
-    assert (reader.seen, reader.unsupported, dict(reader.rejected)) == (5, 1, {})
+    assert (reader.seen, reader.unsupported, dict(reader.rejected)) == (6, 1, {})
     assert (reader.first_at, reader.last_at) == (at(0), at(1, 0, 30))
 
 

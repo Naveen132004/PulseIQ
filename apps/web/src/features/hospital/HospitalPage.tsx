@@ -4,6 +4,7 @@ import { send, type Schemas } from "../../api/client";
 import { useAction, useGet } from "../../api/hooks";
 import { formatDateTime, formValues } from "../../components/format";
 import { Button, ErrorMessage, Field, Loaded, Section, type FieldProps } from "../../components/ui";
+import { ClaimSection } from "../care/ClaimSection";
 import { DeleteButton } from "../patient/DeleteButton";
 
 type Hospital = Schemas["HospitalOut"];
@@ -32,6 +33,23 @@ function ProfileForm({ hospital }: { hospital: Hospital }) {
     { label: "City", name: "city", maxLength: 80, required: true },
     { label: "Address", name: "address", maxLength: 300, required: true },
     { label: "Phone", name: "phone", type: "tel", required: true },
+    {
+      label: "Website",
+      name: "website",
+      type: "url",
+      maxLength: 200,
+      hint: "Starts with https://",
+    },
+    {
+      label: "Latitude",
+      name: "latitude",
+      type: "number",
+      step: "any",
+      min: -90,
+      max: 90,
+      hint: "With both, patients can find you under “Near me” and get exact directions.",
+    },
+    { label: "Longitude", name: "longitude", type: "number", step: "any", min: -180, max: 180 },
   ];
   return (
     <form
@@ -47,7 +65,7 @@ function ProfileForm({ hospital }: { hospital: Hospital }) {
           <Field
             key={field.name}
             {...field}
-            defaultValue={hospital[field.name]}
+            defaultValue={hospital[field.name] ?? undefined}
             error={save.error}
           />
         ))}
@@ -262,6 +280,7 @@ export function HospitalPage() {
             <Section title="Hospital details">
               <ProfileForm hospital={found} />
             </Section>
+            <ClaimSection kind="hospital" />
           </div>
         </>
       )}

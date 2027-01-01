@@ -2,7 +2,7 @@
 
 ## 8.1 Patient onboarding
 
-Register → core privacy notice and consent → basic profile → allergies, conditions, medications (each skippable) → emergency contact → connect Health Connect on mobile or continue with manual entry → dashboard with "Building your baseline: 0 of 14 days".
+Register → core privacy notice and consent → basic profile → allergies, conditions, medications (each skippable) → emergency contact → connect a phone or strap under Connected Devices, upload an Apple Health export, or continue with manual entry → dashboard with "Building your baseline: 0 of 14 days".
 
 ## 8.2 Doctor onboarding
 

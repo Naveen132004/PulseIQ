@@ -137,7 +137,10 @@ def test_appointment_steps_and_consultation_notes(patient, other, doctor, new_do
     assert doctor.call("POST", f"{base}/accept").status_code == 409
     assert doctor.call("POST", f"{base}/complete").status_code == 409  # not started yet
     with get_engine().begin() as db:
-        db.execute(text("UPDATE appointments SET starts_at = now() - interval '1 hour'"))
+        db.execute(
+            text("UPDATE appointments SET starts_at = now() - interval '1 hour' WHERE id = :id"),
+            {"id": appointment["id"]},
+        )
     assert doctor.call("POST", f"{base}/complete").status_code == 204
 
     mine = f"/patient/appointments/{appointment['id']}/consultation"

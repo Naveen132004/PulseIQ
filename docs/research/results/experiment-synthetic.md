@@ -15,6 +15,9 @@ Produced by `python -m research.experiment`. Do not edit by hand.
 | P proposed, without context | 0.725 (0.665 to 0.787) | 0.765 (0.708 to 0.826) | 0.744 | 0.117 (0.089 to 0.146) | 0.631 | 0.527 |
 | P proposed (attention or higher) | 0.882 (0.83 to 0.929) | 0.76 (0.703 to 0.822) | 0.816 | 0.041 (0.023 to 0.062) | 0.062 | 0.53 |
 | P proposed (notice or higher) | 0.464 (0.431 to 0.497) | 0.944 (0.908 to 0.975) | 0.622 | 0.455 (0.408 to 0.502) | 0.662 | 0.151 |
+| M isolation forest (machine learning) | 0.932 (0.849 to 1.0) | 0.204 (0.161 to 0.251) | 0.335 | 0.006 (0.0 to 0.014) | 0.015 | 0.575 |
+| P (attention or higher) or M | 0.866 (0.812 to 0.915) | 0.76 (0.703 to 0.822) | 0.81 | 0.047 (0.029 to 0.068) | 0.077 | 0.523 |
+| P (notice or higher) and M | 0.953 (0.875 to 1.0) | 0.204 (0.161 to 0.251) | 0.336 | 0.004 (0.0 to 0.01) | 0.015 | 0.575 |
 
 ## Recall by the size of the injected change (z = 2)
 
@@ -27,6 +30,9 @@ Size is in units of the person's own day-to-day noise. Small changes are expecte
 | P proposed, without context | 0.38 | 0.804 | 0.896 | 1.0 |
 | P proposed (attention or higher) | 0.38 | 0.804 | 0.875 | 1.0 |
 | P proposed (notice or higher) | 0.84 | 0.941 | 1.0 | 1.0 |
+| M isolation forest (machine learning) | 0.0 | 0.196 | 0.208 | 0.426 |
+| P (attention or higher) or M | 0.38 | 0.804 | 0.875 | 1.0 |
+| P (notice or higher) and M | 0.0 | 0.196 | 0.208 | 0.426 |
 
 ## Across settings
 
@@ -41,6 +47,9 @@ Size is in units of the person's own day-to-day noise. Small changes are expecte
 | P proposed, without context | 2.0 | 0.725 | 0.765 | 0.744 | 0.117 |
 | P proposed (attention or higher) | 2.0 | 0.882 | 0.76 | 0.816 | 0.041 |
 | P proposed (notice or higher) | 2.0 | 0.464 | 0.944 | 0.622 | 0.455 |
+| M isolation forest (machine learning) | 2.0 | 0.932 | 0.204 | 0.335 | 0.006 |
+| P (attention or higher) or M | 2.0 | 0.866 | 0.76 | 0.81 | 0.047 |
+| P (notice or higher) and M | 2.0 | 0.953 | 0.204 | 0.336 | 0.004 |
 | B personal baseline | 2.5 | 0.578 | 0.878 | 0.697 | 0.272 |
 | P proposed, without context | 2.5 | 0.79 | 0.633 | 0.703 | 0.068 |
 | P proposed (attention or higher) | 2.5 | 0.961 | 0.633 | 0.763 | 0.01 |
@@ -61,6 +70,14 @@ W+ is the rank sum of the people for whom the proposed method had the higher val
 | false alerts per person | 40 | 0 | < 0.001 |
 | recall per person | 24 | 0 | < 0.001 |
 | f1 per person | 40 | 800.0 | < 0.001 |
+
+The same test, proposed (attention or higher) against the isolation forest. A W+ above half of the largest possible value favours the proposed method for recall and F1, and the forest for false alerts.
+
+| Measure per person | People who differ | W+ | p |
+|---|---|---|---|
+| false alerts per person | 16 | 123.0 | 0.003 |
+| recall per person | 39 | 780.0 | < 0.001 |
+| f1 per person | 40 | 811.5 | < 0.001 |
 
 ## With days missing
 
@@ -94,6 +111,7 @@ The same simulated people with a share of all readings removed at random.
 - The same author wrote the event generator and the engine, and the injected events match what the engine was designed to look for. This favours the proposed method. The engine's settings were fixed before this script was first run and were not tuned on it.
 - The proposed method raises fewer alerts by waiting for agreement or a second day, so it misses more small, short changes than the baseline method does.
 - The faulty readings are marked as partial by construction, so the data-quality comparison shows what the check is worth when it works, not how often it works on real data.
+- The isolation forest knows nothing about exercise or symptoms, and it was not tuned on these people: its two cut-offs are the usual value from the literature and the person's own 95th percentile.
 - Fixed limits are generic numbers used only for comparison. They are not clinical guidance.
 - Permitted wording: "detected injected deviations in simulated data with precision X". These numbers are not evidence about detecting illness.
 

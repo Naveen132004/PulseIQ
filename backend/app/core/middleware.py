@@ -24,7 +24,8 @@ async def request_context(
     response = await call_next(request)
     response.headers["X-Request-ID"] = request_id
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Cache-Control"] = "no-store"
+    # no-transform: a proxy that compresses a stream of events may hold them back.
+    response.headers["Cache-Control"] = "no-store, no-transform"
     # The query string is left out: it may hold search terms.
     log.info(
         "request",

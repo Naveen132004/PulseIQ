@@ -36,7 +36,7 @@ function ReminderForm({ onDone }: { onDone: () => void }) {
         name="label"
         required
         maxLength={120}
-        hint="For example: take a walk, or log my water."
+        hint="For example: take my evening tablet, or go for a walk."
         error={save.error}
       />
       <Field

@@ -21,19 +21,20 @@ PASSWORD = "correct horse battery"
 def test_database():
     """A fresh database built by the real migrations."""
     settings = get_settings()
-    assert settings.postgres_db == "pulseiq_test"
+    name = settings.postgres_db
+    assert name.startswith("pulseiq_test_")
     admin = create_engine(
         settings.database_url.set(database="postgres"), isolation_level="AUTOCOMMIT"
     )
     with admin.connect() as db:
-        db.execute(text("DROP DATABASE IF EXISTS pulseiq_test WITH (FORCE)"))
-        db.execute(text("CREATE DATABASE pulseiq_test"))
+        db.execute(text(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)"))
+        db.execute(text(f"CREATE DATABASE {name}"))
     command.upgrade(Config("alembic.ini"), "head")
     ensure_bucket()
     yield
     get_engine().dispose()
     with admin.connect() as db:
-        db.execute(text("DROP DATABASE pulseiq_test WITH (FORCE)"))
+        db.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
 
 
 @pytest.fixture(autouse=True)

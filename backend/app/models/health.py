@@ -44,6 +44,7 @@ class Measurement(UUIDPrimaryKey, Base):
     __table_args__ = (
         UniqueConstraint("patient_id", "metric", "start_at", "end_at", "source"),
         Index("ix_measurements_patient_metric_day", "patient_id", "metric", "local_day"),
+        Index("ix_measurements_connection_record", "connection_id", "external_id"),
     )
 
     patient_id: Mapped[uuid.UUID] = mapped_column(
@@ -59,6 +60,14 @@ class Measurement(UUIDPrimaryKey, Base):
     # The device's name is not kept: it usually holds a person's name.
     source: Mapped[str] = mapped_column(String(10))
     detail: Mapped[str | None] = mapped_column(String(20))  # sleep stage
+    # Empty for uploaded exports and readings entered by hand.
+    connection_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("device_connections.id", ondelete="CASCADE")
+    )
+    # The app that recorded it, such as com.sec.android.app.shealth, and that app's record ID.
+    origin: Mapped[str | None] = mapped_column(String(100))
+    external_id: Mapped[str | None] = mapped_column(String(80))
+    received_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class DailySummary(Base):
@@ -91,3 +100,27 @@ class LifestyleLog(PatientOwned, Base):
     amount: Mapped[float | None] = mapped_column(Float)  # ml, kcal or minutes, by kind
     label: Mapped[str | None] = mapped_column(String(200))
     detail: Mapped[str | None] = mapped_column(String(20))
+    # Only for meals, and only when the patient knows them.
+    protein_g: Mapped[float | None] = mapped_column(Float)
+    carbs_g: Mapped[float | None] = mapped_column(Float)
+    fat_g: Mapped[float | None] = mapped_column(Float)
+
+
+class WellnessSettings(Base):
+    """Daily goals the patient chose, their diet, and what a doctor told them to limit."""
+
+    __tablename__ = "wellness_settings"
+
+    patient_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("patient_profiles.id", ondelete="CASCADE"), primary_key=True
+    )
+    calories: Mapped[int | None] = mapped_column(Integer)
+    protein_g: Mapped[int | None] = mapped_column(Integer)
+    carbs_g: Mapped[int | None] = mapped_column(Integer)
+    fat_g: Mapped[int | None] = mapped_column(Integer)
+    water_ml: Mapped[int | None] = mapped_column(Integer)
+    activity_minutes: Mapped[int | None] = mapped_column(Integer)
+    sleep_minutes: Mapped[int | None] = mapped_column(Integer)
+    diet: Mapped[str | None] = mapped_column(String(20))
+    limited_by_doctor: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    suggestions: Mapped[bool] = mapped_column(Boolean, default=True)

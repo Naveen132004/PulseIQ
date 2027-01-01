@@ -47,9 +47,7 @@ export function AuthFrame({
     <div className="grid overflow-clip rounded-3xl bg-surface lg:grid-cols-[5fr_6fr]">
       <aside className="on-dark strip hidden bg-theatre text-white lg:block">
         <div className="sticky top-0 flex max-h-dvh min-h-[36rem] flex-col justify-between gap-10 p-10">
-          <p className="max-w-xs text-3xl leading-tight font-bold [font-stretch:112%]">
-            Know what is unusual for you
-          </p>
+          <p className="max-w-xs text-3xl leading-tight font-bold">Know what is unusual for you</p>
           <Trace labels />
           <p className="max-w-sm text-white/85">
             PulseIQ compares each day with your own past days and tells you what changed. The line

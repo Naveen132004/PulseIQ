@@ -4,7 +4,9 @@ An AI-enabled personal healthcare and wellness system. Final-year B.Tech project
 
 PulseIQ is for health awareness. It does not diagnose, prescribe or contact emergency services.
 
-**Working now:** patient, doctor and hospital accounts, login sessions, health profile, private
+**Working now:** an overview dashboard, a Live Health Monitor, connected devices (an Android phone with
+Health Connect, or a Bluetooth heart-rate strap in Chrome or Edge), doctor and hospital search,
+insights worked out by fixed rules, a health timeline, patient, doctor and hospital accounts, login sessions, health profile, private
 medical records, doctor search, appointments with rescheduling, consultation notes with
 prescriptions, sharing records with a doctor by consent, Apple Health import with daily trends and
 a personal usual range, lifestyle logs (water, meals, activity, sleep), alerts that show the
@@ -12,7 +14,9 @@ readings and context behind them, a patient-started SOS with a link for helpers,
 private cycle log, an AI assistant with safety checks (it needs an AI key; a free one
 works, see below), readings entered by hand, notifications and weekly reminders inside the website,
 sign-up and password reset with a code sent by email, and account deletion.
-**Not built yet:** live watch sync, and messages to a phone when the website is closed. See the [architecture plan](docs/README.md) and
+**Built but not yet tried on real hardware:** the Android app's Health Connect sync and the Bluetooth
+strap. **Not built:** an iPhone app for Apple HealthKit (it needs a Mac and a paid Apple account; an
+Apple Health export file can be uploaded instead), and messages to a phone when the website is closed. See the [architecture plan](docs/README.md) and
 [six-week roadmap](docs/architecture/11-roadmap-risks.md).
 
 ## Run it
@@ -47,10 +51,10 @@ Stop with `python scripts/dev.py down`. Data is kept.
 python scripts/dev.py demo
 ```
 
-This adds four clearly labelled, made-up accounts (patient, doctor, hospital, administrator)
-with 45 days of generated readings, alerts, a report, an appointment and a sharing consent. It
-prints the email addresses; the password is `DEMO_PASSWORD` in `.env`. Add `--reset` to rebuild
-them with fresh dates. It runs only in development and is not in the production image. The
+This adds clearly labelled, made-up accounts: one patient, one administrator, five doctors and three
+hospitals, with 45 days of generated readings, a sample phone that has synced today, alerts, a
+report, an appointment and a sharing consent. It prints the email addresses to log in with; the password is `DEMO_PASSWORD` in `.env`. Add `--reset` to rebuild
+them with fresh dates (at most once in ten minutes, because of the sign-up limit). It runs only in development and is not in the production image. The
 step-by-step demonstration is in [docs/testing/demo-walkthrough.md](docs/testing/demo-walkthrough.md).
 
 ### Email codes
@@ -135,6 +139,31 @@ anyone. Fixed rules and a second model check run before and after every answer; 
 [docs/research/results/week5-assistant-safety.md](docs/research/results/week5-assistant-safety.md)
 for what those checks catch and miss.
 
+### Connect a device
+
+Open **Connected Devices** in the patient menu.
+
+- **Android phone:** build and install the app ([docs/testing/watch-check.md](docs/testing/watch-check.md)),
+  choose Add a phone on the website, and type the code into the app. The phone must be able to reach the server,
+  so use the public HTTPS address, or this computer's address on the same Wi-Fi while testing.
+- **Bluetooth strap:** works in Chrome and Edge, while the page stays open.
+- **iPhone and Apple Watch:** upload an Apple Health export under Health Analytics.
+
+A website can't read Health Connect or HealthKit by itself. Readings that arrive by sync are never
+shown as live; only a strap that is sending at that moment is.
+
+### Hospitals and doctors on the public map (optional)
+
+Find Hospitals and Find Doctors always search those registered on PulseIQ. To also list places from
+OpenStreetMap, in a separate list that can't be booked, set `PLACES_URL` in `.env` to an Overpass API
+address, for example `https://overpass-api.de/api/interpreter`. It is free and needs no key. Only the
+position, rounded to about 1 km, is sent. It is off when the setting is empty.
+
+To let people type a town instead of sharing their location, also set `GEOCODE_URL`, for example
+`https://nominatim.openstreetmap.org/search`. Only the town's name is sent. Both public servers are
+for light use: with many visitors, run your own. A registered hospital or doctor can claim their
+entry on the map; an administrator decides. PulseIQ never creates an account from the map.
+
 ## Test it
 
 | Part | Command |
@@ -215,7 +244,7 @@ were read by the developer, not rated by a clinician, and a single run of one mo
 | Folder | Contents |
 |---|---|
 | `apps/web` | React website |
-| `apps/mobile` | React Native app; currently the watch data check |
+| `apps/mobile` | React Native app for Android: pairing, Health Connect sync, watch data check |
 | `backend` | FastAPI, Celery workers, migrations, tests |
 | `docs` | Architecture, API, database, research |
 | `scripts` | Developer commands |

@@ -22,6 +22,7 @@ PUBLIC = {
     ("GET", f"{PREFIX}/directory/specializations"),
     ("GET", f"{PREFIX}/public/sos/{{token}}"),
     ("POST", f"{PREFIX}/public/sos/{{token}}/acknowledge"),
+    ("POST", f"{PREFIX}/device/pair"),
 }
 # The only role allowed under each path. Anything else must be listed as open to all roles.
 OWNERS = {
@@ -30,6 +31,8 @@ OWNERS = {
     "/hospital/": "hospital_admin",
     "/admin/": "platform_admin",
 }
+# The phone app's own token opens these. No person's login does.
+PHONE = f"{PREFIX}/device/"
 ANY_ROLE = ("/me", "/auth/", "/directory/", "/public/")
 ENDPOINTS = [
     (method.upper(), path)
@@ -44,6 +47,8 @@ def owner(path: str) -> str | None:
     for prefix, role in OWNERS.items():
         if relative.startswith(prefix):
             return role
+    if path.startswith(PHONE):
+        return None
     assert relative.startswith(ANY_ROLE), f"Decide who may call {path}"
     return None
 
@@ -75,3 +80,10 @@ def test_each_role_is_kept_out_of_the_other_areas(patient, role):
             assert response.status_code == 403, (role, method, path)
             checked += 1
     assert checked > 30
+
+
+def test_no_login_opens_the_phone_endpoints(patient):
+    for method, path in ENDPOINTS:
+        if path.startswith(PHONE) and (method, path) not in PUBLIC:
+            response = patient.call(method, path.removeprefix(PREFIX))
+            assert response.status_code == 401, (method, path)
