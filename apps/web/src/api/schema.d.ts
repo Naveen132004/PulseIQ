@@ -4,10372 +4,10265 @@
  */
 
 export interface paths {
-  "/health": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Is the process running? */
-    get: operations["health_health_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/ready": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Are the dependencies reachable? */
-    get: operations["ready_ready_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/register/patient": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Register Patient */
-    post: operations["register_patient_api_v1_auth_register_patient_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/register/doctor": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Register Doctor */
-    post: operations["register_doctor_api_v1_auth_register_doctor_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/register/hospital": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Register Hospital */
-    post: operations["register_hospital_api_v1_auth_register_hospital_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Login */
-    post: operations["login_api_v1_auth_login_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/password/forgot": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Forgot Password
-     * @description Emails a reset code. The answer is the same whether or not the account exists.
-     */
-    post: operations["forgot_password_api_v1_auth_password_forgot_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/password/reset": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Reset Password
-     * @description Sets a new password with an emailed code and logs the account out everywhere.
-     */
-    post: operations["reset_password_api_v1_auth_password_reset_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/refresh": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Refresh */
-    post: operations["refresh_api_v1_auth_refresh_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/logout": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Logout */
-    post: operations["logout_api_v1_auth_logout_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/logout-all": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Logout All */
-    post: operations["logout_all_api_v1_auth_logout_all_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Me */
-    get: operations["me_api_v1_me_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/email/verify": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Verify Email
-     * @description Confirms the address with the code sent to it. A new account works only after this.
-     */
-    post: operations["verify_email_api_v1_me_email_verify_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/email/verification": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Send Verification
-     * @description Emails a new confirmation code. Earlier ones stop working.
-     */
-    post: operations["send_verification_api_v1_me_email_verification_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/delete": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Delete Account
-     * @description Deletes the account and everything it owns, after checking the password again.
-     */
-    post: operations["delete_account_api_v1_me_delete_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/sessions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Sessions */
-    get: operations["sessions_api_v1_me_sessions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/sessions/{session_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** End Session */
-    delete: operations["end_session_api_v1_me_sessions__session_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/notifications": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List Notifications
-     * @description The newest 50, and how many are unread in all. Kept for 90 days.
-     */
-    get: operations["list_notifications_api_v1_me_notifications_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/notifications/read": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Read All */
-    post: operations["read_all_api_v1_me_notifications_read_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/notifications/{notification_id}/read": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Read One */
-    post: operations["read_one_api_v1_me_notifications__notification_id__read_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/profile": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Profile */
-    get: operations["read_profile_api_v1_patient_profile_get"];
-    /** Update Profile */
-    put: operations["update_profile_api_v1_patient_profile_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/conditions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_conditions_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_conditions_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/conditions/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_conditions__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_conditions__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/surgeries": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_surgeries_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_surgeries_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/surgeries/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_surgeries__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_surgeries__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/allergies": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_allergies_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_allergies_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/allergies/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_allergies__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_allergies__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/medications": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_medications_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_medications_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/medications/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_medications__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_medications__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/symptoms": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_symptoms_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_symptoms_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/symptoms/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_symptoms__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_symptoms__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/emergency-contacts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_emergency_contacts_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_emergency_contacts_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/emergency-contacts/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_emergency_contacts__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_emergency_contacts__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/reminders": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Items */
-    get: operations["list_items_api_v1_patient_reminders_get"];
-    put?: never;
-    /** Create Item */
-    post: operations["create_item_api_v1_patient_reminders_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/reminders/{item_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Item */
-    put: operations["update_item_api_v1_patient_reminders__item_id__put"];
-    post?: never;
-    /** Delete Item */
-    delete: operations["delete_item_api_v1_patient_reminders__item_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/records": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Search Records */
-    get: operations["search_records_api_v1_patient_records_get"];
-    put?: never;
-    /** Upload Record */
-    post: operations["upload_record_api_v1_patient_records_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/records/{report_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Record */
-    put: operations["update_record_api_v1_patient_records__report_id__put"];
-    post?: never;
-    /** Delete Record */
-    delete: operations["delete_record_api_v1_patient_records__report_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/records/{report_id}/content": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Record File */
-    get: operations["read_record_file_api_v1_patient_records__report_id__content_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/imports": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Imports */
-    get: operations["list_imports_api_v1_patient_health_imports_get"];
-    put?: never;
-    /**
-     * Import Export
-     * @description Reads an Apple Health export. The file is checked, read once and not kept.
-     *
-     *     Importing the same file again adds nothing.
-     */
-    post: operations["import_export_api_v1_patient_health_imports_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/readings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List Readings
-     * @description The newest 100 readings entered by hand.
-     */
-    get: operations["list_readings_api_v1_patient_health_readings_get"];
-    put?: never;
-    /**
-     * Add Reading
-     * @description One reading entered by hand. It is marked as such wherever it is shown.
-     */
-    post: operations["add_reading_api_v1_patient_health_readings_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/readings/{reading_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Reading */
-    delete: operations["delete_reading_api_v1_patient_health_readings__reading_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/data": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /**
-     * Delete Health Data
-     * @description Deletes every reading, imported or entered by hand, with summaries and import records.
-     */
-    delete: operations["delete_health_data_api_v1_patient_health_data_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/overview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Health Overview */
-    get: operations["health_overview_api_v1_patient_health_overview_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/trends/{metric}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Health Trend
-     * @description Daily values with the usual range worked out from the 28 days before each day.
-     */
-    get: operations["health_trend_api_v1_patient_health_trends__metric__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/lifestyle": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Lifestyle Day */
-    get: operations["lifestyle_day_api_v1_patient_lifestyle_get"];
-    put?: never;
-    /** Add Log */
-    post: operations["add_log_api_v1_patient_lifestyle_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/lifestyle/week": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Lifestyle Week */
-    get: operations["lifestyle_week_api_v1_patient_lifestyle_week_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/wellness": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Wellness Settings */
-    get: operations["wellness_settings_api_v1_patient_wellness_get"];
-    /**
-     * Set Wellness
-     * @description Daily goals, diet, and what a doctor told the patient to limit.
-     */
-    put: operations["set_wellness_api_v1_patient_wellness_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/wellness/suggestions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Wellness Suggestions
-     * @description General suggestions from fixed rules, each with the numbers that led to it.
-     */
-    get: operations["wellness_suggestions_api_v1_patient_wellness_suggestions_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/lifestyle/{log_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Log */
-    delete: operations["delete_log_api_v1_patient_lifestyle__log_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Devices */
-    get: operations["list_devices_api_v1_patient_devices_get"];
-    put?: never;
-    /**
-     * Add Device
-     * @description A phone gets a code to type into the app. A Bluetooth sensor is connected at once.
-     */
-    post: operations["add_device_api_v1_patient_devices_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}/code": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** New Code */
-    post: operations["new_code_api_v1_patient_devices__device_id__code_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}/connect": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Reconnect Sensor
-     * @description Only for a Bluetooth sensor the browser has just found again.
-     */
-    post: operations["reconnect_sensor_api_v1_patient_devices__device_id__connect_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}/disconnect": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Disconnect
-     * @description Stops the device at once. Readings already received are kept.
-     */
-    post: operations["disconnect_api_v1_patient_devices__device_id__disconnect_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /**
-     * Remove
-     * @description Removes the device, its sync history and every reading it sent.
-     */
-    delete: operations["remove_api_v1_patient_devices__device_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}/syncs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Sync History */
-    get: operations["sync_history_api_v1_patient_devices__device_id__syncs_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/devices/{device_id}/samples": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Stream Samples
-     * @description Heart rate from a Bluetooth sensor that is connected to the open page.
-     */
-    post: operations["stream_samples_api_v1_patient_devices__device_id__samples_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/live": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Live Readings
-     * @description The newest reading of each kind, how fresh it is, and where it came from.
-     */
-    get: operations["live_readings_api_v1_patient_live_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/live/history": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Live History */
-    get: operations["live_history_api_v1_patient_live_history_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/live/events": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Live Events
-     * @description Server-sent events that say "something changed". They never carry a reading.
-     *
-     *     The stream ends after ten minutes, so a page that stays open has its login checked again.
-     */
-    get: operations["live_events_api_v1_patient_live_events_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/measurements": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Stored Measurements
-     * @description Single readings with their time and source, newest first.
-     */
-    get: operations["stored_measurements_api_v1_patient_health_measurements_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/health/sleep": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Sleep Nights
-     * @description The newest nights with the time spent in each stage, where the device recorded stages.
-     */
-    get: operations["sleep_nights_api_v1_patient_health_sleep_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/insights": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Day Explained
-     * @description What changed, which readings show it, and how reliable they are. Not a diagnosis.
-     */
-    get: operations["day_explained_api_v1_patient_insights_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/intelligence": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Whole Picture
-     * @description Usual ranges, how complete the data is, the machine learning opinion, and past events.
-     */
-    get: operations["whole_picture_api_v1_patient_intelligence_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/timeline": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Whole Record
-     * @description Newest first. The cycle log is kept apart and never appears here.
-     */
-    get: operations["whole_record_api_v1_patient_timeline_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/alerts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List Alerts
-     * @description Each alert carries the readings, ranges and context it was built from.
-     */
-    get: operations["list_alerts_api_v1_patient_alerts_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/alerts/{alert_id}/acknowledge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Acknowledge Alert */
-    post: operations["acknowledge_alert_api_v1_patient_alerts__alert_id__acknowledge_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/sos": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Sos */
-    get: operations["list_sos_api_v1_patient_sos_get"];
-    put?: never;
-    /**
-     * Start Sos
-     * @description Only the patient can start an SOS. PulseIQ does not contact anyone by itself.
-     */
-    post: operations["start_sos_api_v1_patient_sos_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/sos/{event_id}/{action}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** End Sos */
-    post: operations["end_sos_api_v1_patient_sos__event_id___action__post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/public/sos/{token}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * View Sos
-     * @description For the person the patient sent the link to. Needs no account and shows no health data.
-     */
-    get: operations["view_sos_api_v1_public_sos__token__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/public/sos/{token}/acknowledge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Acknowledge Sos */
-    post: operations["acknowledge_sos_api_v1_public_sos__token__acknowledge_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/assistant": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Assistant State */
-    get: operations["assistant_state_api_v1_patient_assistant_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/assistant/consent": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /**
-     * Assistant Consent
-     * @description Needed before the first question. Questions go to an outside AI service; readings and
-     *     records go only if `use_health_data` is true.
-     */
-    put: operations["assistant_consent_api_v1_patient_assistant_consent_put"];
-    post?: never;
-    /**
-     * Assistant Withdraw
-     * @description Turns the assistant off and deletes the conversation.
-     */
-    delete: operations["assistant_withdraw_api_v1_patient_assistant_consent_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/assistant/messages": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Assistant Ask
-     * @description Returns the stored question and the reply. `kind` says what the reply is: `answer` from
-     *     the AI model, `urgent` (fixed emergency text, no model involved) or `refused` (fixed text,
-     *     because the model's draft broke a safety rule).
-     */
-    post: operations["assistant_ask_api_v1_patient_assistant_messages_post"];
-    /** Assistant Clear */
-    delete: operations["assistant_clear_api_v1_patient_assistant_messages_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/cycle": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Cycle State */
-    get: operations["cycle_state_api_v1_patient_cycle_get"];
-    /**
-     * Cycle Enable
-     * @description Turns the cycle log on. It is never shared with doctors, contacts or the assistant.
-     */
-    put: operations["cycle_enable_api_v1_patient_cycle_put"];
-    post?: never;
-    /**
-     * Cycle Disable
-     * @description Turns the cycle log off and deletes every entry.
-     */
-    delete: operations["cycle_disable_api_v1_patient_cycle_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/cycle/logs/{day}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Cycle Save */
-    put: operations["cycle_save_api_v1_patient_cycle_logs__day__put"];
-    post?: never;
-    /** Cycle Remove */
-    delete: operations["cycle_remove_api_v1_patient_cycle_logs__day__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/appointments": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Appointments */
-    get: operations["list_appointments_api_v1_patient_appointments_get"];
-    put?: never;
-    /**
-     * Book Appointment
-     * @description Booking shares nothing. Sharing is a separate choice under consents.
-     */
-    post: operations["book_appointment_api_v1_patient_appointments_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/appointments/{appointment_id}/cancel": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Cancel Appointment */
-    post: operations["cancel_appointment_api_v1_patient_appointments__appointment_id__cancel_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/appointments/{appointment_id}/reschedule": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Reschedule Appointment
-     * @description The doctor is asked to accept the new time.
-     */
-    post: operations["reschedule_appointment_api_v1_patient_appointments__appointment_id__reschedule_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/appointments/{appointment_id}/consultation": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Consultation */
-    get: operations["read_consultation_api_v1_patient_appointments__appointment_id__consultation_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/consents": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Consents */
-    get: operations["list_consents_api_v1_patient_consents_get"];
-    put?: never;
-    /**
-     * Grant Consent
-     * @description Replaces any earlier sharing with the same doctor.
-     */
-    post: operations["grant_consent_api_v1_patient_consents_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/consents/{consent_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Revoke Consent */
-    delete: operations["revoke_consent_api_v1_patient_consents__consent_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/consent-requests": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Requests */
-    get: operations["list_requests_api_v1_patient_consent_requests_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/consent-requests/{request_id}/decline": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Decline Request */
-    post: operations["decline_request_api_v1_patient_consent_requests__request_id__decline_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/patient/access-history": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Access History
-     * @description Every time a doctor opened part of your record.
-     */
-    get: operations["access_history_api_v1_patient_access_history_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/specializations": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Specializations
-     * @description Public, because the doctor registration form needs it.
-     */
-    get: operations["specializations_api_v1_directory_specializations_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/summary": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Summary */
-    get: operations["summary_api_v1_directory_summary_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/hospitals": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Hospitals
-     * @description Hospitals registered and approved on PulseIQ.
-     */
-    get: operations["hospitals_api_v1_directory_hospitals_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/hospitals/nearby": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Hospitals Nearby
-     * @description Registered hospitals near a position, nearest first. The position isn't stored.
-     */
-    post: operations["hospitals_nearby_api_v1_directory_hospitals_nearby_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/outside": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Places Outside
-     * @description Hospitals, or clinics and doctors, on a public map. None can be booked through PulseIQ.
-     */
-    post: operations["places_outside_api_v1_directory_outside_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/towns": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Towns
-     * @description Positions of Indian towns and areas with this name, for a search without GPS.
-     */
-    post: operations["towns_api_v1_directory_towns_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/hospitals/{hospital_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Hospital */
-    get: operations["hospital_api_v1_directory_hospitals__hospital_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/doctors": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Doctors
-     * @description Verified doctors. `q` looks in the name, specialization, hospital, department and city.
-     */
-    get: operations["doctors_api_v1_directory_doctors_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/doctors/{doctor_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Doctor */
-    get: operations["doctor_api_v1_directory_doctors__doctor_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/directory/doctors/{doctor_id}/slots": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Slots
-     * @description Free half-hour slots on one day, in Indian Standard Time.
-     */
-    get: operations["slots_api_v1_directory_doctors__doctor_id__slots_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/profile": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Profile */
-    get: operations["read_profile_api_v1_doctor_profile_get"];
-    /**
-     * Update Profile
-     * @description Changing your name, registration or hospital sends the profile back for review.
-     */
-    put: operations["update_profile_api_v1_doctor_profile_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/availability": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Availability */
-    get: operations["read_availability_api_v1_doctor_availability_get"];
-    /** Set Availability */
-    put: operations["set_availability_api_v1_doctor_availability_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/appointments": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Appointments */
-    get: operations["list_appointments_api_v1_doctor_appointments_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/appointments/{appointment_id}/{action}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Change Appointment */
-    post: operations["change_appointment_api_v1_doctor_appointments__appointment_id___action__post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/appointments/{appointment_id}/consultation": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Consultation */
-    get: operations["read_consultation_api_v1_doctor_appointments__appointment_id__consultation_get"];
-    /** Write Consultation */
-    put: operations["write_consultation_api_v1_doctor_appointments__appointment_id__consultation_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Shared Patients
-     * @description Patients who are sharing something with you now.
-     */
-    get: operations["shared_patients_api_v1_doctor_patients_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Patient Access */
-    get: operations["patient_access_api_v1_doctor_patients__patient_id__get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/consent-requests": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Request Access */
-    post: operations["request_access_api_v1_doctor_patients__patient_id__consent_requests_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/summary": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Summary */
-    get: operations["summary_api_v1_doctor_patients__patient_id__summary_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/history": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** History */
-    get: operations["history_api_v1_doctor_patients__patient_id__history_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/medications": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Medications */
-    get: operations["medications_api_v1_doctor_patients__patient_id__medications_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/symptoms": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Symptoms */
-    get: operations["symptoms_api_v1_doctor_patients__patient_id__symptoms_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/measurements": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Shared Measurements
-     * @description Daily summaries only, never single readings.
-     */
-    get: operations["shared_measurements_api_v1_doctor_patients__patient_id__measurements_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/records": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Shared Records
-     * @description Only the reports the patient picked.
-     */
-    get: operations["shared_records_api_v1_doctor_patients__patient_id__records_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/patients/{patient_id}/records/{report_id}/content": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Shared Record File */
-    get: operations["shared_record_file_api_v1_doctor_patients__patient_id__records__report_id__content_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/doctor/claim": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * My Claim
-     * @description The public map listing this account says is its own, if any.
-     */
-    get: operations["my_claim_api_v1_doctor_claim_get"];
-    put?: never;
-    /**
-     * Claim Listing
-     * @description Asks a reviewer to link a public map listing to this account.
-     */
-    post: operations["claim_listing_api_v1_doctor_claim_post"];
-    /** Withdraw Claim */
-    delete: operations["withdraw_claim_api_v1_doctor_claim_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/profile": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Read Profile */
-    get: operations["read_profile_api_v1_hospital_profile_get"];
-    /** Update Profile */
-    put: operations["update_profile_api_v1_hospital_profile_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/departments": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Departments */
-    get: operations["list_departments_api_v1_hospital_departments_get"];
-    put?: never;
-    /** Add Department */
-    post: operations["add_department_api_v1_hospital_departments_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/departments/{department_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete Department */
-    delete: operations["delete_department_api_v1_hospital_departments__department_id__delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/doctors": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List Doctors
-     * @description Doctors who chose this hospital in their profile.
-     */
-    get: operations["list_doctors_api_v1_hospital_doctors_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/doctors/{doctor_id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update Doctor */
-    put: operations["update_doctor_api_v1_hospital_doctors__doctor_id__put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/doctors/{doctor_id}/decision": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Review Doctor */
-    post: operations["review_doctor_api_v1_hospital_doctors__doctor_id__decision_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/appointments": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Appointments */
-    get: operations["list_appointments_api_v1_hospital_appointments_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/summary": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Summary */
-    get: operations["summary_api_v1_hospital_summary_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/hospital/claim": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * My Claim
-     * @description The public map listing this account says is its own, if any.
-     */
-    get: operations["my_claim_api_v1_hospital_claim_get"];
-    put?: never;
-    /**
-     * Claim Listing
-     * @description Asks a reviewer to link a public map listing to this account.
-     */
-    post: operations["claim_listing_api_v1_hospital_claim_post"];
-    /** Withdraw Claim */
-    delete: operations["withdraw_claim_api_v1_hospital_claim_delete"];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/hospitals": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** List Hospitals */
-    get: operations["list_hospitals_api_v1_admin_hospitals_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/hospitals/{hospital_id}/decision": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Review Hospital */
-    post: operations["review_hospital_api_v1_admin_hospitals__hospital_id__decision_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/doctors": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Doctors Awaiting Review */
-    get: operations["doctors_awaiting_review_api_v1_admin_doctors_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/doctors/{doctor_id}/decision": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Review Doctor */
-    post: operations["review_doctor_api_v1_admin_doctors__doctor_id__decision_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/claims": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Claims Waiting */
-    get: operations["claims_waiting_api_v1_admin_claims_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/admin/claims/{claim_id}/decision": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Review Claim */
-    post: operations["review_claim_api_v1_admin_claims__claim_id__decision_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/device/pair": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Pair
-     * @description Swaps the code from the Connected Devices page for this phone's own token.
-     */
-    post: operations["pair_api_v1_device_pair_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/device/state": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Phone State */
-    get: operations["phone_state_api_v1_device_state_get"];
-    /**
-     * Set Phone State
-     * @description Which readings the owner allows at the moment, and whether background sync is on.
-     */
-    put: operations["set_phone_state_api_v1_device_state_put"];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/device/sync": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Sync
-     * @description Up to 1,000 records. Sending the same records again changes nothing.
-     */
-    post: operations["sync_api_v1_device_sync_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/device/sync/failed": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Sync Failed */
-    post: operations["sync_failed_api_v1_device_sync_failed_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/device/disconnect": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Leave */
-    post: operations["leave_api_v1_device_disconnect_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is the process running? */
+        get: operations["health_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Are the dependencies reachable? */
+        get: operations["ready_ready_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/register/patient": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register Patient */
+        post: operations["register_patient_api_v1_auth_register_patient_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/register/doctor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register Doctor */
+        post: operations["register_doctor_api_v1_auth_register_doctor_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/register/hospital": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register Hospital */
+        post: operations["register_hospital_api_v1_auth_register_hospital_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_api_v1_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Forgot Password
+         * @description Emails a reset code. The answer is the same whether or not the account exists.
+         */
+        post: operations["forgot_password_api_v1_auth_password_forgot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reset Password
+         * @description Sets a new password with an emailed code and logs the account out everywhere.
+         */
+        post: operations["reset_password_api_v1_auth_password_reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refresh */
+        post: operations["refresh_api_v1_auth_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Logout */
+        post: operations["logout_api_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Logout All */
+        post: operations["logout_all_api_v1_auth_logout_all_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_v1_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/email/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Verify Email
+         * @description Confirms the address with the code sent to it. A new account works only after this.
+         */
+        post: operations["verify_email_api_v1_me_email_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/email/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send Verification
+         * @description Emails a new confirmation code. Earlier ones stop working.
+         */
+        post: operations["send_verification_api_v1_me_email_verification_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete Account
+         * @description Deletes the account and everything it owns, after checking the password again.
+         */
+        post: operations["delete_account_api_v1_me_delete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sessions */
+        get: operations["sessions_api_v1_me_sessions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** End Session */
+        delete: operations["end_session_api_v1_me_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Notifications
+         * @description The newest 50, and how many are unread in all. Kept for 90 days.
+         */
+        get: operations["list_notifications_api_v1_me_notifications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read All */
+        post: operations["read_all_api_v1_me_notifications_read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications/{notification_id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read One */
+        post: operations["read_one_api_v1_me_notifications__notification_id__read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Profile */
+        get: operations["read_profile_api_v1_patient_profile_get"];
+        /** Update Profile */
+        put: operations["update_profile_api_v1_patient_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/conditions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_conditions_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_conditions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/conditions/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_conditions__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_conditions__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/surgeries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_surgeries_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_surgeries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/surgeries/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_surgeries__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_surgeries__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/allergies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_allergies_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_allergies_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/allergies/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_allergies__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_allergies__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/medications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_medications_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_medications_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/medications/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_medications__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_medications__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/symptoms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_symptoms_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_symptoms_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/symptoms/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_symptoms__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_symptoms__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/emergency-contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_emergency_contacts_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_emergency_contacts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/emergency-contacts/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_emergency_contacts__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_emergency_contacts__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_api_v1_patient_reminders_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_api_v1_patient_reminders_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/reminders/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Item */
+        put: operations["update_item_api_v1_patient_reminders__item_id__put"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["delete_item_api_v1_patient_reminders__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Records */
+        get: operations["search_records_api_v1_patient_records_get"];
+        put?: never;
+        /** Upload Record */
+        post: operations["upload_record_api_v1_patient_records_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/records/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Record */
+        put: operations["update_record_api_v1_patient_records__report_id__put"];
+        post?: never;
+        /** Delete Record */
+        delete: operations["delete_record_api_v1_patient_records__report_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/records/{report_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Record File */
+        get: operations["read_record_file_api_v1_patient_records__report_id__content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Imports */
+        get: operations["list_imports_api_v1_patient_health_imports_get"];
+        put?: never;
+        /**
+         * Import Export
+         * @description Reads an Apple Health export. The file is checked, read once and not kept.
+         *
+         *     Importing the same file again adds nothing.
+         */
+        post: operations["import_export_api_v1_patient_health_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/readings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Readings
+         * @description The newest 100 readings entered by hand.
+         */
+        get: operations["list_readings_api_v1_patient_health_readings_get"];
+        put?: never;
+        /**
+         * Add Reading
+         * @description One reading entered by hand. It is marked as such wherever it is shown.
+         */
+        post: operations["add_reading_api_v1_patient_health_readings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/readings/{reading_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Reading */
+        delete: operations["delete_reading_api_v1_patient_health_readings__reading_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/data": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Health Data
+         * @description Deletes every reading, imported or entered by hand, with summaries and import records.
+         */
+        delete: operations["delete_health_data_api_v1_patient_health_data_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health Overview */
+        get: operations["health_overview_api_v1_patient_health_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/trends/{metric}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Health Trend
+         * @description Daily values with the usual range worked out from the 28 days before each day.
+         */
+        get: operations["health_trend_api_v1_patient_health_trends__metric__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lifestyle Day */
+        get: operations["lifestyle_day_api_v1_patient_lifestyle_get"];
+        put?: never;
+        /** Add Log */
+        post: operations["add_log_api_v1_patient_lifestyle_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle/week": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lifestyle Week */
+        get: operations["lifestyle_week_api_v1_patient_lifestyle_week_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/wellness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Wellness Settings */
+        get: operations["wellness_settings_api_v1_patient_wellness_get"];
+        /**
+         * Set Wellness
+         * @description Daily goals, diet, and what a doctor told the patient to limit.
+         */
+        put: operations["set_wellness_api_v1_patient_wellness_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/wellness/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Wellness Suggestions
+         * @description General suggestions from fixed rules, each with the numbers that led to it.
+         */
+        get: operations["wellness_suggestions_api_v1_patient_wellness_suggestions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/lifestyle/{log_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Log */
+        delete: operations["delete_log_api_v1_patient_lifestyle__log_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Devices */
+        get: operations["list_devices_api_v1_patient_devices_get"];
+        put?: never;
+        /**
+         * Add Device
+         * @description A phone gets a code to type into the app. A Bluetooth sensor is connected at once.
+         */
+        post: operations["add_device_api_v1_patient_devices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** New Code */
+        post: operations["new_code_api_v1_patient_devices__device_id__code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reconnect Sensor
+         * @description Only for a Bluetooth sensor the browser has just found again.
+         */
+        post: operations["reconnect_sensor_api_v1_patient_devices__device_id__connect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}/disconnect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Disconnect
+         * @description Stops the device at once. Readings already received are kept.
+         */
+        post: operations["disconnect_api_v1_patient_devices__device_id__disconnect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove
+         * @description Removes the device, its sync history and every reading it sent.
+         */
+        delete: operations["remove_api_v1_patient_devices__device_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}/syncs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sync History */
+        get: operations["sync_history_api_v1_patient_devices__device_id__syncs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/devices/{device_id}/samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stream Samples
+         * @description Heart rate from a Bluetooth sensor that is connected to the open page.
+         */
+        post: operations["stream_samples_api_v1_patient_devices__device_id__samples_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Live Readings
+         * @description The newest reading of each kind, how fresh it is, and where it came from.
+         */
+        get: operations["live_readings_api_v1_patient_live_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/live/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Live History */
+        get: operations["live_history_api_v1_patient_live_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/live/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Live Events
+         * @description Server-sent events that say "something changed". They never carry a reading.
+         *
+         *     The stream ends after ten minutes, so a page that stays open has its login checked again.
+         */
+        get: operations["live_events_api_v1_patient_live_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/measurements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stored Measurements
+         * @description Single readings with their time and source, newest first.
+         */
+        get: operations["stored_measurements_api_v1_patient_health_measurements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/health/sleep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sleep Nights
+         * @description The newest nights with the time spent in each stage, where the device recorded stages.
+         */
+        get: operations["sleep_nights_api_v1_patient_health_sleep_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Day Explained
+         * @description What changed, which readings show it, and how reliable they are. Not a diagnosis.
+         */
+        get: operations["day_explained_api_v1_patient_insights_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/intelligence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whole Picture
+         * @description Usual ranges, how complete the data is, the machine learning opinion, and past events.
+         */
+        get: operations["whole_picture_api_v1_patient_intelligence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whole Record
+         * @description Newest first. The cycle log is kept apart and never appears here.
+         */
+        get: operations["whole_record_api_v1_patient_timeline_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Alerts
+         * @description Each alert carries the readings, ranges and context it was built from.
+         */
+        get: operations["list_alerts_api_v1_patient_alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/alerts/{alert_id}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge Alert */
+        post: operations["acknowledge_alert_api_v1_patient_alerts__alert_id__acknowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/sos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sos */
+        get: operations["list_sos_api_v1_patient_sos_get"];
+        put?: never;
+        /**
+         * Start Sos
+         * @description Only the patient can start an SOS. PulseIQ does not contact anyone by itself.
+         */
+        post: operations["start_sos_api_v1_patient_sos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/sos/{event_id}/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End Sos */
+        post: operations["end_sos_api_v1_patient_sos__event_id___action__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/sos/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * View Sos
+         * @description For the person the patient sent the link to. Needs no account and shows no health data.
+         */
+        get: operations["view_sos_api_v1_public_sos__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/sos/{token}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledge Sos */
+        post: operations["acknowledge_sos_api_v1_public_sos__token__acknowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assistant State */
+        get: operations["assistant_state_api_v1_patient_assistant_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/assistant/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Assistant Consent
+         * @description Needed before the first question. Questions go to an outside AI service; readings and
+         *     records go only if `use_health_data` is true.
+         */
+        put: operations["assistant_consent_api_v1_patient_assistant_consent_put"];
+        post?: never;
+        /**
+         * Assistant Withdraw
+         * @description Turns the assistant off and deletes the conversation.
+         */
+        delete: operations["assistant_withdraw_api_v1_patient_assistant_consent_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/assistant/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Assistant Ask
+         * @description Returns the stored question and the reply. `kind` says what the reply is: `answer` from
+         *     the AI model, `urgent` (fixed emergency text, no model involved) or `refused` (fixed text,
+         *     because the model's draft broke a safety rule).
+         */
+        post: operations["assistant_ask_api_v1_patient_assistant_messages_post"];
+        /** Assistant Clear */
+        delete: operations["assistant_clear_api_v1_patient_assistant_messages_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/cycle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cycle State */
+        get: operations["cycle_state_api_v1_patient_cycle_get"];
+        /**
+         * Cycle Enable
+         * @description Turns the cycle log on. It is never shared with doctors, contacts or the assistant.
+         */
+        put: operations["cycle_enable_api_v1_patient_cycle_put"];
+        post?: never;
+        /**
+         * Cycle Disable
+         * @description Turns the cycle log off and deletes every entry.
+         */
+        delete: operations["cycle_disable_api_v1_patient_cycle_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/cycle/logs/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Cycle Save */
+        put: operations["cycle_save_api_v1_patient_cycle_logs__day__put"];
+        post?: never;
+        /** Cycle Remove */
+        delete: operations["cycle_remove_api_v1_patient_cycle_logs__day__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_api_v1_patient_appointments_get"];
+        put?: never;
+        /**
+         * Book Appointment
+         * @description Booking shares nothing. Sharing is a separate choice under consents.
+         */
+        post: operations["book_appointment_api_v1_patient_appointments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/appointments/{appointment_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Appointment */
+        post: operations["cancel_appointment_api_v1_patient_appointments__appointment_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/appointments/{appointment_id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reschedule Appointment
+         * @description The doctor is asked to accept the new time.
+         */
+        post: operations["reschedule_appointment_api_v1_patient_appointments__appointment_id__reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/appointments/{appointment_id}/consultation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Consultation */
+        get: operations["read_consultation_api_v1_patient_appointments__appointment_id__consultation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Consents */
+        get: operations["list_consents_api_v1_patient_consents_get"];
+        put?: never;
+        /**
+         * Grant Consent
+         * @description Replaces any earlier sharing with the same doctor.
+         */
+        post: operations["grant_consent_api_v1_patient_consents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/consents/{consent_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Consent */
+        delete: operations["revoke_consent_api_v1_patient_consents__consent_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/consent-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Requests */
+        get: operations["list_requests_api_v1_patient_consent_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/consent-requests/{request_id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline Request */
+        post: operations["decline_request_api_v1_patient_consent_requests__request_id__decline_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/patient/access-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Access History
+         * @description Every time a doctor opened part of your record.
+         */
+        get: operations["access_history_api_v1_patient_access_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/specializations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Specializations
+         * @description Public, because the doctor registration form needs it.
+         */
+        get: operations["specializations_api_v1_directory_specializations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_v1_directory_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/hospitals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hospitals
+         * @description Hospitals registered and approved on PulseIQ.
+         */
+        get: operations["hospitals_api_v1_directory_hospitals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/hospitals/nearby": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hospitals Nearby
+         * @description Registered hospitals near a position, nearest first. The position isn't stored.
+         */
+        post: operations["hospitals_nearby_api_v1_directory_hospitals_nearby_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/outside": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Places Outside
+         * @description Hospitals, or clinics and doctors, on a public map. None can be booked through PulseIQ.
+         */
+        post: operations["places_outside_api_v1_directory_outside_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/towns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Towns
+         * @description Positions of Indian towns and areas with this name, for a search without GPS.
+         */
+        post: operations["towns_api_v1_directory_towns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/hospitals/{hospital_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hospital */
+        get: operations["hospital_api_v1_directory_hospitals__hospital_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Doctors
+         * @description Verified doctors. `q` looks in the name, specialization, hospital, department and city.
+         */
+        get: operations["doctors_api_v1_directory_doctors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/doctors/{doctor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doctor */
+        get: operations["doctor_api_v1_directory_doctors__doctor_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/directory/doctors/{doctor_id}/slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Slots
+         * @description Free half-hour slots on one day, in Indian Standard Time.
+         */
+        get: operations["slots_api_v1_directory_doctors__doctor_id__slots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Profile */
+        get: operations["read_profile_api_v1_doctor_profile_get"];
+        /**
+         * Update Profile
+         * @description Changing your name, registration or hospital sends the profile back for review.
+         */
+        put: operations["update_profile_api_v1_doctor_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Availability */
+        get: operations["read_availability_api_v1_doctor_availability_get"];
+        /** Set Availability */
+        put: operations["set_availability_api_v1_doctor_availability_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_api_v1_doctor_appointments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/appointments/{appointment_id}/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change Appointment */
+        post: operations["change_appointment_api_v1_doctor_appointments__appointment_id___action__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/appointments/{appointment_id}/consultation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Consultation */
+        get: operations["read_consultation_api_v1_doctor_appointments__appointment_id__consultation_get"];
+        /** Write Consultation */
+        put: operations["write_consultation_api_v1_doctor_appointments__appointment_id__consultation_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shared Patients
+         * @description Patients who are sharing something with you now.
+         */
+        get: operations["shared_patients_api_v1_doctor_patients_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Patient Access */
+        get: operations["patient_access_api_v1_doctor_patients__patient_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/consent-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Access */
+        post: operations["request_access_api_v1_doctor_patients__patient_id__consent_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_v1_doctor_patients__patient_id__summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["history_api_v1_doctor_patients__patient_id__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/medications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Medications */
+        get: operations["medications_api_v1_doctor_patients__patient_id__medications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/symptoms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Symptoms */
+        get: operations["symptoms_api_v1_doctor_patients__patient_id__symptoms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/measurements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shared Measurements
+         * @description Daily summaries only, never single readings.
+         */
+        get: operations["shared_measurements_api_v1_doctor_patients__patient_id__measurements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Shared Records
+         * @description Only the reports the patient picked.
+         */
+        get: operations["shared_records_api_v1_doctor_patients__patient_id__records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/patients/{patient_id}/records/{report_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shared Record File */
+        get: operations["shared_record_file_api_v1_doctor_patients__patient_id__records__report_id__content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/doctor/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Claim
+         * @description The public map listing this account says is its own, if any.
+         */
+        get: operations["my_claim_api_v1_doctor_claim_get"];
+        put?: never;
+        /**
+         * Claim Listing
+         * @description Asks a reviewer to link a public map listing to this account.
+         */
+        post: operations["claim_listing_api_v1_doctor_claim_post"];
+        /** Withdraw Claim */
+        delete: operations["withdraw_claim_api_v1_doctor_claim_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Profile */
+        get: operations["read_profile_api_v1_hospital_profile_get"];
+        /** Update Profile */
+        put: operations["update_profile_api_v1_hospital_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Departments */
+        get: operations["list_departments_api_v1_hospital_departments_get"];
+        put?: never;
+        /** Add Department */
+        post: operations["add_department_api_v1_hospital_departments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/departments/{department_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Department */
+        delete: operations["delete_department_api_v1_hospital_departments__department_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Doctors
+         * @description Doctors who chose this hospital in their profile.
+         */
+        get: operations["list_doctors_api_v1_hospital_doctors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/doctors/{doctor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Doctor */
+        put: operations["update_doctor_api_v1_hospital_doctors__doctor_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/doctors/{doctor_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Doctor */
+        post: operations["review_doctor_api_v1_hospital_doctors__doctor_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_api_v1_hospital_appointments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_v1_hospital_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hospital/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Claim
+         * @description The public map listing this account says is its own, if any.
+         */
+        get: operations["my_claim_api_v1_hospital_claim_get"];
+        put?: never;
+        /**
+         * Claim Listing
+         * @description Asks a reviewer to link a public map listing to this account.
+         */
+        post: operations["claim_listing_api_v1_hospital_claim_post"];
+        /** Withdraw Claim */
+        delete: operations["withdraw_claim_api_v1_hospital_claim_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/hospitals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Hospitals */
+        get: operations["list_hospitals_api_v1_admin_hospitals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/hospitals/{hospital_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Hospital */
+        post: operations["review_hospital_api_v1_admin_hospitals__hospital_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/doctors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Doctors Awaiting Review */
+        get: operations["doctors_awaiting_review_api_v1_admin_doctors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/doctors/{doctor_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Doctor */
+        post: operations["review_doctor_api_v1_admin_doctors__doctor_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Claims Waiting */
+        get: operations["claims_waiting_api_v1_admin_claims_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/claims/{claim_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Claim */
+        post: operations["review_claim_api_v1_admin_claims__claim_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/device/pair": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pair
+         * @description Swaps the code from the Connected Devices page for this phone's own token.
+         */
+        post: operations["pair_api_v1_device_pair_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/device/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Phone State */
+        get: operations["phone_state_api_v1_device_state_get"];
+        /**
+         * Set Phone State
+         * @description Which readings the owner allows at the moment, and whether background sync is on.
+         */
+        put: operations["set_phone_state_api_v1_device_state_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/device/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sync
+         * @description Up to 1,000 records. Sending the same records again changes nothing.
+         */
+        post: operations["sync_api_v1_device_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/device/sync/failed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync Failed */
+        post: operations["sync_failed_api_v1_device_sync_failed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/device/disconnect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leave */
+        post: operations["leave_api_v1_device_disconnect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    /** AccessLogOut */
-    AccessLogOut: {
-      /** Doctor Name */
-      doctor_name: string;
-      /** Data Category */
-      data_category: string;
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-    };
-    /** AcknowledgeIn */
-    AcknowledgeIn: {
-      /**
-       * Feedback
-       * @description Whether you already knew why this happened
-       */
-      feedback?: ("expected" | "unexpected") | null;
-    };
-    /** ActivityIn */
-    ActivityIn: {
-      /**
-       * At
-       * @description Defaults to now
-       */
-      at?: string | null;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "activity";
-      /** Label */
-      label: string;
-      /**
-       * Detail
-       * @enum {string}
-       */
-      detail: "light" | "moderate" | "vigorous";
-      /**
-       * Amount
-       * @description minutes
-       */
-      amount: number;
-    };
-    /** AlertOut */
-    AlertOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /**
-       * Level
-       * @enum {string}
-       */
-      level: "notice" | "attention" | "important";
-      /** Title */
-      title: string;
-      /** Message */
-      message: string;
-      /** Evidence */
-      evidence: {
-        [key: string]: unknown;
-      };
-      /** Engine Version */
-      engine_version: string;
-      /** Acknowledged At */
-      acknowledged_at: string | null;
-      /** Feedback */
-      feedback: ("expected" | "unexpected") | null;
-    };
-    /** AllergyIn */
-    AllergyIn: {
-      /** Substance */
-      substance: string;
-      /**
-       * Severity
-       * @default unknown
-       * @enum {string}
-       */
-      severity: "mild" | "moderate" | "severe" | "unknown";
-      /** Reaction */
-      reaction?: string | null;
-    };
-    /** AllergyOut */
-    AllergyOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Substance */
-      substance: string;
-      /**
-       * Severity
-       * @default unknown
-       * @enum {string}
-       */
-      severity: "mild" | "moderate" | "severe" | "unknown";
-      /** Reaction */
-      reaction?: string | null;
-    };
-    /** AppointmentIn */
-    AppointmentIn: {
-      /**
-       * Doctor Id
-       * Format: uuid
-       */
-      doctor_id: string;
-      /**
-       * Starts At
-       * Format: date-time
-       */
-      starts_at: string;
-      /** Reason */
-      reason?: string | null;
-    };
-    /** AskIn */
-    AskIn: {
-      /** Message */
-      message: string;
-    };
-    /** AssistantConsentIn */
-    AssistantConsentIn: {
-      /**
-       * Accept
-       * @description Questions are sent to an outside AI service
-       * @constant
-       */
-      accept: true;
-      /**
-       * Use Health Data
-       * @description Let the assistant read your readings and records
-       */
-      use_health_data: boolean;
-    };
-    /** AssistantConsentOut */
-    AssistantConsentOut: {
-      /** Use Health Data */
-      use_health_data: boolean;
-      /**
-       * Accepted At
-       * Format: date-time
-       */
-      accepted_at: string;
-    };
-    /** AssistantState */
-    AssistantState: {
-      /**
-       * Configured
-       * @description False when the server has no AI key
-       */
-      configured: boolean;
-      /**
-       * Provider
-       * @description The outside AI service questions are sent to
-       */
-      provider: ("anthropic" | "google") | null;
-      consent: components["schemas"]["AssistantConsentOut"] | null;
-      /** Messages */
-      messages: components["schemas"]["ChatMessageOut"][];
-    };
-    /** AvailabilityIn */
-    AvailabilityIn: {
-      /** Rules */
-      rules: components["schemas"]["AvailabilityRuleIO"][];
-    };
-    /** AvailabilityRuleIO */
-    AvailabilityRuleIO: {
-      /**
-       * Weekday
-       * @description Monday is 0
-       */
-      weekday: number;
-      /**
-       * Start Time
-       * Format: time
-       */
-      start_time: string;
-      /**
-       * End Time
-       * Format: time
-       */
-      end_time: string;
-    };
-    /** Background */
-    Background: {
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "medication" | "condition" | "symptom" | "sleep" | "activity" | "water" | "meals";
-      /** Text */
-      text: string;
-    };
-    /** BaselineOut */
-    BaselineOut: {
-      /** Median */
-      median: number;
-      /** Low */
-      low: number;
-      /** High */
-      high: number;
-      /** Days Used */
-      days_used: number;
-    };
-    /** Body_import_export_api_v1_patient_health_imports_post */
-    Body_import_export_api_v1_patient_health_imports_post: {
-      /**
-       * File
-       * Format: binary
-       * @description Apple Health export.zip or export.xml
-       */
-      file: string;
-    };
-    /** Body_upload_record_api_v1_patient_records_post */
-    Body_upload_record_api_v1_patient_records_post: {
-      /**
-       * File
-       * Format: binary
-       * @description PDF, JPG or PNG, up to 15 MB
-       */
-      file: string;
-      /** Title */
-      title: string;
-      category: components["schemas"]["ReportCategory"];
-      /**
-       * Report Date
-       * Format: date
-       */
-      report_date: string;
-      /** Description */
-      description?: string | null;
-    };
-    /** Change */
-    Change: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /** Value */
-      value: number;
-      /** Median */
-      median: number;
-      /** Low */
-      low: number;
-      /** High */
-      high: number;
-      /**
-       * Direction
-       * @enum {string}
-       */
-      direction: "above" | "below";
-      /**
-       * Days In A Row
-       * @description Only for readings that can raise an alert
-       */
-      days_in_a_row: number | null;
-      /**
-       * Raises Alerts
-       * @description False for a reading that is shown but never raises an alert
-       */
-      raises_alerts: boolean;
-      reliability: components["schemas"]["Reliability"];
-    };
-    /** ChatMessageOut */
-    ChatMessageOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Role
-       * @enum {string}
-       */
-      role: "user" | "assistant";
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "question" | "answer" | "urgent" | "refused";
-      /** Content */
-      content: string;
-      /** Tools Used */
-      tools_used: string[];
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-    };
-    /** ClaimIn */
-    ClaimIn: {
-      /** Place Ref */
-      place_ref: string;
-      /**
-       * Proof
-       * @description How a reviewer can check it, such as an official email or phone number
-       */
-      proof: string;
-    };
-    /** ClaimOut */
-    ClaimOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Place Ref */
-      place_ref: string;
-      /** Place Name */
-      place_name: string;
-      /** Place Address */
-      place_address: string | null;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "pending" | "approved" | "rejected";
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-    };
-    /** ClaimReview */
-    ClaimReview: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Place Ref */
-      place_ref: string;
-      /** Place Name */
-      place_name: string;
-      /** Place Address */
-      place_address: string | null;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "pending" | "approved" | "rejected";
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Proof */
-      proof: string;
-      /** Account Name */
-      account_name: string;
-      /**
-       * Account Kind
-       * @enum {string}
-       */
-      account_kind: "hospital" | "doctor";
-      /**
-       * Account Ready
-       * @description Whether the account itself was approved
-       */
-      account_ready: boolean;
-    };
-    /** ConditionIn */
-    ConditionIn: {
-      /** Name */
-      name: string;
-      /**
-       * Status
-       * @default active
-       * @enum {string}
-       */
-      status: "active" | "resolved";
-      /** Diagnosed On */
-      diagnosed_on?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** ConditionOut */
-    ConditionOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Name */
-      name: string;
-      /**
-       * Status
-       * @default active
-       * @enum {string}
-       */
-      status: "active" | "resolved";
-      /** Diagnosed On */
-      diagnosed_on?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** ConsentIn */
-    ConsentIn: {
-      /**
-       * Doctor Id
-       * Format: uuid
-       */
-      doctor_id: string;
-      /** Scopes */
-      scopes: components["schemas"]["Scope"][];
-      /** Report Ids */
-      report_ids?: string[];
-      /** Purpose */
-      purpose?: string | null;
-      /**
-       * Days
-       * @default 30
-       */
-      days: number;
-    };
-    /** ConsentOut */
-    ConsentOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Doctor Id
-       * Format: uuid
-       */
-      doctor_id: string;
-      /** Doctor Name */
-      doctor_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Scopes */
-      scopes: components["schemas"]["Scope"][];
-      /** Report Ids */
-      report_ids: string[];
-      /** Purpose */
-      purpose: string | null;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /**
-       * Expires At
-       * Format: date-time
-       */
-      expires_at: string;
-      /** Revoked At */
-      revoked_at: string | null;
-      /** Active */
-      active: boolean;
-    };
-    /** ConsentRequestIn */
-    ConsentRequestIn: {
-      /** Scopes */
-      scopes: components["schemas"]["Scope"][];
-      /** Message */
-      message?: string | null;
-    };
-    /** ConsentRequestOut */
-    ConsentRequestOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Doctor Id
-       * Format: uuid
-       */
-      doctor_id: string;
-      /** Doctor Name */
-      doctor_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Scopes */
-      scopes: components["schemas"]["Scope"][];
-      /** Message */
-      message: string | null;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-    };
-    /** ConsultationIn */
-    ConsultationIn: {
-      /** Notes */
-      notes: string;
-      /** Recommendations */
-      recommendations?: string | null;
-      /** Prescription */
-      prescription?: string | null;
-      /** Follow Up On */
-      follow_up_on?: string | null;
-    };
-    /** ConsultationOut */
-    ConsultationOut: {
-      /** Notes */
-      notes: string;
-      /** Recommendations */
-      recommendations?: string | null;
-      /** Prescription */
-      prescription?: string | null;
-      /** Follow Up On */
-      follow_up_on?: string | null;
-      /**
-       * Updated At
-       * Format: date-time
-       */
-      updated_at: string;
-    };
-    /** ContactIn */
-    ContactIn: {
-      /** Name */
-      name: string;
-      /** Relationship Label */
-      relationship_label: string;
-      /** Phone */
-      phone: string;
-    };
-    /** ContactOut */
-    ContactOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Name */
-      name: string;
-      /** Relationship Label */
-      relationship_label: string;
-      /** Phone */
-      phone: string;
-    };
-    /** CycleEnableIn */
-    CycleEnableIn: {
-      /**
-       * Accept
-       * @constant
-       */
-      accept: true;
-    };
-    /** CycleLogIn */
-    CycleLogIn: {
-      /**
-       * Flow
-       * @enum {string}
-       */
-      flow: "none" | "spotting" | "light" | "medium" | "heavy";
-      /**
-       * Symptoms
-       * @default []
-       */
-      symptoms: (
-        | "cramps"
-        | "headache"
-        | "back_pain"
-        | "bloating"
-        | "tender_breasts"
-        | "fatigue"
-        | "mood_changes"
-        | "acne"
-      )[];
-      /** Notes */
-      notes?: string | null;
-    };
-    /** CycleLogOut */
-    CycleLogOut: {
-      /**
-       * Flow
-       * @enum {string}
-       */
-      flow: "none" | "spotting" | "light" | "medium" | "heavy";
-      /**
-       * Symptoms
-       * @default []
-       */
-      symptoms: (
-        | "cramps"
-        | "headache"
-        | "back_pain"
-        | "bloating"
-        | "tender_breasts"
-        | "fatigue"
-        | "mood_changes"
-        | "acne"
-      )[];
-      /** Notes */
-      notes?: string | null;
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-    };
-    /** CycleState */
-    CycleState: {
-      /** Enabled */
-      enabled: boolean;
-      /** Enabled At */
-      enabled_at: string | null;
-      /** Logs */
-      logs: components["schemas"]["CycleLogOut"][];
-      summary: components["schemas"]["CycleSummary"] | null;
-    };
-    /**
-     * CycleSummary
-     * @description Counted from the patient's own logs. Not a prediction.
-     */
-    CycleSummary: {
-      /** Last Period Start */
-      last_period_start: string | null;
-      /** Cycles Counted */
-      cycles_counted: number;
-      /** Average Cycle Days */
-      average_cycle_days: number | null;
-      /** Shortest Cycle Days */
-      shortest_cycle_days: number | null;
-      /** Longest Cycle Days */
-      longest_cycle_days: number | null;
-    };
-    /** DayPoint */
-    DayPoint: {
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /** Value */
-      value: number;
-      /** Low */
-      low: number;
-      /** High */
-      high: number;
-      /** Samples */
-      samples: number;
-      /**
-       * Quality
-       * @enum {string}
-       */
-      quality: "ok" | "partial";
-      /**
-       * By Hand
-       * @description The value includes a reading entered by hand
-       */
-      by_hand: boolean;
-      baseline: components["schemas"]["BaselineOut"] | null;
-      /** Position */
-      position: ("below" | "within" | "above") | null;
-    };
-    /** DayReadingIn */
-    DayReadingIn: {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      metric: "steps" | "sleep";
-      /**
-       * Value
-       * @description Steps in the whole day, or minutes asleep in the night
-       */
-      value: number;
-      /**
-       * Day
-       * Format: date
-       * @description For sleep, the day the person woke up
-       */
-      day: string;
-    };
-    /** DayTotal */
-    DayTotal: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /** Is Today */
-      is_today: boolean;
-      /** Value */
-      value: number;
-      /** Complete */
-      complete: boolean;
-      baseline: components["schemas"]["BaselineOut"] | null;
-      /** Position */
-      position: ("below" | "within" | "above") | null;
-    };
-    /** DayTotals */
-    DayTotals: {
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /** Water Ml */
-      water_ml: number;
-      /** Calories */
-      calories: number;
-      /** Meals */
-      meals: number;
-      /** Protein G */
-      protein_g: number;
-      /** Carbs G */
-      carbs_g: number;
-      /** Fat G */
-      fat_g: number;
-      /** Activity Minutes */
-      activity_minutes: number;
-      /** Sleep Minutes */
-      sleep_minutes: number;
-    };
-    /** Decision */
-    Decision: {
-      /** Approve */
-      approve: boolean;
-    };
-    /** DeleteAccount */
-    DeleteAccount: {
-      /** Password */
-      password: string;
-    };
-    /** DepartmentIn */
-    DepartmentIn: {
-      /** Name */
-      name: string;
-    };
-    /** DepartmentOut */
-    DepartmentOut: {
-      /** Name */
-      name: string;
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-    };
-    /** DeviceIn */
-    DeviceIn: {
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "health_connect" | "bluetooth";
-      /**
-       * Label
-       * @description The patient's own name for it, such as My phone
-       */
-      label: string;
-    };
-    /** DeviceOut */
-    DeviceOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "health_connect" | "bluetooth";
-      /** Label */
-      label: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "waiting" | "connected" | "disconnected";
-      /** Permissions */
-      permissions: (
-        | "heart_rate"
-        | "resting_heart_rate"
-        | "respiratory_rate"
-        | "spo2"
-        | "blood_pressure"
-        | "steps"
-        | "active_energy"
-        | "total_energy"
-        | "sleep"
-        | "exercise"
-        | "weight"
-      )[];
-      /**
-       * Background
-       * @description The phone may sync while its app is closed
-       */
-      background: boolean;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Connected At */
-      connected_at: string | null;
-      /** Disconnected At */
-      disconnected_at: string | null;
-      /** Last Sync At */
-      last_sync_at: string | null;
-      /** Last Error */
-      last_error: string | null;
-      /** Code Expires At */
-      code_expires_at: string | null;
-    };
-    /**
-     * DirectorySummary
-     * @description How much there is to find, so an empty search can say why it is empty.
-     */
-    DirectorySummary: {
-      /** Doctors */
-      doctors: number;
-      /** Hospitals */
-      hospitals: number;
-      /** Cities */
-      cities: string[];
-      /** Town Search */
-      town_search: boolean;
-      /**
-       * Outside Search
-       * @description Hospitals outside PulseIQ can be looked up
-       */
-      outside_search: boolean;
-    };
-    /** DoctorAppointment */
-    DoctorAppointment: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Starts At
-       * Format: date-time
-       */
-      starts_at: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
-      /** Reason */
-      reason: string | null;
-      /** Has Consultation */
-      has_consultation: boolean;
-      /**
-       * Patient Id
-       * Format: uuid
-       */
-      patient_id: string;
-      /** Patient Name */
-      patient_name: string;
-    };
-    /** DoctorProfileIn */
-    DoctorProfileIn: {
-      /** Full Name */
-      full_name: string;
-      specialization: components["schemas"]["Specialization"];
-      /** Qualifications */
-      qualifications?: string | null;
-      /** Years Experience */
-      years_experience?: number | null;
-      /** Bio */
-      bio?: string | null;
-      /**
-       * Consultation Fee
-       * @description Rupees
-       */
-      consultation_fee?: number | null;
-      /** City */
-      city?: string | null;
-      /** Registration No */
-      registration_no: string;
-      /** Council */
-      council: string;
-      /** Hospital Id */
-      hospital_id?: string | null;
-    };
-    /** DoctorProfileOut */
-    DoctorProfileOut: {
-      /** Full Name */
-      full_name: string;
-      specialization: components["schemas"]["Specialization"];
-      /** Qualifications */
-      qualifications?: string | null;
-      /** Years Experience */
-      years_experience?: number | null;
-      /** Bio */
-      bio?: string | null;
-      /**
-       * Consultation Fee
-       * @description Rupees
-       */
-      consultation_fee?: number | null;
-      /** City */
-      city?: string | null;
-      /** Registration No */
-      registration_no: string;
-      /** Council */
-      council: string;
-      /** Hospital Id */
-      hospital_id?: string | null;
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Department Id */
-      department_id: string | null;
-      /**
-       * Verification Status
-       * @enum {string}
-       */
-      verification_status: "pending" | "verified" | "rejected";
-      /** Is Active */
-      is_active: boolean;
-    };
-    /** DoctorPublic */
-    DoctorPublic: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Full Name */
-      full_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Qualifications */
-      qualifications: string | null;
-      /** Years Experience */
-      years_experience: number | null;
-      /** Bio */
-      bio: string | null;
-      /** Hospital Id */
-      hospital_id: string | null;
-      /** Hospital Name */
-      hospital_name: string | null;
-      /** Department Name */
-      department_name: string | null;
-      /** City */
-      city: string | null;
-      /**
-       * Consultation Fee
-       * @description Rupees, as given by the doctor
-       */
-      consultation_fee: number | null;
-      /**
-       * Next Free
-       * @description The first time that can be booked
-       */
-      next_free: string | null;
-      /**
-       * Is Sample
-       * @description Made up for demonstration. Not a real doctor
-       */
-      is_sample: boolean;
-    };
-    /** ExerciseRecord */
-    ExerciseRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "exercise";
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-    };
-    /** ForgotPassword */
-    ForgotPassword: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-    };
-    /** HTTPValidationError */
-    HTTPValidationError: {
-      /** Detail */
-      detail?: components["schemas"]["ValidationError"][];
-    };
-    /** HealthResponse */
-    HealthResponse: {
-      /**
-       * Status
-       * @constant
-       */
-      status: "ok";
-      /** Version */
-      version: string;
-    };
-    /** HeartRateRecord */
-    HeartRateRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "heart_rate";
-      /**
-       * Samples
-       * @description beats per minute
-       */
-      samples: components["schemas"]["Sample"][];
-    };
-    /** Helper */
-    Helper: {
-      /** Name */
-      name: string;
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-    };
-    /** HelperIn */
-    HelperIn: {
-      /** Name */
-      name: string;
-    };
-    /** History */
-    History: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /**
-       * Since
-       * Format: date-time
-       */
-      since: string;
-      /**
-       * Until
-       * Format: date-time
-       */
-      until: string;
-      /** Points */
-      points: components["schemas"]["HistoryPoint"][];
-    };
-    /** HistoryOut */
-    HistoryOut: {
-      /** Conditions */
-      conditions: components["schemas"]["ConditionOut"][];
-      /** Surgeries */
-      surgeries: components["schemas"]["SurgeryOut"][];
-    };
-    /** HistoryPoint */
-    HistoryPoint: {
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-      /** Value */
-      value: number;
-      /** Low */
-      low: number;
-      /** High */
-      high: number;
-      /** Samples */
-      samples: number;
-    };
-    /**
-     * HospitalAppointment
-     * @description No patient and no reason: administrators see scheduling facts only.
-     */
-    HospitalAppointment: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Starts At
-       * Format: date-time
-       */
-      starts_at: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
-      /** Doctor Name */
-      doctor_name: string;
-    };
-    /** HospitalDetail */
-    HospitalDetail: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Name */
-      name: string;
-      /** Address */
-      address: string;
-      /** City */
-      city: string;
-      /** Phone */
-      phone: string;
-      /** Website */
-      website: string | null;
-      /** Latitude */
-      latitude: number | null;
-      /** Longitude */
-      longitude: number | null;
-      /** Departments */
-      departments: string[];
-      /**
-       * Doctors
-       * @description Doctors patients can book here
-       */
-      doctors: number;
-      /**
-       * Distance Km
-       * @description Only in a search by location
-       */
-      distance_km?: number | null;
-      /**
-       * Is Sample
-       * @description Made up for demonstration. Not a real hospital
-       */
-      is_sample: boolean;
-      /** Doctor List */
-      doctor_list: components["schemas"]["DoctorPublic"][];
-    };
-    /** HospitalDoctorOut */
-    HospitalDoctorOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Full Name */
-      full_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Registration No */
-      registration_no: string;
-      /** Council */
-      council: string;
-      /** Department Id */
-      department_id: string | null;
-      /**
-       * Verification Status
-       * @enum {string}
-       */
-      verification_status: "pending" | "verified" | "rejected";
-      /** Is Active */
-      is_active: boolean;
-    };
-    /** HospitalDoctorUpdate */
-    HospitalDoctorUpdate: {
-      /** Department Id */
-      department_id: string | null;
-      /** Is Active */
-      is_active: boolean;
-    };
-    /** HospitalIn */
-    HospitalIn: {
-      /** Name */
-      name: string;
-      /** Address */
-      address: string;
-      /** City */
-      city: string;
-      /** Phone */
-      phone: string;
-      /** Website */
-      website?: string | null;
-      /** Latitude */
-      latitude?: number | null;
-      /** Longitude */
-      longitude?: number | null;
-    };
-    /** HospitalOut */
-    HospitalOut: {
-      /** Name */
-      name: string;
-      /** Address */
-      address: string;
-      /** City */
-      city: string;
-      /** Phone */
-      phone: string;
-      /** Website */
-      website?: string | null;
-      /** Latitude */
-      latitude?: number | null;
-      /** Longitude */
-      longitude?: number | null;
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "pending" | "approved" | "rejected";
-    };
-    /** HospitalPublic */
-    HospitalPublic: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Name */
-      name: string;
-      /** Address */
-      address: string;
-      /** City */
-      city: string;
-      /** Phone */
-      phone: string;
-      /** Website */
-      website: string | null;
-      /** Latitude */
-      latitude: number | null;
-      /** Longitude */
-      longitude: number | null;
-      /** Departments */
-      departments: string[];
-      /**
-       * Doctors
-       * @description Doctors patients can book here
-       */
-      doctors: number;
-      /**
-       * Distance Km
-       * @description Only in a search by location
-       */
-      distance_km?: number | null;
-      /**
-       * Is Sample
-       * @description Made up for demonstration. Not a real hospital
-       */
-      is_sample: boolean;
-    };
-    /** HospitalSummary */
-    HospitalSummary: {
-      /** Doctors */
-      doctors: number;
-      /** Verified Doctors */
-      verified_doctors: number;
-      /** Departments */
-      departments: number;
-      /** Appointments */
-      appointments: {
-        [key: string]: number;
-      };
-    };
-    /** ImportOut */
-    ImportOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Source */
-      source: string;
-      /** Records Seen */
-      records_seen: number;
-      /** Added */
-      added: number;
-      /** Duplicates */
-      duplicates: number;
-      /** Unsupported */
-      unsupported: number;
-      /** Rejected */
-      rejected: {
-        [key: string]: number;
-      };
-      /** First At */
-      first_at: string | null;
-      /** Last At */
-      last_at: string | null;
-    };
-    /** Insights */
-    Insights: {
-      /**
-       * Day
-       * @description The newest complete day, or null with no readings
-       */
-      day: string | null;
-      /** Level */
-      level: ("notice" | "attention" | "important") | null;
-      /** Summary */
-      summary: string;
-      /** Changes */
-      changes: components["schemas"]["Change"][];
-      /**
-       * Steady
-       * @description Within the usual range that day
-       */
-      steady: components["schemas"]["Metric"][];
-      /**
-       * Learning
-       * @description Not enough earlier days to have a usual range
-       */
-      learning: components["schemas"]["Metric"][];
-      /**
-       * Context
-       * @description What was weighed in working out the level
-       */
-      context: string[];
-      /**
-       * Background
-       * @description Also on record around that day. It doesn't change the level, and PulseIQ can't tell whether it is connected
-       */
-      background: components["schemas"]["Background"][];
-      /**
-       * Steps
-       * @description How the level was reached, in order
-       */
-      steps: string[];
-      /** Week */
-      week: components["schemas"]["WeekChange"][];
-    };
-    /** Intelligence */
-    Intelligence: {
-      /** Newest Day */
-      newest_day: string | null;
-      /** Standings */
-      standings: components["schemas"]["MetricStanding"][];
-      model: components["schemas"]["ModelOpinion"];
-      /**
-       * Methods
-       * @description How often each method would have spoken up over the same days. Counts, not accuracy: nobody knows which of these days really mattered
-       */
-      methods: components["schemas"]["MethodCount"][];
-      /** Events */
-      events: components["schemas"]["PastEvent"][];
-      /** Engine Version */
-      engine_version: string;
-      /** Model Version */
-      model_version: string;
-    };
-    /** LifestyleDay */
-    LifestyleDay: {
-      totals: components["schemas"]["DayTotals"];
-      /**
-       * Water Goal Ml
-       * @description The person's own goal, or a general guide. Null when a doctor limited fluids and no goal is set
-       */
-      water_goal_ml: number | null;
-      goals: components["schemas"]["WellnessOut"];
-      /**
-       * Allergy Notes
-       * @description Logged meals whose name contains something on the allergy list
-       */
-      allergy_notes: string[];
-      /** Entries */
-      entries: components["schemas"]["LogOut"][];
-    };
-    /** LiveOut */
-    LiveOut: {
-      /**
-       * Now
-       * Format: date-time
-       */
-      now: string;
-      /** Readings */
-      readings: components["schemas"]["LiveReading"][];
-      /** Totals */
-      totals: components["schemas"]["DayTotal"][];
-      night: components["schemas"]["Night"] | null;
-    };
-    /** LiveReading */
-    LiveReading: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /** Value */
-      value: number;
-      /**
-       * Measured At
-       * Format: date-time
-       */
-      measured_at: string;
-      /** Received At */
-      received_at: string | null;
-      /**
-       * Freshness
-       * @description 'streaming' only while a connected sensor is sending. Everything else was synced or entered earlier
-       * @enum {string}
-       */
-      freshness: "streaming" | "recent" | "old";
-      where: components["schemas"]["Where"];
-      baseline: components["schemas"]["BaselineOut"] | null;
-      /** Position */
-      position: ("below" | "within" | "above") | null;
-    };
-    /** LogOut */
-    LogOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "water" | "meal" | "activity" | "sleep";
-      /**
-       * Logged At
-       * Format: date-time
-       */
-      logged_at: string;
-      /** Amount */
-      amount: number | null;
-      /** Label */
-      label: string | null;
-      /** Detail */
-      detail: string | null;
-      /** Protein G */
-      protein_g: number | null;
-      /** Carbs G */
-      carbs_g: number | null;
-      /** Fat G */
-      fat_g: number | null;
-    };
-    /** Login */
-    Login: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Password */
-      password: string;
-      /** Role */
-      role?: ("patient" | "doctor" | "hospital_admin") | null;
-    };
-    /** Me */
-    Me: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Email */
-      email: string;
-      /** Role */
-      role: string;
-      /** Is Sample */
-      is_sample: boolean;
-      /** Email Verified */
-      email_verified: boolean;
-      /** Signup Pending */
-      signup_pending: boolean;
-    };
-    /** MealIn */
-    MealIn: {
-      /**
-       * At
-       * @description Defaults to now
-       */
-      at?: string | null;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "meal";
-      /** Label */
-      label: string;
-      /**
-       * Detail
-       * @enum {string}
-       */
-      detail: "breakfast" | "lunch" | "dinner" | "snack";
-      /**
-       * Amount
-       * @description kilocalories, if known
-       */
-      amount?: number | null;
-      /**
-       * Protein G
-       * @description grams, if known
-       */
-      protein_g?: number | null;
-      /**
-       * Carbs G
-       * @description grams, if known
-       */
-      carbs_g?: number | null;
-      /**
-       * Fat G
-       * @description grams, if known
-       */
-      fat_g?: number | null;
-    };
-    /** MeasurementOut */
-    MeasurementOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /** Value */
-      value: number;
-      /**
-       * Start At
-       * Format: date-time
-       */
-      start_at: string;
-      /**
-       * End At
-       * Format: date-time
-       */
-      end_at: string;
-      /** Detail */
-      detail: string | null;
-      where: components["schemas"]["Where"];
-    };
-    /** MedicationIn */
-    MedicationIn: {
-      /** Name */
-      name: string;
-      /** Dosage */
-      dosage?: string | null;
-      /** Start Date */
-      start_date?: string | null;
-      /** End Date */
-      end_date?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** MedicationOut */
-    MedicationOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Name */
-      name: string;
-      /** Dosage */
-      dosage?: string | null;
-      /** Start Date */
-      start_date?: string | null;
-      /** End Date */
-      end_date?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** MedicationsOut */
-    MedicationsOut: {
-      /** Allergies */
-      allergies: components["schemas"]["AllergyOut"][];
-      /** Medications */
-      medications: components["schemas"]["MedicationOut"][];
-    };
-    /** MethodCount */
-    MethodCount: {
-      /**
-       * Method
-       * @enum {string}
-       */
-      method: "fixed_limits" | "personal_baseline" | "context_aware" | "machine_learning";
-      /** Days Judged */
-      days_judged: number;
-      /** Days Flagged */
-      days_flagged: number;
-    };
-    /**
-     * Metric
-     * @enum {string}
-     */
-    Metric:
-      | "heart_rate"
-      | "resting_heart_rate"
-      | "hrv_sdnn"
-      | "respiratory_rate"
-      | "spo2"
-      | "blood_pressure_systolic"
-      | "blood_pressure_diastolic"
-      | "steps"
-      | "active_energy"
-      | "total_energy"
-      | "exercise_minutes"
-      | "sleep"
-      | "weight";
-    /** MetricOverview */
-    MetricOverview: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /**
-       * First Day
-       * Format: date
-       */
-      first_day: string;
-      /**
-       * Last Day
-       * Format: date
-       */
-      last_day: string;
-      /** Days */
-      days: number;
-      /** Missing Days */
-      missing_days: number;
-      latest: components["schemas"]["DayPoint"];
-    };
-    /**
-     * MetricStanding
-     * @description One reading's usual range, and how much of the last four weeks it was built from.
-     */
-    MetricStanding: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /**
-       * Status
-       * @description 'learning' has too few days for a range. 'young' has a range from fewer than 14 days, which can't support the highest alert level
-       * @enum {string}
-       */
-      status: "none" | "learning" | "young" | "established";
-      /** Days Used */
-      days_used: number;
-      /** Days Needed */
-      days_needed: number;
-      /** Low */
-      low: number | null;
-      /** Median */
-      median: number | null;
-      /** High */
-      high: number | null;
-      /** Latest */
-      latest: number;
-      /**
-       * Latest Day
-       * Format: date
-       */
-      latest_day: string;
-      /** Position */
-      position: ("below" | "within" | "above") | null;
-      /** Raises Alerts */
-      raises_alerts: boolean;
-      /**
-       * Full Days
-       * @description Of the 28 days ending on the newest day
-       */
-      full_days: number;
-      /** Partial Days */
-      partial_days: number;
-      /** Missing Days */
-      missing_days: number;
-      /** Days By Hand */
-      days_by_hand: number;
-      /**
-       * Trust
-       * @enum {string}
-       */
-      trust: "good" | "fair" | "low";
-    };
-    /**
-     * ModelOpinion
-     * @description Machine learning on the person's own earlier days. It never raises an alert.
-     */
-    ModelOpinion: {
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "learning" | "not_enough_that_day" | "ready";
-      /** Day */
-      day: string | null;
-      /** Days Learned */
-      days_learned: number;
-      /** Days Needed */
-      days_needed: number;
-      /**
-       * Score
-       * @description 0 to 1. Around 0.5 is ordinary. Not a health score
-       */
-      score: number | null;
-      /**
-       * Needed
-       * @description From this score the day stands out
-       */
-      needed: number | null;
-      /** Unusual */
-      unusual: boolean | null;
-      /** Parts */
-      parts: components["schemas"]["ModelPart"][];
-    };
-    /** ModelPart */
-    ModelPart: {
-      metric: components["schemas"]["Metric"];
-      /**
-       * Distance
-       * @description From usual, in robust standard deviations
-       */
-      distance: number;
-      /**
-       * Share
-       * @description Of the score that this reading accounts for, 0 to 1
-       */
-      share: number;
-    };
-    /**
-     * MomentReadingIn
-     * @description Heart rate variability is left out: devices work it out in ways that can't be compared.
-     */
-    MomentReadingIn: {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      metric: "heart_rate" | "resting_heart_rate" | "respiratory_rate" | "spo2" | "weight";
-      /** Value */
-      value: number;
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-    };
-    /** MomentRecord */
-    MomentRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "respiratory_rate" | "resting_heart_rate" | "spo2" | "weight";
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-      /**
-       * Value
-       * @description beats or breaths per minute, percent, or kilograms
-       */
-      value: number;
-    };
-    /**
-     * MyProfile
-     * @description What the patient sees. Doctors get `ProfileOut`, which leaves gender out.
-     */
-    MyProfile: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Full Name */
-      full_name: string;
-      /**
-       * Date Of Birth
-       * Format: date
-       */
-      date_of_birth: string;
-      /** Age */
-      age: number;
-      /** Height Cm */
-      height_cm: number | null;
-      /** Weight Kg */
-      weight_kg: number | null;
-      /** Blood Group */
-      blood_group: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
-      /** Care Preferences */
-      care_preferences: string | null;
-      /** Gender */
-      gender: ("female" | "male" | "other" | "not_said") | null;
-      /** Cycle Available */
-      cycle_available: boolean;
-    };
-    /**
-     * NearbyIn
-     * @description Sent in the body, never in the address, so a location isn't written to any log.
-     */
-    NearbyIn: {
-      /** Latitude */
-      latitude: number;
-      /** Longitude */
-      longitude: number;
-      /**
-       * Radius Km
-       * @default 10
-       */
-      radius_km: number;
-    };
-    /** NewDevice */
-    NewDevice: {
-      device: components["schemas"]["DeviceOut"];
-      /**
-       * Code
-       * @description Shown once. Typed into the phone app to connect it
-       */
-      code: string | null;
-    };
-    /** Night */
-    Night: {
-      /**
-       * Day
-       * Format: date
-       * @description The morning the person woke up
-       */
-      day: string;
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-      /** Asleep Minutes */
-      asleep_minutes: number;
-      /** Minutes */
-      minutes: {
-        [key: string]: number;
-      };
-      /**
-       * Has Stages
-       * @description False when the device only recorded that sleep happened
-       */
-      has_stages: boolean;
-      /** Parts */
-      parts: components["schemas"]["SleepPart"][];
-      where: components["schemas"]["Where"];
-    };
-    /** NotificationOut */
-    NotificationOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "appointment" | "sharing" | "alert" | "reminder" | "account";
-      /** Text */
-      text: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Read At */
-      read_at: string | null;
-    };
-    /** Notifications */
-    Notifications: {
-      /** Unread */
-      unread: number;
-      /** Items */
-      items: components["schemas"]["NotificationOut"][];
-    };
-    /** OutsideIn */
-    OutsideIn: {
-      /** Latitude */
-      latitude: number;
-      /** Longitude */
-      longitude: number;
-      /**
-       * Radius Km
-       * @default 10
-       */
-      radius_km: number;
-      /**
-       * Kind
-       * @description 'doctor' finds clinics and doctors' practices
-       * @default hospital
-       * @enum {string}
-       */
-      kind: "hospital" | "doctor";
-      /** @description Only places whose map entry names it, which most don't */
-      specialization?: components["schemas"]["Specialization"] | null;
-      /**
-       * Q
-       * @description Part of the name
-       */
-      q?: string | null;
-    };
-    /**
-     * OutsidePlace
-     * @description Found on a public map. PulseIQ has not checked it, and it can't be booked here.
-     */
-    OutsidePlace: {
-      /** Ref */
-      ref: string;
-      /** Kind */
-      kind: ("hospital" | "clinic" | "doctor") | null;
-      /** Name */
-      name: string;
-      /** Address */
-      address: string | null;
-      /** Phone */
-      phone: string | null;
-      /** Website */
-      website: string | null;
-      /** Booking Url */
-      booking_url: string | null;
-      /** Opening Hours */
-      opening_hours: string | null;
-      /**
-       * Emergency
-       * @description The map says it has an emergency department
-       */
-      emergency: boolean;
-      /** Specializations */
-      specializations: components["schemas"]["Specialization"][];
-      /** Latitude */
-      latitude: number;
-      /** Longitude */
-      longitude: number;
-      /** Distance Km */
-      distance_km: number;
-      /**
-       * Hospital Id
-       * @description Set when a registered hospital proved that this listing is theirs
-       */
-      hospital_id: string | null;
-      /**
-       * Doctor Id
-       * @description The same for a registered doctor
-       */
-      doctor_id: string | null;
-    };
-    /** OutsidePlaces */
-    OutsidePlaces: {
-      /** Places */
-      places: components["schemas"]["OutsidePlace"][];
-      /** Credit */
-      credit: string;
-    };
-    /** PairIn */
-    PairIn: {
-      /** Code */
-      code: string;
-    };
-    /** PairedOut */
-    PairedOut: {
-      /**
-       * Token
-       * @description Kept in the phone's encrypted storage. Shown once
-       */
-      token: string;
-      /** Label */
-      label: string;
-    };
-    /** PastEvent */
-    PastEvent: {
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /**
-       * Level
-       * @description Null when only the machine learning model found the day unusual
-       */
-      level: ("notice" | "attention" | "important") | null;
-      /** Title */
-      title: string;
-      /** Explanation */
-      explanation: string;
-      /**
-       * Model Agrees
-       * @description Null when the model could not judge the day
-       */
-      model_agrees: boolean | null;
-    };
-    /**
-     * PatientAccess
-     * @description What one doctor may currently see of one patient.
-     */
-    PatientAccess: {
-      /**
-       * Patient Id
-       * Format: uuid
-       */
-      patient_id: string;
-      /** Full Name */
-      full_name: string;
-      /** Scopes */
-      scopes: components["schemas"]["Scope"][];
-      /** Expires At */
-      expires_at: string | null;
-      /** Pending Request */
-      pending_request: boolean;
-    };
-    /** PatientAppointment */
-    PatientAppointment: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Starts At
-       * Format: date-time
-       */
-      starts_at: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
-      /** Reason */
-      reason: string | null;
-      /** Has Consultation */
-      has_consultation: boolean;
-      /**
-       * Doctor Id
-       * Format: uuid
-       */
-      doctor_id: string;
-      /** Doctor Name */
-      doctor_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Hospital Name */
-      hospital_name: string | null;
-    };
-    /** PendingDoctorOut */
-    PendingDoctorOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Full Name */
-      full_name: string;
-      /** Specialization */
-      specialization: string;
-      /** Registration No */
-      registration_no: string;
-      /** Council */
-      council: string;
-      /** Department Id */
-      department_id: string | null;
-      /**
-       * Verification Status
-       * @enum {string}
-       */
-      verification_status: "pending" | "verified" | "rejected";
-      /** Is Active */
-      is_active: boolean;
-      /** Hospital Name */
-      hospital_name?: string | null;
-    };
-    /** PhoneStateIn */
-    PhoneStateIn: {
-      /** Permissions */
-      permissions: (
-        | "heart_rate"
-        | "resting_heart_rate"
-        | "respiratory_rate"
-        | "spo2"
-        | "blood_pressure"
-        | "steps"
-        | "active_energy"
-        | "total_energy"
-        | "sleep"
-        | "exercise"
-        | "weight"
-      )[];
-      /** Background */
-      background: boolean;
-    };
-    /** PressureReadingIn */
-    PressureReadingIn: {
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      metric: "blood_pressure";
-      /** Systolic */
-      systolic: number;
-      /** Diastolic */
-      diastolic: number;
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-    };
-    /** PressureRecord */
-    PressureRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "blood_pressure";
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-      /**
-       * Systolic
-       * @description mmHg
-       */
-      systolic: number;
-      /**
-       * Diastolic
-       * @description mmHg
-       */
-      diastolic: number;
-    };
-    /** ProfileIn */
-    ProfileIn: {
-      /** Full Name */
-      full_name: string;
-      /**
-       * Date Of Birth
-       * Format: date
-       */
-      date_of_birth: string;
-      /** Gender */
-      gender?: ("female" | "male" | "other" | "not_said") | null;
-      /** Height Cm */
-      height_cm?: number | string | null;
-      /** Weight Kg */
-      weight_kg?: number | string | null;
-      /** Blood Group */
-      blood_group?: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
-      /** Care Preferences */
-      care_preferences?: string | null;
-    };
-    /** ProfileOut */
-    ProfileOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** Full Name */
-      full_name: string;
-      /**
-       * Date Of Birth
-       * Format: date
-       */
-      date_of_birth: string;
-      /** Age */
-      age: number;
-      /** Height Cm */
-      height_cm: number | null;
-      /** Weight Kg */
-      weight_kg: number | null;
-      /** Blood Group */
-      blood_group: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
-      /** Care Preferences */
-      care_preferences: string | null;
-    };
-    /** ReadingOut */
-    ReadingOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      metric: components["schemas"]["Metric"];
-      /** Value */
-      value: number;
-      /**
-       * Local Day
-       * Format: date
-       */
-      local_day: string;
-      /**
-       * Start At
-       * Format: date-time
-       */
-      start_at: string;
-    };
-    /** ReadyResponse */
-    ReadyResponse: {
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "ready" | "degraded";
-      /** Checks */
-      checks: {
-        [key: string]: boolean;
-      };
-    };
-    /** RegisterDoctor */
-    RegisterDoctor: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Password */
-      password: string;
-      /**
-       * Accept Privacy
-       * @constant
-       */
-      accept_privacy: true;
-      /** Full Name */
-      full_name: string;
-      specialization: components["schemas"]["Specialization"];
-      /** Registration No */
-      registration_no: string;
-      /** Council */
-      council: string;
-    };
-    /** RegisterHospital */
-    RegisterHospital: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Password */
-      password: string;
-      /**
-       * Accept Privacy
-       * @constant
-       */
-      accept_privacy: true;
-      /** Hospital Name */
-      hospital_name: string;
-      /** Address */
-      address: string;
-      /** City */
-      city: string;
-      /** Phone */
-      phone: string;
-    };
-    /** RegisterPatient */
-    RegisterPatient: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Password */
-      password: string;
-      /**
-       * Accept Privacy
-       * @constant
-       */
-      accept_privacy: true;
-      /** Full Name */
-      full_name: string;
-      /**
-       * Date Of Birth
-       * Format: date
-       */
-      date_of_birth: string;
-      /**
-       * Gender
-       * @enum {string}
-       */
-      gender: "female" | "male" | "other" | "not_said";
-    };
-    /** Reliability */
-    Reliability: {
-      /**
-       * Level
-       * @enum {string}
-       */
-      level: "good" | "limited";
-      /**
-       * Reasons
-       * @description Why it is limited. Empty when it is good
-       */
-      reasons: string[];
-    };
-    /** ReminderIn */
-    ReminderIn: {
-      /** Label */
-      label: string;
-      /**
-       * At Time
-       * Format: time
-       * @description Indian Standard Time
-       */
-      at_time: string;
-      /**
-       * Days
-       * @description Monday is 0
-       */
-      days: number[];
-      /**
-       * Active
-       * @default true
-       */
-      active: boolean;
-    };
-    /** ReminderOut */
-    ReminderOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Label */
-      label: string;
-      /**
-       * At Time
-       * Format: time
-       * @description Indian Standard Time
-       */
-      at_time: string;
-      /**
-       * Days
-       * @description Monday is 0
-       */
-      days: number[];
-      /**
-       * Active
-       * @default true
-       */
-      active: boolean;
-    };
-    /**
-     * ReportCategory
-     * @enum {string}
-     */
-    ReportCategory: "lab" | "prescription" | "imaging" | "discharge" | "other";
-    /** ReportIn */
-    ReportIn: {
-      /** Title */
-      title: string;
-      category: components["schemas"]["ReportCategory"];
-      /**
-       * Report Date
-       * Format: date
-       */
-      report_date: string;
-      /** Description */
-      description?: string | null;
-    };
-    /** ReportOut */
-    ReportOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Title */
-      title: string;
-      category: components["schemas"]["ReportCategory"];
-      /**
-       * Report Date
-       * Format: date
-       */
-      report_date: string;
-      /** Description */
-      description?: string | null;
-      /** Filename */
-      filename: string;
-      /** Mime Type */
-      mime_type: string;
-      /** Size Bytes */
-      size_bytes: number;
-    };
-    /** ReportPage */
-    ReportPage: {
-      /** Items */
-      items: components["schemas"]["ReportOut"][];
-      /** Next Cursor */
-      next_cursor: string | null;
-    };
-    /** RescheduleIn */
-    RescheduleIn: {
-      /**
-       * Starts At
-       * Format: date-time
-       */
-      starts_at: string;
-    };
-    /** ResetPassword */
-    ResetPassword: {
-      /**
-       * Email
-       * Format: email
-       */
-      email: string;
-      /** Code */
-      code: string;
-      /** Password */
-      password: string;
-    };
-    /** Sample */
-    Sample: {
-      /**
-       * At
-       * Format: date-time
-       */
-      at: string;
-      /** Value */
-      value: number;
-    };
-    /**
-     * Scope
-     * @description What a patient can share with a doctor. Each is granted and checked separately.
-     * @enum {string}
-     */
-    Scope:
-      | "profile_basic"
-      | "conditions_history"
-      | "allergies_medications"
-      | "symptoms"
-      | "reports_selected"
-      | "measurements";
-    /** SessionOut */
-    SessionOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /** User Agent */
-      user_agent: string | null;
-      /**
-       * Last Used At
-       * Format: date-time
-       */
-      last_used_at: string;
-      /** Current */
-      current: boolean;
-    };
-    /** SleepIn */
-    SleepIn: {
-      /**
-       * At
-       * @description Defaults to now
-       */
-      at?: string | null;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "sleep";
-      /**
-       * Amount
-       * @description minutes slept
-       */
-      amount: number;
-      /**
-       * Detail
-       * @description quality, 1 poor to 5 very good
-       * @enum {string}
-       */
-      detail: "1" | "2" | "3" | "4" | "5";
-    };
-    /** SleepPart */
-    SleepPart: {
-      /**
-       * Stage
-       * @enum {string}
-       */
-      stage: "awake" | "core" | "deep" | "rem" | "asleep" | "in_bed";
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-    };
-    /** SleepRecord */
-    SleepRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "sleep";
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-      /**
-       * Stages
-       * @default []
-       */
-      stages: components["schemas"]["SleepStage"][];
-    };
-    /** SleepStage */
-    SleepStage: {
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-      /**
-       * Stage
-       * @enum {string}
-       */
-      stage: "awake" | "light" | "deep" | "rem" | "asleep" | "in_bed";
-    };
-    /** SosIn */
-    SosIn: {
-      /**
-       * Client Event Id
-       * Format: uuid
-       * @description Made by the app, so a retry can't start two
-       */
-      client_event_id: string;
-      /** Latitude */
-      latitude?: number | null;
-      /** Longitude */
-      longitude?: number | null;
-    };
-    /** SosOut */
-    SosOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "active" | "cancelled" | "resolved";
-      /**
-       * Started At
-       * Format: date-time
-       */
-      started_at: string;
-      /** Ended At */
-      ended_at: string | null;
-      /** Has Location */
-      has_location: boolean;
-      /** Token */
-      token: string;
-      /** Acknowledged By */
-      acknowledged_by: components["schemas"]["Helper"][];
-    };
-    /**
-     * SosPublic
-     * @description What someone holding the link sees. No health information.
-     */
-    SosPublic: {
-      /** Patient Name */
-      patient_name: string;
-      /**
-       * Status
-       * @enum {string}
-       */
-      status: "active" | "cancelled" | "resolved";
-      /**
-       * Started At
-       * Format: date-time
-       */
-      started_at: string;
-      /** Ended At */
-      ended_at: string | null;
-      /** Latitude */
-      latitude: number | null;
-      /** Longitude */
-      longitude: number | null;
-      /** Acknowledged By */
-      acknowledged_by: components["schemas"]["Helper"][];
-    };
-    /**
-     * Specialization
-     * @enum {string}
-     */
-    Specialization:
-      | "General medicine"
-      | "Cardiology"
-      | "Dermatology"
-      | "Endocrinology"
-      | "Gynaecology"
-      | "Neurology"
-      | "Orthopaedics"
-      | "Paediatrics"
-      | "Psychiatry"
-      | "Pulmonology"
-      | "Other";
-    /**
-     * StreamIn
-     * @description Heart rate from a Bluetooth sensor, sent by the web page while it is open.
-     */
-    StreamIn: {
-      /** Samples */
-      samples: components["schemas"]["Sample"][];
-    };
-    /** Suggestion */
-    Suggestion: {
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind: "water" | "activity" | "sleep" | "food";
-      /** Title */
-      title: string;
-      /** Text */
-      text: string;
-      /**
-       * Because
-       * @description The person's own numbers that led to it
-       */
-      because: string;
-    };
-    /** Suggestions */
-    Suggestions: {
-      /** On */
-      on: boolean;
-      /** Items */
-      items: components["schemas"]["Suggestion"][];
-      /**
-       * Left Out
-       * @description What was held back, and why
-       */
-      left_out: string[];
-    };
-    /** SurgeryIn */
-    SurgeryIn: {
-      /** Name */
-      name: string;
-      /** Performed On */
-      performed_on?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** SurgeryOut */
-    SurgeryOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Name */
-      name: string;
-      /** Performed On */
-      performed_on?: string | null;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** SymptomIn */
-    SymptomIn: {
-      /** Name */
-      name: string;
-      /** Severity */
-      severity: number;
-      /**
-       * Onset At
-       * Format: date-time
-       */
-      onset_at: string;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** SymptomOut */
-    SymptomOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /** Name */
-      name: string;
-      /** Severity */
-      severity: number;
-      /**
-       * Onset At
-       * Format: date-time
-       */
-      onset_at: string;
-      /** Notes */
-      notes?: string | null;
-    };
-    /** SyncFailedIn */
-    SyncFailedIn: {
-      /**
-       * Trigger
-       * @enum {string}
-       */
-      trigger: "manual" | "background";
-      /**
-       * Error
-       * @enum {string}
-       */
-      error: "permission_missing" | "health_connect_unavailable" | "read_failed";
-    };
-    /** SyncIn */
-    SyncIn: {
-      /**
-       * Trigger
-       * @enum {string}
-       */
-      trigger: "manual" | "background";
-      /** Records */
-      records: (
-        | components["schemas"]["HeartRateRecord"]
-        | components["schemas"]["MomentRecord"]
-        | components["schemas"]["PressureRecord"]
-        | components["schemas"]["TotalRecord"]
-        | components["schemas"]["ExerciseRecord"]
-        | components["schemas"]["SleepRecord"]
-      )[];
-      /**
-       * Removed
-       * @description Record IDs that no longer exist on the phone
-       * @default []
-       */
-      removed: string[];
-    };
-    /** SyncOut */
-    SyncOut: {
-      /**
-       * Id
-       * Format: uuid
-       */
-      id: string;
-      /**
-       * Created At
-       * Format: date-time
-       */
-      created_at: string;
-      /**
-       * Updated At
-       * Format: date-time
-       */
-      updated_at: string;
-      /**
-       * Trigger
-       * @enum {string}
-       */
-      trigger: "manual" | "background" | "stream";
-      /** Error */
-      error: string | null;
-      /** Received */
-      received: number;
-      /** Added */
-      added: number;
-      /** Updated */
-      updated: number;
-      /** Duplicates */
-      duplicates: number;
-      /** Removed */
-      removed: number;
-      /** Rejected */
-      rejected: {
-        [key: string]: number;
-      };
-      /** Origins */
-      origins: string[];
-      /** First At */
-      first_at: string | null;
-      /** Last At */
-      last_at: string | null;
-    };
-    /** Timeline */
-    Timeline: {
-      /** Events */
-      events: components["schemas"]["TimelineEvent"][];
-      /**
-       * Earlier
-       * @description Pass as `before` for the next page
-       */
-      earlier: string | null;
-    };
-    /** TimelineEvent */
-    TimelineEvent: {
-      /**
-       * Kind
-       * @enum {string}
-       */
-      kind:
-        | "alert"
-        | "symptom"
-        | "report"
-        | "medication"
-        | "condition"
-        | "surgery"
-        | "appointment"
-        | "device"
-        | "sos";
-      /**
-       * Day
-       * Format: date
-       */
-      day: string;
-      /**
-       * At
-       * @description Null when only the day is known
-       */
-      at: string | null;
-      /** Title */
-      title: string;
-      /** Detail */
-      detail: string | null;
-    };
-    /**
-     * TokenResponse
-     * @description The refresh token is never in the body; it is an httpOnly cookie.
-     */
-    TokenResponse: {
-      /** Access Token */
-      access_token: string;
-      /**
-       * Token Type
-       * @default bearer
-       * @constant
-       */
-      token_type: "bearer";
-      /** Expires In */
-      expires_in: number;
-    };
-    /** TotalRecord */
-    TotalRecord: {
-      /** Id */
-      id: string;
-      /**
-       * App
-       * @description Package name of the app that recorded it
-       */
-      app: string;
-      /**
-       * Hardware
-       * @default other
-       * @enum {string}
-       */
-      hardware: "watch" | "phone" | "other";
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      type: "active_energy" | "steps" | "total_energy";
-      /**
-       * Start
-       * Format: date-time
-       */
-      start: string;
-      /**
-       * End
-       * Format: date-time
-       */
-      end: string;
-      /**
-       * Value
-       * @description steps, or kilocalories
-       */
-      value: number;
-    };
-    /** Town */
-    Town: {
-      /** Name */
-      name: string;
-      /** Latitude */
-      latitude: number;
-      /** Longitude */
-      longitude: number;
-    };
-    /** TownIn */
-    TownIn: {
-      /** Name */
-      name: string;
-    };
-    /** Trend */
-    Trend: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /** Points */
-      points: components["schemas"]["DayPoint"][];
-    };
-    /** ValidationError */
-    ValidationError: {
-      /** Location */
-      loc: (string | number)[];
-      /** Message */
-      msg: string;
-      /** Error Type */
-      type: string;
-      /** Input */
-      input?: unknown;
-      /** Context */
-      ctx?: Record<string, never>;
-    };
-    /** VerifyEmail */
-    VerifyEmail: {
-      /** Code */
-      code: string;
-    };
-    /** WaterIn */
-    WaterIn: {
-      /**
-       * At
-       * @description Defaults to now
-       */
-      at?: string | null;
-      /**
-       * @description discriminator enum property added by openapi-typescript
-       * @enum {string}
-       */
-      kind: "water";
-      /**
-       * Amount
-       * @description millilitres
-       */
-      amount: number;
-    };
-    /** WeekChange */
-    WeekChange: {
-      metric: components["schemas"]["Metric"];
-      /** Unit */
-      unit: string;
-      /**
-       * This Week
-       * @description Average of the complete days in the last 7
-       */
-      this_week: number;
-      /**
-       * Earlier
-       * @description Average of the complete days in the 28 before that
-       */
-      earlier: number;
-      /** Percent */
-      percent: number;
-      /** Days */
-      days: number;
-    };
-    /**
-     * WellnessIn
-     * @description Goals the person sets for themselves. PulseIQ never works one out from health data.
-     */
-    WellnessIn: {
-      /**
-       * Calories
-       * @description kilocalories a day
-       */
-      calories?: number | null;
-      /** Protein G */
-      protein_g?: number | null;
-      /** Carbs G */
-      carbs_g?: number | null;
-      /** Fat G */
-      fat_g?: number | null;
-      /** Water Ml */
-      water_ml?: number | null;
-      /** Activity Minutes */
-      activity_minutes?: number | null;
-      /** Sleep Minutes */
-      sleep_minutes?: number | null;
-      /** Diet */
-      diet?: ("vegetarian" | "eggetarian" | "vegan" | "pescatarian") | null;
-      /**
-       * Limited By Doctor
-       * @description PulseIQ makes no suggestion about these
-       * @default []
-       */
-      limited_by_doctor: ("fluids" | "exercise" | "food")[];
-      /**
-       * Suggestions
-       * @default true
-       */
-      suggestions: boolean;
-    };
-    /** WellnessOut */
-    WellnessOut: {
-      /**
-       * Calories
-       * @description kilocalories a day
-       */
-      calories?: number | null;
-      /** Protein G */
-      protein_g?: number | null;
-      /** Carbs G */
-      carbs_g?: number | null;
-      /** Fat G */
-      fat_g?: number | null;
-      /** Water Ml */
-      water_ml?: number | null;
-      /** Activity Minutes */
-      activity_minutes?: number | null;
-      /** Sleep Minutes */
-      sleep_minutes?: number | null;
-      /** Diet */
-      diet?: ("vegetarian" | "eggetarian" | "vegan" | "pescatarian") | null;
-      /**
-       * Limited By Doctor
-       * @description PulseIQ makes no suggestion about these
-       * @default []
-       */
-      limited_by_doctor: ("fluids" | "exercise" | "food")[];
-      /**
-       * Suggestions
-       * @default true
-       */
-      suggestions: boolean;
-    };
-    /**
-     * Where
-     * @description Who recorded a reading and how it reached PulseIQ.
-     */
-    Where: {
-      /**
-       * Source
-       * @enum {string}
-       */
-      source: "watch" | "phone" | "other" | "manual";
-      /**
-       * Origin
-       * @description Package name of the app that recorded it
-       */
-      origin: string | null;
-      /**
-       * Device
-       * @description The patient's name for the connected device
-       */
-      device: string | null;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    schemas: {
+        /** AccessLogOut */
+        AccessLogOut: {
+            /** Doctor Name */
+            doctor_name: string;
+            /** Data Category */
+            data_category: string;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+        };
+        /** AcknowledgeIn */
+        AcknowledgeIn: {
+            /**
+             * Feedback
+             * @description Whether you already knew why this happened
+             */
+            feedback?: ("expected" | "unexpected") | null;
+        };
+        /** ActivityIn */
+        ActivityIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "activity";
+            /** Label */
+            label: string;
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "light" | "moderate" | "vigorous";
+            /**
+             * Amount
+             * @description minutes
+             */
+            amount: number;
+        };
+        /** AlertOut */
+        AlertOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "notice" | "attention" | "important";
+            /** Title */
+            title: string;
+            /** Message */
+            message: string;
+            /** Evidence */
+            evidence: {
+                [key: string]: unknown;
+            };
+            /** Engine Version */
+            engine_version: string;
+            /** Acknowledged At */
+            acknowledged_at: string | null;
+            /** Feedback */
+            feedback: ("expected" | "unexpected") | null;
+        };
+        /** AllergyIn */
+        AllergyIn: {
+            /** Substance */
+            substance: string;
+            /**
+             * Severity
+             * @default unknown
+             * @enum {string}
+             */
+            severity: "mild" | "moderate" | "severe" | "unknown";
+            /** Reaction */
+            reaction?: string | null;
+        };
+        /** AllergyOut */
+        AllergyOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Substance */
+            substance: string;
+            /**
+             * Severity
+             * @default unknown
+             * @enum {string}
+             */
+            severity: "mild" | "moderate" | "severe" | "unknown";
+            /** Reaction */
+            reaction?: string | null;
+        };
+        /** AppointmentIn */
+        AppointmentIn: {
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** AskIn */
+        AskIn: {
+            /** Message */
+            message: string;
+        };
+        /** AssistantConsentIn */
+        AssistantConsentIn: {
+            /**
+             * Accept
+             * @description Questions are sent to an outside AI service
+             * @constant
+             */
+            accept: true;
+            /**
+             * Use Health Data
+             * @description Let the assistant read your readings and records
+             */
+            use_health_data: boolean;
+        };
+        /** AssistantConsentOut */
+        AssistantConsentOut: {
+            /** Use Health Data */
+            use_health_data: boolean;
+            /**
+             * Accepted At
+             * Format: date-time
+             */
+            accepted_at: string;
+        };
+        /** AssistantState */
+        AssistantState: {
+            /**
+             * Configured
+             * @description False when the server has no AI key
+             */
+            configured: boolean;
+            /**
+             * Provider
+             * @description The outside AI service questions are sent to
+             */
+            provider: ("anthropic" | "google") | null;
+            consent: components["schemas"]["AssistantConsentOut"] | null;
+            /** Messages */
+            messages: components["schemas"]["ChatMessageOut"][];
+        };
+        /** AvailabilityIn */
+        AvailabilityIn: {
+            /** Rules */
+            rules: components["schemas"]["AvailabilityRuleIO"][];
+        };
+        /** AvailabilityRuleIO */
+        AvailabilityRuleIO: {
+            /**
+             * Weekday
+             * @description Monday is 0
+             */
+            weekday: number;
+            /**
+             * Start Time
+             * Format: time
+             */
+            start_time: string;
+            /**
+             * End Time
+             * Format: time
+             */
+            end_time: string;
+        };
+        /** Background */
+        Background: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "medication" | "condition" | "symptom" | "sleep" | "activity" | "water" | "meals";
+            /** Text */
+            text: string;
+        };
+        /** BaselineOut */
+        BaselineOut: {
+            /** Median */
+            median: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Days Used */
+            days_used: number;
+        };
+        /** Body_import_export_api_v1_patient_health_imports_post */
+        Body_import_export_api_v1_patient_health_imports_post: {
+            /**
+             * File
+             * Format: binary
+             * @description Apple Health export.zip or export.xml
+             */
+            file: string;
+        };
+        /** Body_upload_record_api_v1_patient_records_post */
+        Body_upload_record_api_v1_patient_records_post: {
+            /**
+             * File
+             * Format: binary
+             * @description PDF, JPG or PNG, up to 15 MB
+             */
+            file: string;
+            /** Title */
+            title: string;
+            category: components["schemas"]["ReportCategory"];
+            /**
+             * Report Date
+             * Format: date
+             */
+            report_date: string;
+            /** Description */
+            description?: string | null;
+        };
+        /** Change */
+        Change: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: number;
+            /** Median */
+            median: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "above" | "below";
+            /**
+             * Days In A Row
+             * @description Only for readings that can raise an alert
+             */
+            days_in_a_row: number | null;
+            /**
+             * Raises Alerts
+             * @description False for a reading that is shown but never raises an alert
+             */
+            raises_alerts: boolean;
+            reliability: components["schemas"]["Reliability"];
+        };
+        /** ChatMessageOut */
+        ChatMessageOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "question" | "answer" | "urgent" | "refused";
+            /** Content */
+            content: string;
+            /** Tools Used */
+            tools_used: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** ClaimIn */
+        ClaimIn: {
+            /** Place Ref */
+            place_ref: string;
+            /**
+             * Proof
+             * @description How a reviewer can check it, such as an official email or phone number
+             */
+            proof: string;
+        };
+        /** ClaimOut */
+        ClaimOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Place Ref */
+            place_ref: string;
+            /** Place Name */
+            place_name: string;
+            /** Place Address */
+            place_address: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** ClaimReview */
+        ClaimReview: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Place Ref */
+            place_ref: string;
+            /** Place Name */
+            place_name: string;
+            /** Place Address */
+            place_address: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Proof */
+            proof: string;
+            /** Account Name */
+            account_name: string;
+            /**
+             * Account Kind
+             * @enum {string}
+             */
+            account_kind: "hospital" | "doctor";
+            /**
+             * Account Ready
+             * @description Whether the account itself was approved
+             */
+            account_ready: boolean;
+        };
+        /** ConditionIn */
+        ConditionIn: {
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status: "active" | "resolved";
+            /** Diagnosed On */
+            diagnosed_on?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** ConditionOut */
+        ConditionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status: "active" | "resolved";
+            /** Diagnosed On */
+            diagnosed_on?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** ConsentIn */
+        ConsentIn: {
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Report Ids */
+            report_ids?: string[];
+            /** Purpose */
+            purpose?: string | null;
+            /**
+             * Days
+             * @default 30
+             */
+            days: number;
+        };
+        /** ConsentOut */
+        ConsentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Doctor Name */
+            doctor_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Report Ids */
+            report_ids: string[];
+            /** Purpose */
+            purpose: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Revoked At */
+            revoked_at: string | null;
+            /** Active */
+            active: boolean;
+        };
+        /** ConsentRequestIn */
+        ConsentRequestIn: {
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Message */
+            message?: string | null;
+        };
+        /** ConsentRequestOut */
+        ConsentRequestOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Doctor Name */
+            doctor_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Message */
+            message: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** ConsultationIn */
+        ConsultationIn: {
+            /** Notes */
+            notes: string;
+            /** Recommendations */
+            recommendations?: string | null;
+            /** Prescription */
+            prescription?: string | null;
+            /** Follow Up On */
+            follow_up_on?: string | null;
+        };
+        /** ConsultationOut */
+        ConsultationOut: {
+            /** Notes */
+            notes: string;
+            /** Recommendations */
+            recommendations?: string | null;
+            /** Prescription */
+            prescription?: string | null;
+            /** Follow Up On */
+            follow_up_on?: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ContactIn */
+        ContactIn: {
+            /** Name */
+            name: string;
+            /** Relationship Label */
+            relationship_label: string;
+            /** Phone */
+            phone: string;
+        };
+        /** ContactOut */
+        ContactOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Name */
+            name: string;
+            /** Relationship Label */
+            relationship_label: string;
+            /** Phone */
+            phone: string;
+        };
+        /** CycleEnableIn */
+        CycleEnableIn: {
+            /**
+             * Accept
+             * @constant
+             */
+            accept: true;
+        };
+        /** CycleLogIn */
+        CycleLogIn: {
+            /**
+             * Flow
+             * @enum {string}
+             */
+            flow: "none" | "spotting" | "light" | "medium" | "heavy";
+            /**
+             * Symptoms
+             * @default []
+             */
+            symptoms: ("cramps" | "headache" | "back_pain" | "bloating" | "tender_breasts" | "fatigue" | "mood_changes" | "acne")[];
+            /** Notes */
+            notes?: string | null;
+        };
+        /** CycleLogOut */
+        CycleLogOut: {
+            /**
+             * Flow
+             * @enum {string}
+             */
+            flow: "none" | "spotting" | "light" | "medium" | "heavy";
+            /**
+             * Symptoms
+             * @default []
+             */
+            symptoms: ("cramps" | "headache" | "back_pain" | "bloating" | "tender_breasts" | "fatigue" | "mood_changes" | "acne")[];
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** CycleState */
+        CycleState: {
+            /** Enabled */
+            enabled: boolean;
+            /** Enabled At */
+            enabled_at: string | null;
+            /** Logs */
+            logs: components["schemas"]["CycleLogOut"][];
+            summary: components["schemas"]["CycleSummary"] | null;
+        };
+        /**
+         * CycleSummary
+         * @description Counted from the patient's own logs. Not a prediction.
+         */
+        CycleSummary: {
+            /** Last Period Start */
+            last_period_start: string | null;
+            /** Cycles Counted */
+            cycles_counted: number;
+            /** Average Cycle Days */
+            average_cycle_days: number | null;
+            /** Shortest Cycle Days */
+            shortest_cycle_days: number | null;
+            /** Longest Cycle Days */
+            longest_cycle_days: number | null;
+        };
+        /** DayPoint */
+        DayPoint: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Value */
+            value: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Samples */
+            samples: number;
+            /**
+             * Quality
+             * @enum {string}
+             */
+            quality: "ok" | "partial";
+            /**
+             * By Hand
+             * @description The value includes a reading entered by hand
+             */
+            by_hand: boolean;
+            baseline: components["schemas"]["BaselineOut"] | null;
+            /** Position */
+            position: ("below" | "within" | "above") | null;
+        };
+        /** DayReadingIn */
+        DayReadingIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            metric: "steps" | "sleep";
+            /**
+             * Value
+             * @description Steps in the whole day, or minutes asleep in the night
+             */
+            value: number;
+            /**
+             * Day
+             * Format: date
+             * @description For sleep, the day the person woke up
+             */
+            day: string;
+        };
+        /** DayTotal */
+        DayTotal: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Is Today */
+            is_today: boolean;
+            /** Value */
+            value: number;
+            /** Complete */
+            complete: boolean;
+            baseline: components["schemas"]["BaselineOut"] | null;
+            /** Position */
+            position: ("below" | "within" | "above") | null;
+        };
+        /** DayTotals */
+        DayTotals: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Water Ml */
+            water_ml: number;
+            /** Calories */
+            calories: number;
+            /** Meals */
+            meals: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /** Activity Minutes */
+            activity_minutes: number;
+            /** Sleep Minutes */
+            sleep_minutes: number;
+        };
+        /** Decision */
+        Decision: {
+            /** Approve */
+            approve: boolean;
+        };
+        /** DeleteAccount */
+        DeleteAccount: {
+            /** Password */
+            password: string;
+        };
+        /** DepartmentIn */
+        DepartmentIn: {
+            /** Name */
+            name: string;
+        };
+        /** DepartmentOut */
+        DepartmentOut: {
+            /** Name */
+            name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** DeviceIn */
+        DeviceIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "health_connect" | "bluetooth";
+            /**
+             * Label
+             * @description The patient's own name for it, such as My phone
+             */
+            label: string;
+        };
+        /** DeviceOut */
+        DeviceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "health_connect" | "bluetooth";
+            /** Label */
+            label: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "waiting" | "connected" | "disconnected";
+            /** Permissions */
+            permissions: ("heart_rate" | "resting_heart_rate" | "respiratory_rate" | "spo2" | "blood_pressure" | "steps" | "active_energy" | "total_energy" | "sleep" | "exercise" | "weight")[];
+            /**
+             * Background
+             * @description The phone may sync while its app is closed
+             */
+            background: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Connected At */
+            connected_at: string | null;
+            /** Disconnected At */
+            disconnected_at: string | null;
+            /** Last Sync At */
+            last_sync_at: string | null;
+            /** Last Error */
+            last_error: string | null;
+            /** Code Expires At */
+            code_expires_at: string | null;
+        };
+        /**
+         * DirectorySummary
+         * @description How much there is to find, so an empty search can say why it is empty.
+         */
+        DirectorySummary: {
+            /** Doctors */
+            doctors: number;
+            /** Hospitals */
+            hospitals: number;
+            /** Cities */
+            cities: string[];
+            /** Town Search */
+            town_search: boolean;
+            /**
+             * Outside Search
+             * @description Hospitals outside PulseIQ can be looked up
+             */
+            outside_search: boolean;
+        };
+        /** DoctorAppointment */
+        DoctorAppointment: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
+            /** Reason */
+            reason: string | null;
+            /** Has Consultation */
+            has_consultation: boolean;
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Patient Name */
+            patient_name: string;
+        };
+        /** DoctorProfileIn */
+        DoctorProfileIn: {
+            /** Full Name */
+            full_name: string;
+            specialization: components["schemas"]["Specialization"];
+            /** Qualifications */
+            qualifications?: string | null;
+            /** Years Experience */
+            years_experience?: number | null;
+            /** Bio */
+            bio?: string | null;
+            /**
+             * Consultation Fee
+             * @description Rupees
+             */
+            consultation_fee?: number | null;
+            /** City */
+            city?: string | null;
+            /** Registration No */
+            registration_no: string;
+            /** Council */
+            council: string;
+            /** Hospital Id */
+            hospital_id?: string | null;
+        };
+        /** DoctorProfileOut */
+        DoctorProfileOut: {
+            /** Full Name */
+            full_name: string;
+            specialization: components["schemas"]["Specialization"];
+            /** Qualifications */
+            qualifications?: string | null;
+            /** Years Experience */
+            years_experience?: number | null;
+            /** Bio */
+            bio?: string | null;
+            /**
+             * Consultation Fee
+             * @description Rupees
+             */
+            consultation_fee?: number | null;
+            /** City */
+            city?: string | null;
+            /** Registration No */
+            registration_no: string;
+            /** Council */
+            council: string;
+            /** Hospital Id */
+            hospital_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Department Id */
+            department_id: string | null;
+            /**
+             * Verification Status
+             * @enum {string}
+             */
+            verification_status: "pending" | "verified" | "rejected";
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** DoctorPublic */
+        DoctorPublic: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Full Name */
+            full_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Qualifications */
+            qualifications: string | null;
+            /** Years Experience */
+            years_experience: number | null;
+            /** Bio */
+            bio: string | null;
+            /** Hospital Id */
+            hospital_id: string | null;
+            /** Hospital Name */
+            hospital_name: string | null;
+            /** Department Name */
+            department_name: string | null;
+            /** City */
+            city: string | null;
+            /**
+             * Consultation Fee
+             * @description Rupees, as given by the doctor
+             */
+            consultation_fee: number | null;
+            /**
+             * Next Free
+             * @description The first time that can be booked
+             */
+            next_free: string | null;
+            /**
+             * Is Sample
+             * @description Made up for demonstration. Not a real doctor
+             */
+            is_sample: boolean;
+        };
+        /** ExerciseRecord */
+        ExerciseRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "exercise";
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+        };
+        /** ForgotPassword */
+        ForgotPassword: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HealthResponse */
+        HealthResponse: {
+            /**
+             * Status
+             * @constant
+             */
+            status: "ok";
+            /** Version */
+            version: string;
+        };
+        /** HeartRateRecord */
+        HeartRateRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "heart_rate";
+            /**
+             * Samples
+             * @description beats per minute
+             */
+            samples: components["schemas"]["Sample"][];
+        };
+        /** Helper */
+        Helper: {
+            /** Name */
+            name: string;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+        };
+        /** HelperIn */
+        HelperIn: {
+            /** Name */
+            name: string;
+        };
+        /** History */
+        History: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /**
+             * Until
+             * Format: date-time
+             */
+            until: string;
+            /** Points */
+            points: components["schemas"]["HistoryPoint"][];
+        };
+        /** HistoryOut */
+        HistoryOut: {
+            /** Conditions */
+            conditions: components["schemas"]["ConditionOut"][];
+            /** Surgeries */
+            surgeries: components["schemas"]["SurgeryOut"][];
+        };
+        /** HistoryPoint */
+        HistoryPoint: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Value */
+            value: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Samples */
+            samples: number;
+        };
+        /**
+         * HospitalAppointment
+         * @description No patient and no reason: administrators see scheduling facts only.
+         */
+        HospitalAppointment: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
+            /** Doctor Name */
+            doctor_name: string;
+        };
+        /** HospitalDetail */
+        HospitalDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Phone */
+            phone: string;
+            /** Website */
+            website: string | null;
+            /** Latitude */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
+            /** Departments */
+            departments: string[];
+            /**
+             * Doctors
+             * @description Doctors patients can book here
+             */
+            doctors: number;
+            /**
+             * Distance Km
+             * @description Only in a search by location
+             */
+            distance_km?: number | null;
+            /**
+             * Is Sample
+             * @description Made up for demonstration. Not a real hospital
+             */
+            is_sample: boolean;
+            /** Doctor List */
+            doctor_list: components["schemas"]["DoctorPublic"][];
+        };
+        /** HospitalDoctorOut */
+        HospitalDoctorOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Full Name */
+            full_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Registration No */
+            registration_no: string;
+            /** Council */
+            council: string;
+            /** Department Id */
+            department_id: string | null;
+            /**
+             * Verification Status
+             * @enum {string}
+             */
+            verification_status: "pending" | "verified" | "rejected";
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** HospitalDoctorUpdate */
+        HospitalDoctorUpdate: {
+            /** Department Id */
+            department_id: string | null;
+            /** Is Active */
+            is_active: boolean;
+        };
+        /** HospitalIn */
+        HospitalIn: {
+            /** Name */
+            name: string;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Phone */
+            phone: string;
+            /** Website */
+            website?: string | null;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+        };
+        /** HospitalOut */
+        HospitalOut: {
+            /** Name */
+            name: string;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Phone */
+            phone: string;
+            /** Website */
+            website?: string | null;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected";
+        };
+        /** HospitalPublic */
+        HospitalPublic: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Phone */
+            phone: string;
+            /** Website */
+            website: string | null;
+            /** Latitude */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
+            /** Departments */
+            departments: string[];
+            /**
+             * Doctors
+             * @description Doctors patients can book here
+             */
+            doctors: number;
+            /**
+             * Distance Km
+             * @description Only in a search by location
+             */
+            distance_km?: number | null;
+            /**
+             * Is Sample
+             * @description Made up for demonstration. Not a real hospital
+             */
+            is_sample: boolean;
+        };
+        /** HospitalSummary */
+        HospitalSummary: {
+            /** Doctors */
+            doctors: number;
+            /** Verified Doctors */
+            verified_doctors: number;
+            /** Departments */
+            departments: number;
+            /** Appointments */
+            appointments: {
+                [key: string]: number;
+            };
+        };
+        /** ImportOut */
+        ImportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Source */
+            source: string;
+            /** Records Seen */
+            records_seen: number;
+            /** Added */
+            added: number;
+            /** Duplicates */
+            duplicates: number;
+            /** Unsupported */
+            unsupported: number;
+            /** Rejected */
+            rejected: {
+                [key: string]: number;
+            };
+            /** First At */
+            first_at: string | null;
+            /** Last At */
+            last_at: string | null;
+        };
+        /** Insights */
+        Insights: {
+            /**
+             * Day
+             * @description The newest complete day, or null with no readings
+             */
+            day: string | null;
+            /** Level */
+            level: ("notice" | "attention" | "important") | null;
+            /** Summary */
+            summary: string;
+            /** Changes */
+            changes: components["schemas"]["Change"][];
+            /**
+             * Steady
+             * @description Within the usual range that day
+             */
+            steady: components["schemas"]["Metric"][];
+            /**
+             * Learning
+             * @description Not enough earlier days to have a usual range
+             */
+            learning: components["schemas"]["Metric"][];
+            /**
+             * Context
+             * @description What was weighed in working out the level
+             */
+            context: string[];
+            /**
+             * Background
+             * @description Also on record around that day. It doesn't change the level, and PulseIQ can't tell whether it is connected
+             */
+            background: components["schemas"]["Background"][];
+            /**
+             * Steps
+             * @description How the level was reached, in order
+             */
+            steps: string[];
+            /** Week */
+            week: components["schemas"]["WeekChange"][];
+        };
+        /** Intelligence */
+        Intelligence: {
+            /** Newest Day */
+            newest_day: string | null;
+            /** Standings */
+            standings: components["schemas"]["MetricStanding"][];
+            model: components["schemas"]["ModelOpinion"];
+            /**
+             * Methods
+             * @description How often each method would have spoken up over the same days. Counts, not accuracy: nobody knows which of these days really mattered
+             */
+            methods: components["schemas"]["MethodCount"][];
+            /** Events */
+            events: components["schemas"]["PastEvent"][];
+            /** Engine Version */
+            engine_version: string;
+            /** Model Version */
+            model_version: string;
+        };
+        /** LifestyleDay */
+        LifestyleDay: {
+            totals: components["schemas"]["DayTotals"];
+            /**
+             * Water Goal Ml
+             * @description The person's own goal, or a general guide. Null when a doctor limited fluids and no goal is set
+             */
+            water_goal_ml: number | null;
+            goals: components["schemas"]["WellnessOut"];
+            /**
+             * Allergy Notes
+             * @description Logged meals whose name contains something on the allergy list
+             */
+            allergy_notes: string[];
+            /** Entries */
+            entries: components["schemas"]["LogOut"][];
+        };
+        /** LiveOut */
+        LiveOut: {
+            /**
+             * Now
+             * Format: date-time
+             */
+            now: string;
+            /** Readings */
+            readings: components["schemas"]["LiveReading"][];
+            /** Totals */
+            totals: components["schemas"]["DayTotal"][];
+            night: components["schemas"]["Night"] | null;
+        };
+        /** LiveReading */
+        LiveReading: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: number;
+            /**
+             * Measured At
+             * Format: date-time
+             */
+            measured_at: string;
+            /** Received At */
+            received_at: string | null;
+            /**
+             * Freshness
+             * @description 'streaming' only while a connected sensor is sending. Everything else was synced or entered earlier
+             * @enum {string}
+             */
+            freshness: "streaming" | "recent" | "old";
+            where: components["schemas"]["Where"];
+            baseline: components["schemas"]["BaselineOut"] | null;
+            /** Position */
+            position: ("below" | "within" | "above") | null;
+        };
+        /** LogOut */
+        LogOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "water" | "meal" | "activity" | "sleep";
+            /**
+             * Logged At
+             * Format: date-time
+             */
+            logged_at: string;
+            /** Amount */
+            amount: number | null;
+            /** Label */
+            label: string | null;
+            /** Detail */
+            detail: string | null;
+            /** Protein G */
+            protein_g: number | null;
+            /** Carbs G */
+            carbs_g: number | null;
+            /** Fat G */
+            fat_g: number | null;
+        };
+        /** Login */
+        Login: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /** Role */
+            role?: ("patient" | "doctor" | "hospital_admin") | null;
+        };
+        /** Me */
+        Me: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Email */
+            email: string;
+            /** Role */
+            role: string;
+            /** Is Sample */
+            is_sample: boolean;
+            /** Email Verified */
+            email_verified: boolean;
+            /** Signup Pending */
+            signup_pending: boolean;
+        };
+        /** MealIn */
+        MealIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "meal";
+            /** Label */
+            label: string;
+            /**
+             * Detail
+             * @enum {string}
+             */
+            detail: "breakfast" | "lunch" | "dinner" | "snack";
+            /**
+             * Amount
+             * @description kilocalories, if known
+             */
+            amount?: number | null;
+            /**
+             * Protein G
+             * @description grams, if known
+             */
+            protein_g?: number | null;
+            /**
+             * Carbs G
+             * @description grams, if known
+             */
+            carbs_g?: number | null;
+            /**
+             * Fat G
+             * @description grams, if known
+             */
+            fat_g?: number | null;
+        };
+        /** MeasurementOut */
+        MeasurementOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: number;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Detail */
+            detail: string | null;
+            where: components["schemas"]["Where"];
+        };
+        /** MedicationIn */
+        MedicationIn: {
+            /** Name */
+            name: string;
+            /** Dosage */
+            dosage?: string | null;
+            /** Start Date */
+            start_date?: string | null;
+            /** End Date */
+            end_date?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** MedicationOut */
+        MedicationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Name */
+            name: string;
+            /** Dosage */
+            dosage?: string | null;
+            /** Start Date */
+            start_date?: string | null;
+            /** End Date */
+            end_date?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** MedicationsOut */
+        MedicationsOut: {
+            /** Allergies */
+            allergies: components["schemas"]["AllergyOut"][];
+            /** Medications */
+            medications: components["schemas"]["MedicationOut"][];
+        };
+        /** MethodCount */
+        MethodCount: {
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "fixed_limits" | "personal_baseline" | "context_aware" | "machine_learning";
+            /** Days Judged */
+            days_judged: number;
+            /** Days Flagged */
+            days_flagged: number;
+        };
+        /**
+         * Metric
+         * @enum {string}
+         */
+        Metric: "heart_rate" | "resting_heart_rate" | "hrv_sdnn" | "respiratory_rate" | "spo2" | "blood_pressure_systolic" | "blood_pressure_diastolic" | "steps" | "active_energy" | "total_energy" | "exercise_minutes" | "sleep" | "weight";
+        /** MetricOverview */
+        MetricOverview: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * First Day
+             * Format: date
+             */
+            first_day: string;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /** Days */
+            days: number;
+            /** Missing Days */
+            missing_days: number;
+            latest: components["schemas"]["DayPoint"];
+        };
+        /**
+         * MetricStanding
+         * @description One reading's usual range, and how much of the last four weeks it was built from.
+         */
+        MetricStanding: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * Status
+             * @description 'learning' has too few days for a range. 'young' has a range from fewer than 14 days, which can't support the highest alert level
+             * @enum {string}
+             */
+            status: "none" | "learning" | "young" | "established";
+            /** Days Used */
+            days_used: number;
+            /** Days Needed */
+            days_needed: number;
+            /** Low */
+            low: number | null;
+            /** Median */
+            median: number | null;
+            /** High */
+            high: number | null;
+            /** Latest */
+            latest: number;
+            /**
+             * Latest Day
+             * Format: date
+             */
+            latest_day: string;
+            /** Position */
+            position: ("below" | "within" | "above") | null;
+            /** Raises Alerts */
+            raises_alerts: boolean;
+            /**
+             * Full Days
+             * @description Of the 28 days ending on the newest day
+             */
+            full_days: number;
+            /** Partial Days */
+            partial_days: number;
+            /** Missing Days */
+            missing_days: number;
+            /** Days By Hand */
+            days_by_hand: number;
+            /**
+             * Trust
+             * @enum {string}
+             */
+            trust: "good" | "fair" | "low";
+        };
+        /**
+         * ModelOpinion
+         * @description Machine learning on the person's own earlier days. It never raises an alert.
+         */
+        ModelOpinion: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "learning" | "not_enough_that_day" | "ready";
+            /** Day */
+            day: string | null;
+            /** Days Learned */
+            days_learned: number;
+            /** Days Needed */
+            days_needed: number;
+            /**
+             * Score
+             * @description 0 to 1. Around 0.5 is ordinary. Not a health score
+             */
+            score: number | null;
+            /**
+             * Needed
+             * @description From this score the day stands out
+             */
+            needed: number | null;
+            /** Unusual */
+            unusual: boolean | null;
+            /** Parts */
+            parts: components["schemas"]["ModelPart"][];
+        };
+        /** ModelPart */
+        ModelPart: {
+            metric: components["schemas"]["Metric"];
+            /**
+             * Distance
+             * @description From usual, in robust standard deviations
+             */
+            distance: number;
+            /**
+             * Share
+             * @description Of the score that this reading accounts for, 0 to 1
+             */
+            share: number;
+        };
+        /**
+         * MomentReadingIn
+         * @description Heart rate variability is left out: devices work it out in ways that can't be compared.
+         */
+        MomentReadingIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            metric: "heart_rate" | "resting_heart_rate" | "respiratory_rate" | "spo2" | "weight";
+            /** Value */
+            value: number;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+        };
+        /** MomentRecord */
+        MomentRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "respiratory_rate" | "resting_heart_rate" | "spo2" | "weight";
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /**
+             * Value
+             * @description beats or breaths per minute, percent, or kilograms
+             */
+            value: number;
+        };
+        /**
+         * MyProfile
+         * @description What the patient sees. Doctors get `ProfileOut`, which leaves gender out.
+         */
+        MyProfile: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Date Of Birth
+             * Format: date
+             */
+            date_of_birth: string;
+            /** Age */
+            age: number;
+            /** Height Cm */
+            height_cm: number | null;
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Blood Group */
+            blood_group: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
+            /** Care Preferences */
+            care_preferences: string | null;
+            /** Gender */
+            gender: ("female" | "male" | "other" | "not_said") | null;
+            /** Cycle Available */
+            cycle_available: boolean;
+        };
+        /**
+         * NearbyIn
+         * @description Sent in the body, never in the address, so a location isn't written to any log.
+         */
+        NearbyIn: {
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /**
+             * Radius Km
+             * @default 10
+             */
+            radius_km: number;
+        };
+        /** NewDevice */
+        NewDevice: {
+            device: components["schemas"]["DeviceOut"];
+            /**
+             * Code
+             * @description Shown once. Typed into the phone app to connect it
+             */
+            code: string | null;
+        };
+        /** Night */
+        Night: {
+            /**
+             * Day
+             * Format: date
+             * @description The morning the person woke up
+             */
+            day: string;
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /** Asleep Minutes */
+            asleep_minutes: number;
+            /** Minutes */
+            minutes: {
+                [key: string]: number;
+            };
+            /**
+             * Has Stages
+             * @description False when the device only recorded that sleep happened
+             */
+            has_stages: boolean;
+            /** Parts */
+            parts: components["schemas"]["SleepPart"][];
+            where: components["schemas"]["Where"];
+        };
+        /** NotificationOut */
+        NotificationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "appointment" | "sharing" | "alert" | "reminder" | "account";
+            /** Text */
+            text: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Read At */
+            read_at: string | null;
+        };
+        /** Notifications */
+        Notifications: {
+            /** Unread */
+            unread: number;
+            /** Items */
+            items: components["schemas"]["NotificationOut"][];
+        };
+        /** OutsideIn */
+        OutsideIn: {
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /**
+             * Radius Km
+             * @default 10
+             */
+            radius_km: number;
+            /**
+             * Kind
+             * @description 'doctor' finds clinics and doctors' practices
+             * @default hospital
+             * @enum {string}
+             */
+            kind: "hospital" | "doctor";
+            /** @description Only places whose map entry names it, which most don't */
+            specialization?: components["schemas"]["Specialization"] | null;
+            /**
+             * Q
+             * @description Part of the name
+             */
+            q?: string | null;
+        };
+        /**
+         * OutsidePlace
+         * @description Found on a public map. PulseIQ has not checked it, and it can't be booked here.
+         */
+        OutsidePlace: {
+            /** Ref */
+            ref: string;
+            /** Kind */
+            kind: ("hospital" | "clinic" | "doctor") | null;
+            /** Name */
+            name: string;
+            /** Address */
+            address: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Website */
+            website: string | null;
+            /** Booking Url */
+            booking_url: string | null;
+            /** Opening Hours */
+            opening_hours: string | null;
+            /**
+             * Emergency
+             * @description The map says it has an emergency department
+             */
+            emergency: boolean;
+            /** Specializations */
+            specializations: components["schemas"]["Specialization"][];
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+            /** Distance Km */
+            distance_km: number;
+            /**
+             * Hospital Id
+             * @description Set when a registered hospital proved that this listing is theirs
+             */
+            hospital_id: string | null;
+            /**
+             * Doctor Id
+             * @description The same for a registered doctor
+             */
+            doctor_id: string | null;
+        };
+        /** OutsidePlaces */
+        OutsidePlaces: {
+            /** Places */
+            places: components["schemas"]["OutsidePlace"][];
+            /** Credit */
+            credit: string;
+        };
+        /** PairIn */
+        PairIn: {
+            /** Code */
+            code: string;
+        };
+        /** PairedOut */
+        PairedOut: {
+            /**
+             * Token
+             * @description Kept in the phone's encrypted storage. Shown once
+             */
+            token: string;
+            /** Label */
+            label: string;
+        };
+        /** PastEvent */
+        PastEvent: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Level
+             * @description Null when only the machine learning model found the day unusual
+             */
+            level: ("notice" | "attention" | "important") | null;
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Model Agrees
+             * @description Null when the model could not judge the day
+             */
+            model_agrees: boolean | null;
+        };
+        /**
+         * PatientAccess
+         * @description What one doctor may currently see of one patient.
+         */
+        PatientAccess: {
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Full Name */
+            full_name: string;
+            /** Scopes */
+            scopes: components["schemas"]["Scope"][];
+            /** Expires At */
+            expires_at: string | null;
+            /** Pending Request */
+            pending_request: boolean;
+        };
+        /** PatientAppointment */
+        PatientAppointment: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "requested" | "accepted" | "rejected" | "cancelled" | "completed";
+            /** Reason */
+            reason: string | null;
+            /** Has Consultation */
+            has_consultation: boolean;
+            /**
+             * Doctor Id
+             * Format: uuid
+             */
+            doctor_id: string;
+            /** Doctor Name */
+            doctor_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Hospital Name */
+            hospital_name: string | null;
+        };
+        /** PendingDoctorOut */
+        PendingDoctorOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Full Name */
+            full_name: string;
+            /** Specialization */
+            specialization: string;
+            /** Registration No */
+            registration_no: string;
+            /** Council */
+            council: string;
+            /** Department Id */
+            department_id: string | null;
+            /**
+             * Verification Status
+             * @enum {string}
+             */
+            verification_status: "pending" | "verified" | "rejected";
+            /** Is Active */
+            is_active: boolean;
+            /** Hospital Name */
+            hospital_name?: string | null;
+        };
+        /** PhoneStateIn */
+        PhoneStateIn: {
+            /** Permissions */
+            permissions: ("heart_rate" | "resting_heart_rate" | "respiratory_rate" | "spo2" | "blood_pressure" | "steps" | "active_energy" | "total_energy" | "sleep" | "exercise" | "weight")[];
+            /** Background */
+            background: boolean;
+        };
+        /** PressureReadingIn */
+        PressureReadingIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            metric: "blood_pressure";
+            /** Systolic */
+            systolic: number;
+            /** Diastolic */
+            diastolic: number;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+        };
+        /** PressureRecord */
+        PressureRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "blood_pressure";
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /**
+             * Systolic
+             * @description mmHg
+             */
+            systolic: number;
+            /**
+             * Diastolic
+             * @description mmHg
+             */
+            diastolic: number;
+        };
+        /** ProfileIn */
+        ProfileIn: {
+            /** Full Name */
+            full_name: string;
+            /**
+             * Date Of Birth
+             * Format: date
+             */
+            date_of_birth: string;
+            /** Gender */
+            gender?: ("female" | "male" | "other" | "not_said") | null;
+            /** Height Cm */
+            height_cm?: number | string | null;
+            /** Weight Kg */
+            weight_kg?: number | string | null;
+            /** Blood Group */
+            blood_group?: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
+            /** Care Preferences */
+            care_preferences?: string | null;
+        };
+        /** ProfileOut */
+        ProfileOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Date Of Birth
+             * Format: date
+             */
+            date_of_birth: string;
+            /** Age */
+            age: number;
+            /** Height Cm */
+            height_cm: number | null;
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Blood Group */
+            blood_group: ("A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-") | null;
+            /** Care Preferences */
+            care_preferences: string | null;
+        };
+        /** ReadingOut */
+        ReadingOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            metric: components["schemas"]["Metric"];
+            /** Value */
+            value: number;
+            /**
+             * Local Day
+             * Format: date
+             */
+            local_day: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+        };
+        /** ReadyResponse */
+        ReadyResponse: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ready" | "degraded";
+            /** Checks */
+            checks: {
+                [key: string]: boolean;
+            };
+        };
+        /** RegisterDoctor */
+        RegisterDoctor: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /**
+             * Accept Privacy
+             * @constant
+             */
+            accept_privacy: true;
+            /** Full Name */
+            full_name: string;
+            specialization: components["schemas"]["Specialization"];
+            /** Registration No */
+            registration_no: string;
+            /** Council */
+            council: string;
+        };
+        /** RegisterHospital */
+        RegisterHospital: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /**
+             * Accept Privacy
+             * @constant
+             */
+            accept_privacy: true;
+            /** Hospital Name */
+            hospital_name: string;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Phone */
+            phone: string;
+        };
+        /** RegisterPatient */
+        RegisterPatient: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Password */
+            password: string;
+            /**
+             * Accept Privacy
+             * @constant
+             */
+            accept_privacy: true;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Date Of Birth
+             * Format: date
+             */
+            date_of_birth: string;
+            /**
+             * Gender
+             * @enum {string}
+             */
+            gender: "female" | "male" | "other" | "not_said";
+        };
+        /** Reliability */
+        Reliability: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "good" | "limited";
+            /**
+             * Reasons
+             * @description Why it is limited. Empty when it is good
+             */
+            reasons: string[];
+        };
+        /** ReminderIn */
+        ReminderIn: {
+            /** Label */
+            label: string;
+            /**
+             * At Time
+             * Format: time
+             * @description Indian Standard Time
+             */
+            at_time: string;
+            /**
+             * Days
+             * @description Monday is 0
+             */
+            days: number[];
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+        };
+        /** ReminderOut */
+        ReminderOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Label */
+            label: string;
+            /**
+             * At Time
+             * Format: time
+             * @description Indian Standard Time
+             */
+            at_time: string;
+            /**
+             * Days
+             * @description Monday is 0
+             */
+            days: number[];
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+        };
+        /**
+         * ReportCategory
+         * @enum {string}
+         */
+        ReportCategory: "lab" | "prescription" | "imaging" | "discharge" | "other";
+        /** ReportIn */
+        ReportIn: {
+            /** Title */
+            title: string;
+            category: components["schemas"]["ReportCategory"];
+            /**
+             * Report Date
+             * Format: date
+             */
+            report_date: string;
+            /** Description */
+            description?: string | null;
+        };
+        /** ReportOut */
+        ReportOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Title */
+            title: string;
+            category: components["schemas"]["ReportCategory"];
+            /**
+             * Report Date
+             * Format: date
+             */
+            report_date: string;
+            /** Description */
+            description?: string | null;
+            /** Filename */
+            filename: string;
+            /** Mime Type */
+            mime_type: string;
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** ReportPage */
+        ReportPage: {
+            /** Items */
+            items: components["schemas"]["ReportOut"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** RescheduleIn */
+        RescheduleIn: {
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+        };
+        /** ResetPassword */
+        ResetPassword: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Code */
+            code: string;
+            /** Password */
+            password: string;
+        };
+        /** Sample */
+        Sample: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** Value */
+            value: number;
+        };
+        /**
+         * Scope
+         * @description What a patient can share with a doctor. Each is granted and checked separately.
+         * @enum {string}
+         */
+        Scope: "profile_basic" | "conditions_history" | "allergies_medications" | "symptoms" | "reports_selected" | "measurements";
+        /** SessionOut */
+        SessionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** User Agent */
+            user_agent: string | null;
+            /**
+             * Last Used At
+             * Format: date-time
+             */
+            last_used_at: string;
+            /** Current */
+            current: boolean;
+        };
+        /** SleepIn */
+        SleepIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "sleep";
+            /**
+             * Amount
+             * @description minutes slept
+             */
+            amount: number;
+            /**
+             * Detail
+             * @description quality, 1 poor to 5 very good
+             * @enum {string}
+             */
+            detail: "1" | "2" | "3" | "4" | "5";
+        };
+        /** SleepPart */
+        SleepPart: {
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "awake" | "core" | "deep" | "rem" | "asleep" | "in_bed";
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+        };
+        /** SleepRecord */
+        SleepRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "sleep";
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /**
+             * Stages
+             * @default []
+             */
+            stages: components["schemas"]["SleepStage"][];
+        };
+        /** SleepStage */
+        SleepStage: {
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "awake" | "light" | "deep" | "rem" | "asleep" | "in_bed";
+        };
+        /** SosIn */
+        SosIn: {
+            /**
+             * Client Event Id
+             * Format: uuid
+             * @description Made by the app, so a retry can't start two
+             */
+            client_event_id: string;
+            /** Latitude */
+            latitude?: number | null;
+            /** Longitude */
+            longitude?: number | null;
+        };
+        /** SosOut */
+        SosOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "cancelled" | "resolved";
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Has Location */
+            has_location: boolean;
+            /** Token */
+            token: string;
+            /** Acknowledged By */
+            acknowledged_by: components["schemas"]["Helper"][];
+        };
+        /**
+         * SosPublic
+         * @description What someone holding the link sees. No health information.
+         */
+        SosPublic: {
+            /** Patient Name */
+            patient_name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "active" | "cancelled" | "resolved";
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Latitude */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
+            /** Acknowledged By */
+            acknowledged_by: components["schemas"]["Helper"][];
+        };
+        /**
+         * Specialization
+         * @enum {string}
+         */
+        Specialization: "General medicine" | "Cardiology" | "Dermatology" | "Endocrinology" | "Gynaecology" | "Neurology" | "Orthopaedics" | "Paediatrics" | "Psychiatry" | "Pulmonology" | "Other";
+        /**
+         * StreamIn
+         * @description Heart rate from a Bluetooth sensor, sent by the web page while it is open.
+         */
+        StreamIn: {
+            /** Samples */
+            samples: components["schemas"]["Sample"][];
+        };
+        /** Suggestion */
+        Suggestion: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "water" | "activity" | "sleep" | "food";
+            /** Title */
+            title: string;
+            /** Text */
+            text: string;
+            /**
+             * Because
+             * @description The person's own numbers that led to it
+             */
+            because: string;
+        };
+        /** Suggestions */
+        Suggestions: {
+            /** On */
+            on: boolean;
+            /** Items */
+            items: components["schemas"]["Suggestion"][];
+            /**
+             * Left Out
+             * @description What was held back, and why
+             */
+            left_out: string[];
+        };
+        /** SurgeryIn */
+        SurgeryIn: {
+            /** Name */
+            name: string;
+            /** Performed On */
+            performed_on?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** SurgeryOut */
+        SurgeryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Name */
+            name: string;
+            /** Performed On */
+            performed_on?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** SymptomIn */
+        SymptomIn: {
+            /** Name */
+            name: string;
+            /** Severity */
+            severity: number;
+            /**
+             * Onset At
+             * Format: date-time
+             */
+            onset_at: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** SymptomOut */
+        SymptomOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Name */
+            name: string;
+            /** Severity */
+            severity: number;
+            /**
+             * Onset At
+             * Format: date-time
+             */
+            onset_at: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** SyncFailedIn */
+        SyncFailedIn: {
+            /**
+             * Trigger
+             * @enum {string}
+             */
+            trigger: "manual" | "background";
+            /**
+             * Error
+             * @enum {string}
+             */
+            error: "permission_missing" | "health_connect_unavailable" | "read_failed";
+        };
+        /** SyncIn */
+        SyncIn: {
+            /**
+             * Trigger
+             * @enum {string}
+             */
+            trigger: "manual" | "background";
+            /** Records */
+            records: (components["schemas"]["HeartRateRecord"] | components["schemas"]["MomentRecord"] | components["schemas"]["PressureRecord"] | components["schemas"]["TotalRecord"] | components["schemas"]["ExerciseRecord"] | components["schemas"]["SleepRecord"])[];
+            /**
+             * Removed
+             * @description Record IDs that no longer exist on the phone
+             * @default []
+             */
+            removed: string[];
+        };
+        /** SyncOut */
+        SyncOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Trigger
+             * @enum {string}
+             */
+            trigger: "manual" | "background" | "stream";
+            /** Error */
+            error: string | null;
+            /** Received */
+            received: number;
+            /** Added */
+            added: number;
+            /** Updated */
+            updated: number;
+            /** Duplicates */
+            duplicates: number;
+            /** Removed */
+            removed: number;
+            /** Rejected */
+            rejected: {
+                [key: string]: number;
+            };
+            /** Origins */
+            origins: string[];
+            /** First At */
+            first_at: string | null;
+            /** Last At */
+            last_at: string | null;
+        };
+        /** Timeline */
+        Timeline: {
+            /** Events */
+            events: components["schemas"]["TimelineEvent"][];
+            /**
+             * Earlier
+             * @description Pass as `before` for the next page
+             */
+            earlier: string | null;
+        };
+        /** TimelineEvent */
+        TimelineEvent: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "alert" | "symptom" | "report" | "medication" | "condition" | "surgery" | "appointment" | "device" | "sos";
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * At
+             * @description Null when only the day is known
+             */
+            at: string | null;
+            /** Title */
+            title: string;
+            /** Detail */
+            detail: string | null;
+        };
+        /**
+         * TokenResponse
+         * @description The refresh token is never in the body; it is an httpOnly cookie.
+         */
+        TokenResponse: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             * @constant
+             */
+            token_type: "bearer";
+            /** Expires In */
+            expires_in: number;
+        };
+        /** TotalRecord */
+        TotalRecord: {
+            /** Id */
+            id: string;
+            /**
+             * App
+             * @description Package name of the app that recorded it
+             */
+            app: string;
+            /**
+             * Hardware
+             * @default other
+             * @enum {string}
+             */
+            hardware: "watch" | "phone" | "other";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "active_energy" | "steps" | "total_energy";
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+            /**
+             * End
+             * Format: date-time
+             */
+            end: string;
+            /**
+             * Value
+             * @description steps, or kilocalories
+             */
+            value: number;
+        };
+        /** Town */
+        Town: {
+            /** Name */
+            name: string;
+            /** Latitude */
+            latitude: number;
+            /** Longitude */
+            longitude: number;
+        };
+        /** TownIn */
+        TownIn: {
+            /** Name */
+            name: string;
+        };
+        /** Trend */
+        Trend: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /** Points */
+            points: components["schemas"]["DayPoint"][];
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+        /** VerifyEmail */
+        VerifyEmail: {
+            /** Code */
+            code: string;
+        };
+        /** WaterIn */
+        WaterIn: {
+            /**
+             * At
+             * @description Defaults to now
+             */
+            at?: string | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "water";
+            /**
+             * Amount
+             * @description millilitres
+             */
+            amount: number;
+        };
+        /** WeekChange */
+        WeekChange: {
+            metric: components["schemas"]["Metric"];
+            /** Unit */
+            unit: string;
+            /**
+             * This Week
+             * @description Average of the complete days in the last 7
+             */
+            this_week: number;
+            /**
+             * Earlier
+             * @description Average of the complete days in the 28 before that
+             */
+            earlier: number;
+            /** Percent */
+            percent: number;
+            /** Days */
+            days: number;
+        };
+        /**
+         * WellnessIn
+         * @description Goals the person sets for themselves. PulseIQ never works one out from health data.
+         */
+        WellnessIn: {
+            /**
+             * Calories
+             * @description kilocalories a day
+             */
+            calories?: number | null;
+            /** Protein G */
+            protein_g?: number | null;
+            /** Carbs G */
+            carbs_g?: number | null;
+            /** Fat G */
+            fat_g?: number | null;
+            /** Water Ml */
+            water_ml?: number | null;
+            /** Activity Minutes */
+            activity_minutes?: number | null;
+            /** Sleep Minutes */
+            sleep_minutes?: number | null;
+            /** Diet */
+            diet?: ("vegetarian" | "eggetarian" | "vegan" | "pescatarian") | null;
+            /**
+             * Limited By Doctor
+             * @description PulseIQ makes no suggestion about these
+             * @default []
+             */
+            limited_by_doctor: ("fluids" | "exercise" | "food")[];
+            /**
+             * Suggestions
+             * @default true
+             */
+            suggestions: boolean;
+        };
+        /** WellnessOut */
+        WellnessOut: {
+            /**
+             * Calories
+             * @description kilocalories a day
+             */
+            calories?: number | null;
+            /** Protein G */
+            protein_g?: number | null;
+            /** Carbs G */
+            carbs_g?: number | null;
+            /** Fat G */
+            fat_g?: number | null;
+            /** Water Ml */
+            water_ml?: number | null;
+            /** Activity Minutes */
+            activity_minutes?: number | null;
+            /** Sleep Minutes */
+            sleep_minutes?: number | null;
+            /** Diet */
+            diet?: ("vegetarian" | "eggetarian" | "vegan" | "pescatarian") | null;
+            /**
+             * Limited By Doctor
+             * @description PulseIQ makes no suggestion about these
+             * @default []
+             */
+            limited_by_doctor: ("fluids" | "exercise" | "food")[];
+            /**
+             * Suggestions
+             * @default true
+             */
+            suggestions: boolean;
+        };
+        /**
+         * Where
+         * @description Who recorded a reading and how it reached PulseIQ.
+         */
+        Where: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "watch" | "phone" | "other" | "manual";
+            /**
+             * Origin
+             * @description Package name of the app that recorded it
+             */
+            origin: string | null;
+            /**
+             * Device
+             * @description The patient's name for the connected device
+             */
+            device: string | null;
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  health_health_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HealthResponse"];
-        };
-      };
-    };
-  };
-  ready_ready_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReadyResponse"];
-        };
-      };
-      /** @description Service Unavailable */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReadyResponse"];
-        };
-      };
-    };
-  };
-  register_patient_api_v1_auth_register_patient_post: {
-    parameters: {
-      query?: never;
-      header?: {
-        "user-agent"?: string | null;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RegisterPatient"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TokenResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  register_doctor_api_v1_auth_register_doctor_post: {
-    parameters: {
-      query?: never;
-      header?: {
-        "user-agent"?: string | null;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RegisterDoctor"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TokenResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  register_hospital_api_v1_auth_register_hospital_post: {
-    parameters: {
-      query?: never;
-      header?: {
-        "user-agent"?: string | null;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RegisterHospital"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TokenResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  login_api_v1_auth_login_post: {
-    parameters: {
-      query?: never;
-      header?: {
-        "user-agent"?: string | null;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Login"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TokenResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  forgot_password_api_v1_auth_password_forgot_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ForgotPassword"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  reset_password_api_v1_auth_password_reset_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ResetPassword"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  refresh_api_v1_auth_refresh_post: {
-    parameters: {
-      query?: never;
-      header?: {
-        "user-agent"?: string | null;
-      };
-      path?: never;
-      cookie?: {
-        pulseiq_refresh?: string | null;
-      };
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["TokenResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  logout_api_v1_auth_logout_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  logout_all_api_v1_auth_logout_all_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  me_api_v1_me_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Me"];
-        };
-      };
-    };
-  };
-  verify_email_api_v1_me_email_verify_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["VerifyEmail"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  send_verification_api_v1_me_email_verification_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  delete_account_api_v1_me_delete_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeleteAccount"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  sessions_api_v1_me_sessions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SessionOut"][];
-        };
-      };
-    };
-  };
-  end_session_api_v1_me_sessions__session_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        session_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_notifications_api_v1_me_notifications_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Notifications"];
-        };
-      };
-    };
-  };
-  read_all_api_v1_me_notifications_read_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  read_one_api_v1_me_notifications__notification_id__read_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        notification_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_profile_api_v1_patient_profile_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MyProfile"];
-        };
-      };
-    };
-  };
-  update_profile_api_v1_patient_profile_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ProfileIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MyProfile"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_conditions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConditionOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_conditions_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConditionIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConditionOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_conditions__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConditionIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConditionOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_conditions__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_surgeries_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SurgeryOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_surgeries_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SurgeryIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SurgeryOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_surgeries__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SurgeryIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SurgeryOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_surgeries__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_allergies_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AllergyOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_allergies_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AllergyIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AllergyOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_allergies__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AllergyIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AllergyOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_allergies__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_medications_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MedicationOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_medications_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MedicationIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MedicationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_medications__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["MedicationIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MedicationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_medications__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_symptoms_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SymptomOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_symptoms_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SymptomIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SymptomOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_symptoms__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SymptomIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SymptomOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_symptoms__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_emergency_contacts_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ContactOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_emergency_contacts_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ContactIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ContactOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_emergency_contacts__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ContactIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ContactOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_emergency_contacts__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_items_api_v1_patient_reminders_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReminderOut"][];
-        };
-      };
-    };
-  };
-  create_item_api_v1_patient_reminders_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ReminderIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReminderOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_item_api_v1_patient_reminders__item_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ReminderIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReminderOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_item_api_v1_patient_reminders__item_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        item_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  search_records_api_v1_patient_records_get: {
-    parameters: {
-      query?: {
-        q?: string | null;
-        category?: components["schemas"]["ReportCategory"] | null;
-        cursor?: string | null;
-        limit?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReportPage"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  upload_record_api_v1_patient_records_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "multipart/form-data": components["schemas"]["Body_upload_record_api_v1_patient_records_post"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReportOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  update_record_api_v1_patient_records__report_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        report_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ReportIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReportOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_record_api_v1_patient_records__report_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        report_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_record_file_api_v1_patient_records__report_id__content_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        report_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": unknown;
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_imports_api_v1_patient_health_imports_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ImportOut"][];
-        };
-      };
-    };
-  };
-  import_export_api_v1_patient_health_imports_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "multipart/form-data": components["schemas"]["Body_import_export_api_v1_patient_health_imports_post"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ImportOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_readings_api_v1_patient_health_readings_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReadingOut"][];
-        };
-      };
-    };
-  };
-  add_reading_api_v1_patient_health_readings_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json":
-          | components["schemas"]["MomentReadingIn"]
-          | components["schemas"]["DayReadingIn"]
-          | components["schemas"]["PressureReadingIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReadingOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_reading_api_v1_patient_health_readings__reading_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reading_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_health_data_api_v1_patient_health_data_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  health_overview_api_v1_patient_health_overview_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetricOverview"][];
-        };
-      };
-    };
-  };
-  health_trend_api_v1_patient_health_trends__metric__get: {
-    parameters: {
-      query?: {
-        days?: number;
-      };
-      header?: never;
-      path: {
-        metric: components["schemas"]["Metric"];
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Trend"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  lifestyle_day_api_v1_patient_lifestyle_get: {
-    parameters: {
-      query?: {
-        day?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LifestyleDay"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  add_log_api_v1_patient_lifestyle_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json":
-          | components["schemas"]["WaterIn"]
-          | components["schemas"]["MealIn"]
-          | components["schemas"]["ActivityIn"]
-          | components["schemas"]["SleepIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LogOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  lifestyle_week_api_v1_patient_lifestyle_week_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DayTotals"][];
-        };
-      };
-    };
-  };
-  wellness_settings_api_v1_patient_wellness_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["WellnessOut"];
-        };
-      };
-    };
-  };
-  set_wellness_api_v1_patient_wellness_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["WellnessIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["WellnessOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  wellness_suggestions_api_v1_patient_wellness_suggestions_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Suggestions"];
-        };
-      };
-    };
-  };
-  delete_log_api_v1_patient_lifestyle__log_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        log_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_devices_api_v1_patient_devices_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DeviceOut"][];
-        };
-      };
-    };
-  };
-  add_device_api_v1_patient_devices_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DeviceIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["NewDevice"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  new_code_api_v1_patient_devices__device_id__code_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["NewDevice"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  reconnect_sensor_api_v1_patient_devices__device_id__connect_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DeviceOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  disconnect_api_v1_patient_devices__device_id__disconnect_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DeviceOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  remove_api_v1_patient_devices__device_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  sync_history_api_v1_patient_devices__device_id__syncs_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SyncOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  stream_samples_api_v1_patient_devices__device_id__samples_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        device_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["StreamIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SyncOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  live_readings_api_v1_patient_live_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["LiveOut"];
-        };
-      };
-    };
-  };
-  live_history_api_v1_patient_live_history_get: {
-    parameters: {
-      query: {
-        metric: components["schemas"]["Metric"];
-        hours?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["History"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  live_events_api_v1_patient_live_events_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "text/event-stream": unknown;
-        };
-      };
-    };
-  };
-  stored_measurements_api_v1_patient_health_measurements_get: {
-    parameters: {
-      query: {
-        metric: components["schemas"]["Metric"];
-        before?: string | null;
-        count?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MeasurementOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  sleep_nights_api_v1_patient_health_sleep_get: {
-    parameters: {
-      query?: {
-        nights?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Night"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  day_explained_api_v1_patient_insights_get: {
-    parameters: {
-      query?: {
-        day?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Insights"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  whole_picture_api_v1_patient_intelligence_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Intelligence"];
-        };
-      };
-    };
-  };
-  whole_record_api_v1_patient_timeline_get: {
-    parameters: {
-      query?: {
-        before?: string | null;
-        kind?:
-          | (
-              | "alert"
-              | "symptom"
-              | "report"
-              | "medication"
-              | "condition"
-              | "surgery"
-              | "appointment"
-              | "device"
-              | "sos"
-            )[]
-          | null;
-        count?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Timeline"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_alerts_api_v1_patient_alerts_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AlertOut"][];
-        };
-      };
-    };
-  };
-  acknowledge_alert_api_v1_patient_alerts__alert_id__acknowledge_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        alert_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AcknowledgeIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AlertOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_sos_api_v1_patient_sos_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SosOut"][];
-        };
-      };
-    };
-  };
-  start_sos_api_v1_patient_sos_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SosIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SosOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  end_sos_api_v1_patient_sos__event_id___action__post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        event_id: string;
-        action: "cancel" | "resolve";
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SosOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  view_sos_api_v1_public_sos__token__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        token: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SosPublic"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  acknowledge_sos_api_v1_public_sos__token__acknowledge_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        token: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["HelperIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SosPublic"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  assistant_state_api_v1_patient_assistant_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AssistantState"];
-        };
-      };
-    };
-  };
-  assistant_consent_api_v1_patient_assistant_consent_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AssistantConsentIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AssistantState"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  assistant_withdraw_api_v1_patient_assistant_consent_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  assistant_ask_api_v1_patient_assistant_messages_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AskIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ChatMessageOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  assistant_clear_api_v1_patient_assistant_messages_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  cycle_state_api_v1_patient_cycle_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CycleState"];
-        };
-      };
-    };
-  };
-  cycle_enable_api_v1_patient_cycle_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CycleEnableIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CycleState"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  cycle_disable_api_v1_patient_cycle_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  cycle_save_api_v1_patient_cycle_logs__day__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        day: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["CycleLogIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["CycleState"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  cycle_remove_api_v1_patient_cycle_logs__day__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        day: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_appointments_api_v1_patient_appointments_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PatientAppointment"][];
-        };
-      };
-    };
-  };
-  book_appointment_api_v1_patient_appointments_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AppointmentIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  cancel_appointment_api_v1_patient_appointments__appointment_id__cancel_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  reschedule_appointment_api_v1_patient_appointments__appointment_id__reschedule_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["RescheduleIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_consultation_api_v1_patient_appointments__appointment_id__consultation_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConsultationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_consents_api_v1_patient_consents_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConsentOut"][];
-        };
-      };
-    };
-  };
-  grant_consent_api_v1_patient_consents_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConsentIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  revoke_consent_api_v1_patient_consents__consent_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        consent_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_requests_api_v1_patient_consent_requests_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConsentRequestOut"][];
-        };
-      };
-    };
-  };
-  decline_request_api_v1_patient_consent_requests__request_id__decline_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        request_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  access_history_api_v1_patient_access_history_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AccessLogOut"][];
-        };
-      };
-    };
-  };
-  specializations_api_v1_directory_specializations_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Specialization"][];
-        };
-      };
-    };
-  };
-  summary_api_v1_directory_summary_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DirectorySummary"];
-        };
-      };
-    };
-  };
-  hospitals_api_v1_directory_hospitals_get: {
-    parameters: {
-      query?: {
-        q?: string | null;
-        city?: string | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalPublic"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  hospitals_nearby_api_v1_directory_hospitals_nearby_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["NearbyIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalPublic"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  places_outside_api_v1_directory_outside_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["OutsideIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["OutsidePlaces"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  towns_api_v1_directory_towns_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["TownIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["Town"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  hospital_api_v1_directory_hospitals__hospital_id__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        hospital_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalDetail"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  doctors_api_v1_directory_doctors_get: {
-    parameters: {
-      query?: {
-        q?: string | null;
-        specialization?: components["schemas"]["Specialization"] | null;
-        hospital_id?: string | null;
-        city?: string | null;
-        max_fee?: number | null;
-        within_days?: number | null;
-        sort?: "name" | "soonest" | "fee";
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DoctorPublic"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  doctor_api_v1_directory_doctors__doctor_id__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        doctor_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DoctorPublic"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  slots_api_v1_directory_doctors__doctor_id__slots_get: {
-    parameters: {
-      query: {
-        day: string;
-      };
-      header?: never;
-      path: {
-        doctor_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": string[];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_profile_api_v1_doctor_profile_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DoctorProfileOut"];
-        };
-      };
-    };
-  };
-  update_profile_api_v1_doctor_profile_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DoctorProfileIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DoctorProfileOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_availability_api_v1_doctor_availability_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AvailabilityRuleIO"][];
-        };
-      };
-    };
-  };
-  set_availability_api_v1_doctor_availability_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["AvailabilityIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["AvailabilityRuleIO"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_appointments_api_v1_doctor_appointments_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DoctorAppointment"][];
-        };
-      };
-    };
-  };
-  change_appointment_api_v1_doctor_appointments__appointment_id___action__post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-        action: "accept" | "reject" | "cancel" | "complete";
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  read_consultation_api_v1_doctor_appointments__appointment_id__consultation_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConsultationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  write_consultation_api_v1_doctor_appointments__appointment_id__consultation_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        appointment_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConsultationIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ConsultationOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  shared_patients_api_v1_doctor_patients_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PatientAccess"][];
-        };
-      };
-    };
-  };
-  patient_access_api_v1_doctor_patients__patient_id__get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PatientAccess"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  request_access_api_v1_doctor_patients__patient_id__consent_requests_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ConsentRequestIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  summary_api_v1_doctor_patients__patient_id__summary_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ProfileOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  history_api_v1_doctor_patients__patient_id__history_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HistoryOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  medications_api_v1_doctor_patients__patient_id__medications_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MedicationsOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  symptoms_api_v1_doctor_patients__patient_id__symptoms_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SymptomOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  shared_measurements_api_v1_doctor_patients__patient_id__measurements_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["MetricOverview"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  shared_records_api_v1_doctor_patients__patient_id__records_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ReportOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  shared_record_file_api_v1_doctor_patients__patient_id__records__report_id__content_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        patient_id: string;
-        report_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/octet-stream": unknown;
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  my_claim_api_v1_doctor_claim_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ClaimOut"] | null;
-        };
-      };
-    };
-  };
-  claim_listing_api_v1_doctor_claim_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ClaimIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ClaimOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  withdraw_claim_api_v1_doctor_claim_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  read_profile_api_v1_hospital_profile_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalOut"];
-        };
-      };
-    };
-  };
-  update_profile_api_v1_hospital_profile_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["HospitalIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_departments_api_v1_hospital_departments_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DepartmentOut"][];
-        };
-      };
-    };
-  };
-  add_department_api_v1_hospital_departments_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["DepartmentIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DepartmentOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  delete_department_api_v1_hospital_departments__department_id__delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        department_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_doctors_api_v1_hospital_doctors_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalDoctorOut"][];
-        };
-      };
-    };
-  };
-  update_doctor_api_v1_hospital_doctors__doctor_id__put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        doctor_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["HospitalDoctorUpdate"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalDoctorOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  review_doctor_api_v1_hospital_doctors__doctor_id__decision_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        doctor_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Decision"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalDoctorOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  list_appointments_api_v1_hospital_appointments_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalAppointment"][];
-        };
-      };
-    };
-  };
-  summary_api_v1_hospital_summary_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalSummary"];
-        };
-      };
-    };
-  };
-  my_claim_api_v1_hospital_claim_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ClaimOut"] | null;
-        };
-      };
-    };
-  };
-  claim_listing_api_v1_hospital_claim_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ClaimIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ClaimOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  withdraw_claim_api_v1_hospital_claim_delete: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  list_hospitals_api_v1_admin_hospitals_get: {
-    parameters: {
-      query?: {
-        status?: ("pending" | "approved" | "rejected") | null;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalOut"][];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  review_hospital_api_v1_admin_hospitals__hospital_id__decision_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        hospital_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Decision"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  doctors_awaiting_review_api_v1_admin_doctors_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PendingDoctorOut"][];
-        };
-      };
-    };
-  };
-  review_doctor_api_v1_admin_doctors__doctor_id__decision_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        doctor_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Decision"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HospitalDoctorOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  claims_waiting_api_v1_admin_claims_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ClaimReview"][];
-        };
-      };
-    };
-  };
-  review_claim_api_v1_admin_claims__claim_id__decision_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        claim_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["Decision"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  pair_api_v1_device_pair_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PairIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["PairedOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  phone_state_api_v1_device_state_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DeviceOut"];
-        };
-      };
-    };
-  };
-  set_phone_state_api_v1_device_state_put: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["PhoneStateIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["DeviceOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  sync_api_v1_device_sync_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SyncIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["SyncOut"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  sync_failed_api_v1_device_sync_failed_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["SyncFailedIn"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  leave_api_v1_device_disconnect_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
+    health_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    ready_ready_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadyResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadyResponse"];
+                };
+            };
+        };
+    };
+    register_patient_api_v1_auth_register_patient_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterPatient"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_doctor_api_v1_auth_register_doctor_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDoctor"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    register_hospital_api_v1_auth_register_hospital_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterHospital"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    login_api_v1_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Login"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forgot_password_api_v1_auth_password_forgot_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgotPassword"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_password_api_v1_auth_password_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPassword"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_api_v1_auth_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "user-agent"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                pulseiq_refresh?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logout_api_v1_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    logout_all_api_v1_auth_logout_all_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    me_api_v1_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+        };
+    };
+    verify_email_api_v1_me_email_verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyEmail"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_verification_api_v1_me_email_verification_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete_account_api_v1_me_delete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccount"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sessions_api_v1_me_sessions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionOut"][];
+                };
+            };
+        };
+    };
+    end_session_api_v1_me_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notifications_api_v1_me_notifications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Notifications"];
+                };
+            };
+        };
+    };
+    read_all_api_v1_me_notifications_read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    read_one_api_v1_me_notifications__notification_id__read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notification_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_profile_api_v1_patient_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+        };
+    };
+    update_profile_api_v1_patient_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_conditions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConditionOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_conditions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConditionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConditionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_conditions__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConditionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConditionOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_conditions__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_surgeries_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurgeryOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_surgeries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurgeryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurgeryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_surgeries__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurgeryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurgeryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_surgeries__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_allergies_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllergyOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_allergies_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AllergyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllergyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_allergies__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AllergyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AllergyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_allergies__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_medications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicationOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_medications_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedicationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_medications__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedicationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_medications__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_symptoms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SymptomOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_symptoms_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SymptomIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SymptomOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_symptoms__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SymptomIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SymptomOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_symptoms__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_emergency_contacts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_emergency_contacts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_emergency_contacts__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_emergency_contacts__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_items_api_v1_patient_reminders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"][];
+                };
+            };
+        };
+    };
+    create_item_api_v1_patient_reminders_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReminderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_item_api_v1_patient_reminders__item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReminderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReminderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_item_api_v1_patient_reminders__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_records_api_v1_patient_records_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                category?: components["schemas"]["ReportCategory"] | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_record_api_v1_patient_records_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_record_api_v1_patient_records_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_record_api_v1_patient_records__report_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_record_api_v1_patient_records__report_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_record_file_api_v1_patient_records__report_id__content_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_imports_api_v1_patient_health_imports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"][];
+                };
+            };
+        };
+    };
+    import_export_api_v1_patient_health_imports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_export_api_v1_patient_health_imports_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_readings_api_v1_patient_health_readings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingOut"][];
+                };
+            };
+        };
+    };
+    add_reading_api_v1_patient_health_readings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MomentReadingIn"] | components["schemas"]["DayReadingIn"] | components["schemas"]["PressureReadingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_reading_api_v1_patient_health_readings__reading_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reading_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_health_data_api_v1_patient_health_data_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    health_overview_api_v1_patient_health_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricOverview"][];
+                };
+            };
+        };
+    };
+    health_trend_api_v1_patient_health_trends__metric__get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path: {
+                metric: components["schemas"]["Metric"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trend"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lifestyle_day_api_v1_patient_lifestyle_get: {
+        parameters: {
+            query?: {
+                day?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LifestyleDay"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_log_api_v1_patient_lifestyle_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WaterIn"] | components["schemas"]["MealIn"] | components["schemas"]["ActivityIn"] | components["schemas"]["SleepIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lifestyle_week_api_v1_patient_lifestyle_week_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DayTotals"][];
+                };
+            };
+        };
+    };
+    wellness_settings_api_v1_patient_wellness_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WellnessOut"];
+                };
+            };
+        };
+    };
+    set_wellness_api_v1_patient_wellness_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WellnessIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WellnessOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    wellness_suggestions_api_v1_patient_wellness_suggestions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suggestions"];
+                };
+            };
+        };
+    };
+    delete_log_api_v1_patient_lifestyle__log_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_devices_api_v1_patient_devices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"][];
+                };
+            };
+        };
+    };
+    add_device_api_v1_patient_devices_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDevice"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    new_code_api_v1_patient_devices__device_id__code_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDevice"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reconnect_sensor_api_v1_patient_devices__device_id__connect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disconnect_api_v1_patient_devices__device_id__disconnect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_api_v1_patient_devices__device_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sync_history_api_v1_patient_devices__device_id__syncs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stream_samples_api_v1_patient_devices__device_id__samples_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                device_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StreamIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_readings_api_v1_patient_live_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveOut"];
+                };
+            };
+        };
+    };
+    live_history_api_v1_patient_live_history_get: {
+        parameters: {
+            query: {
+                metric: components["schemas"]["Metric"];
+                hours?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["History"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_events_api_v1_patient_live_events_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+        };
+    };
+    stored_measurements_api_v1_patient_health_measurements_get: {
+        parameters: {
+            query: {
+                metric: components["schemas"]["Metric"];
+                before?: string | null;
+                count?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeasurementOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sleep_nights_api_v1_patient_health_sleep_get: {
+        parameters: {
+            query?: {
+                nights?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Night"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    day_explained_api_v1_patient_insights_get: {
+        parameters: {
+            query?: {
+                day?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Insights"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    whole_picture_api_v1_patient_intelligence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Intelligence"];
+                };
+            };
+        };
+    };
+    whole_record_api_v1_patient_timeline_get: {
+        parameters: {
+            query?: {
+                before?: string | null;
+                kind?: ("alert" | "symptom" | "report" | "medication" | "condition" | "surgery" | "appointment" | "device" | "sos")[] | null;
+                count?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Timeline"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_alerts_api_v1_patient_alerts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"][];
+                };
+            };
+        };
+    };
+    acknowledge_alert_api_v1_patient_alerts__alert_id__acknowledge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcknowledgeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sos_api_v1_patient_sos_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SosOut"][];
+                };
+            };
+        };
+    };
+    start_sos_api_v1_patient_sos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SosIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SosOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    end_sos_api_v1_patient_sos__event_id___action__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                event_id: string;
+                action: "cancel" | "resolve";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SosOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    view_sos_api_v1_public_sos__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SosPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    acknowledge_sos_api_v1_public_sos__token__acknowledge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HelperIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SosPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_state_api_v1_patient_assistant_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantState"];
+                };
+            };
+        };
+    };
+    assistant_consent_api_v1_patient_assistant_consent_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_withdraw_api_v1_patient_assistant_consent_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    assistant_ask_api_v1_patient_assistant_messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatMessageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_clear_api_v1_patient_assistant_messages_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cycle_state_api_v1_patient_cycle_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+        };
+    };
+    cycle_enable_api_v1_patient_cycle_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleEnableIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cycle_disable_api_v1_patient_cycle_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cycle_save_api_v1_patient_cycle_logs__day__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CycleLogIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CycleState"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cycle_remove_api_v1_patient_cycle_logs__day__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_appointments_api_v1_patient_appointments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientAppointment"][];
+                };
+            };
+        };
+    };
+    book_appointment_api_v1_patient_appointments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_appointment_api_v1_patient_appointments__appointment_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reschedule_appointment_api_v1_patient_appointments__appointment_id__reschedule_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_consultation_api_v1_patient_appointments__appointment_id__consultation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_consents_api_v1_patient_consents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentOut"][];
+                };
+            };
+        };
+    };
+    grant_consent_api_v1_patient_consents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_consent_api_v1_patient_consents__consent_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_requests_api_v1_patient_consent_requests_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentRequestOut"][];
+                };
+            };
+        };
+    };
+    decline_request_api_v1_patient_consent_requests__request_id__decline_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    access_history_api_v1_patient_access_history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessLogOut"][];
+                };
+            };
+        };
+    };
+    specializations_api_v1_directory_specializations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Specialization"][];
+                };
+            };
+        };
+    };
+    summary_api_v1_directory_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectorySummary"];
+                };
+            };
+        };
+    };
+    hospitals_api_v1_directory_hospitals_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                city?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalPublic"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hospitals_nearby_api_v1_directory_hospitals_nearby_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NearbyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalPublic"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    places_outside_api_v1_directory_outside_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutsideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutsidePlaces"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    towns_api_v1_directory_towns_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TownIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Town"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hospital_api_v1_directory_hospitals__hospital_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                hospital_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    doctors_api_v1_directory_doctors_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                specialization?: components["schemas"]["Specialization"] | null;
+                hospital_id?: string | null;
+                city?: string | null;
+                max_fee?: number | null;
+                within_days?: number | null;
+                sort?: "name" | "soonest" | "fee";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorPublic"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    doctor_api_v1_directory_doctors__doctor_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorPublic"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    slots_api_v1_directory_doctors__doctor_id__slots_get: {
+        parameters: {
+            query: {
+                day: string;
+            };
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_profile_api_v1_doctor_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorProfileOut"];
+                };
+            };
+        };
+    };
+    update_profile_api_v1_doctor_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DoctorProfileIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_availability_api_v1_doctor_availability_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityRuleIO"][];
+                };
+            };
+        };
+    };
+    set_availability_api_v1_doctor_availability_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AvailabilityIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityRuleIO"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_appointments_api_v1_doctor_appointments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorAppointment"][];
+                };
+            };
+        };
+    };
+    change_appointment_api_v1_doctor_appointments__appointment_id___action__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+                action: "accept" | "reject" | "cancel" | "complete";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_consultation_api_v1_doctor_appointments__appointment_id__consultation_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    write_consultation_api_v1_doctor_appointments__appointment_id__consultation_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsultationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_patients_api_v1_doctor_patients_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientAccess"][];
+                };
+            };
+        };
+    };
+    patient_access_api_v1_doctor_patients__patient_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientAccess"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_access_api_v1_doctor_patients__patient_id__consent_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    summary_api_v1_doctor_patients__patient_id__summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    history_api_v1_doctor_patients__patient_id__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    medications_api_v1_doctor_patients__patient_id__medications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicationsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    symptoms_api_v1_doctor_patients__patient_id__symptoms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SymptomOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_measurements_api_v1_doctor_patients__patient_id__measurements_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricOverview"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_records_api_v1_doctor_patients__patient_id__records_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shared_record_file_api_v1_doctor_patients__patient_id__records__report_id__content_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patient_id: string;
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_claim_api_v1_doctor_claim_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"] | null;
+                };
+            };
+        };
+    };
+    claim_listing_api_v1_doctor_claim_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_claim_api_v1_doctor_claim_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    read_profile_api_v1_hospital_profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalOut"];
+                };
+            };
+        };
+    };
+    update_profile_api_v1_hospital_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HospitalIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_departments_api_v1_hospital_departments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOut"][];
+                };
+            };
+        };
+    };
+    add_department_api_v1_hospital_departments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepartmentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepartmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_department_api_v1_hospital_departments__department_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                department_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_doctors_api_v1_hospital_doctors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalDoctorOut"][];
+                };
+            };
+        };
+    };
+    update_doctor_api_v1_hospital_doctors__doctor_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HospitalDoctorUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalDoctorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_doctor_api_v1_hospital_doctors__doctor_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalDoctorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_appointments_api_v1_hospital_appointments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalAppointment"][];
+                };
+            };
+        };
+    };
+    summary_api_v1_hospital_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalSummary"];
+                };
+            };
+        };
+    };
+    my_claim_api_v1_hospital_claim_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"] | null;
+                };
+            };
+        };
+    };
+    claim_listing_api_v1_hospital_claim_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_claim_api_v1_hospital_claim_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_hospitals_api_v1_admin_hospitals_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "approved" | "rejected") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_hospital_api_v1_admin_hospitals__hospital_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                hospital_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    doctors_awaiting_review_api_v1_admin_doctors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PendingDoctorOut"][];
+                };
+            };
+        };
+    };
+    review_doctor_api_v1_admin_doctors__doctor_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doctor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HospitalDoctorOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    claims_waiting_api_v1_admin_claims_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimReview"][];
+                };
+            };
+        };
+    };
+    review_claim_api_v1_admin_claims__claim_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pair_api_v1_device_pair_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PairIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    phone_state_api_v1_device_state_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+        };
+    };
+    set_phone_state_api_v1_device_state_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhoneStateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeviceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sync_api_v1_device_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sync_failed_api_v1_device_sync_failed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncFailedIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    leave_api_v1_device_disconnect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
 }
